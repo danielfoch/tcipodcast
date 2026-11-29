@@ -25,18 +25,42 @@ window.DECK_DATA.variableShare = {
   totalUninsured: [471379,474542,475798,481446,493207,504018,516608,529570,538710,545747,553513,559123,562894,568041,572331,578390,585519,595001,602606,610708,616053,622408,627937,632699,626380,629634,648976,652858,660862,669863,678772,691908,699726,707101,712580,719346,725049,730585,736516,732860,739537,743282,746848,757425,767661,778351,790683,803088,811878,820500,834669,851471,868335,890096,907175,922733,935837,945221,960833,972410,982471,992137,1004879,1017893,1032840,1045321,1052857,1061781,1068466,1070364,1075795,1079615,1081453,1083014,1085305,1089281,1095052,1103475,1109793,1115464,1120152,1124085,1126511,1128330,1129301,1131933,1135370,1140388,1146306,1148472,1155167,1162287,1167234,1172692,1179025,1183801,1202168,1204639,1210715,1214191,1217424,1220036,1224849,1229082,1233045,1237030,1240431,1247184,1247412,1248213,1247985,1249393,1250406,1252761,1254149,1254963,1255300]   /* v122667742 */
 };
 
-/* Canada real GDP growth, annualized, percent. Q3 2026 is not printed yet (StatCan releases Nov 30, 2026, 8:30 a.m. ET).
-   Q2 2026: 3.3% annualized as cited by RBC Economics; StatCan The Daily Aug 28, 2026 printed +0.8% q/q.
-   BoC October 2026 MPR estimate for Q3: 2%, as cited by RBC. RBC forecast for Q3: 1.5% annualized.
-   RBC Forward Guidance, week of Nov 30, 2026 (Claire Fan and Abbey Xu). */
+/* Q2 2026 real GDP, quarterly percent change, not annualized.
+   Statistics Canada, The Daily, Aug. 28, 2026: "Real gross domestic product (GDP) increased 0.8%
+   in the second quarter of 2026." https://www150.statcan.gc.ca/n1/daily-quotidien/260828/dq260828a-eng.htm */
+window.DECK_DATA.q2Gdp = {
+  labels: ["Q2 2026"],
+  values: [0.8]
+};
+
+/* Q3 2026 expectations only. The official print is not out (StatCan releases Nov. 30, 2026, 8:30 a.m. ET).
+   BoC October 2026 MPR estimate for Q3: 2% annualized, as cited by RBC.
+   RBC forecast for Q3: 1.5% annualized.
+   RBC Forward Guidance, week of Nov. 30, 2026 (Claire Fan and Abbey Xu). */
 window.DECK_DATA.q3Gdp = {
-  labels: ["Q2 2026 actual", "Q3 BoC Oct. estimate", "Q3 RBC forecast"],
-  values: [3.3, 2.0, 1.5]
+  labels: [["BoC October", "estimate"], "RBC forecast"],
+  values: [2.0, 1.5]
 };
 
 /* United Fidelity Bank, fsb, Evansville, Indiana. Closed Nov 27, 2026. FDIC press release, Nov 27, 2026.
-   As of Sept 30, 2026: about $5.9B total assets, $5.4B total deposits. Estimated cost to the DIF: $1.83B. USD billions. */
+   As of Sept 30, 2026: about $5.9B total assets, $5.4B total deposits. Estimated cost to the DIF: $1.83B. USD billions.
+   The third label is wrapped so it stays inside the axis at 390px wide. */
 window.DECK_DATA.unitedFidelity = {
-  labels: ["Total assets", "Total deposits", "Est. cost to FDIC fund"],
+  labels: ["Total assets", "Total deposits", ["Est. cost to", "FDIC fund"]],
   values: [5.9, 5.4, 1.83]
+};
+
+/* Share of unemployed people aged 15 to 24 who had been unemployed 27 weeks or more.
+   Statistics Canada Table 14-10-0342-01, Duration of unemployment, monthly, seasonally adjusted.
+   Full CSV: https://www150.statcan.gc.ca/n1/tbl/csv/14100342-eng.zip (release dated Nov. 6, 2026).
+   Canada, age group "15 to 24 years" (this table has no 20 to 24 group), Men+ and Women+,
+   Estimate, Seasonally adjusted, series "Percentage unemployed 27 weeks or more"
+   (27 weeks or more as a percentage of the unemployed). Months run 1976-01 through 2026-10.
+   Each value is the arithmetic mean of that year's monthly percentages, rounded to 1 decimal.
+   1976 through 2025 use all 12 months. 2026 uses January through October.
+   These are not the Globe and Mail or C.D. Howe 20-to-24 microdata figures. */
+window.DECK_DATA.youthDuration = {
+  startYear: 1976,
+  women: [10.7,13.1,12.7,12.3,11.5,11.8,14.8,19.9,17.8,15.4,14.0,14.2,10.0,10.0,9.7,13.2,14.1,15.8,15.3,13.7,13.1,11.7,10.2,7.6,6.2,5.4,6.4,5.4,5.4,5.2,4.7,3.9,3.7,5.5,7.2,8.2,8.5,9.3,9.7,7.9,7.8,8.0,5.7,5.7,7.3,11.4,6.8,7.9,11.9,14.3,17.5],
+  men: [10.5,11.8,12.0,10.9,10.7,12.8,17.1,23.5,19.0,17.1,15.7,14.4,10.8,10.5,11.5,15.4,18.6,20.3,18.9,15.2,14.8,12.8,11.4,10.0,8.3,6.6,6.1,7.2,6.5,6.5,4.6,4.2,4.5,7.6,8.7,9.2,8.7,9.3,9.9,10.4,9.5,9.8,7.3,7.6,9.7,16.1,7.3,9.0,12.5,17.2,17.9]
 };

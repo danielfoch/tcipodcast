@@ -56,11 +56,11 @@ window.DECK_DATA.unitedFidelity = {
    Canada, age group "15 to 24 years" (this table has no 20 to 24 group), Men+ and Women+,
    Estimate, Seasonally adjusted, series "Percentage unemployed 27 weeks or more"
    (27 weeks or more as a percentage of the unemployed). Months run 1976-01 through 2026-10.
-   Each value is the arithmetic mean of that year's monthly percentages, rounded to 1 decimal.
+   Each value is the arithmetic mean of that year's monthly percentages, rounded half up to 1 decimal.
    1976 through 2025 use all 12 months. 2026 uses January through October.
    These are not the Globe and Mail or C.D. Howe 20-to-24 microdata figures. */
 window.DECK_DATA.youthDuration = {
   startYear: 1976,
-  women: [10.7,13.1,12.7,12.3,11.5,11.8,14.8,19.9,17.8,15.4,14.0,14.2,10.0,10.0,9.7,13.2,14.1,15.8,15.3,13.7,13.1,11.7,10.2,7.6,6.2,5.4,6.4,5.4,5.4,5.2,4.7,3.9,3.7,5.5,7.2,8.2,8.5,9.3,9.7,7.9,7.8,8.0,5.7,5.7,7.3,11.4,6.8,7.9,11.9,14.3,17.5],
-  men: [10.5,11.8,12.0,10.9,10.7,12.8,17.1,23.5,19.0,17.1,15.7,14.4,10.8,10.5,11.5,15.4,18.6,20.3,18.9,15.2,14.8,12.8,11.4,10.0,8.3,6.6,6.1,7.2,6.5,6.5,4.6,4.2,4.5,7.6,8.7,9.2,8.7,9.3,9.9,10.4,9.5,9.8,7.3,7.6,9.7,16.1,7.3,9.0,12.5,17.2,17.9]
+  women: [10.7,13.1,12.7,12.3,11.5,11.8,14.8,19.9,17.8,15.4,14.0,14.2,10.0,10.0,9.7,13.2,14.1,15.8,15.3,13.7,13.1,11.7,10.2,7.6,6.2,5.4,6.4,5.4,5.4,5.2,4.7,3.9,3.7,5.5,7.2,8.2,8.5,9.3,9.7,7.9,7.8,8.0,5.7,5.7,7.3,11.4,6.8,7.9,11.9,14.4,17.5],
+  men: [10.5,11.8,12.0,10.9,10.7,12.8,17.1,23.5,19.0,17.1,15.7,14.4,10.8,10.5,11.5,15.4,18.6,20.3,18.9,15.2,14.8,12.8,11.4,10.0,8.3,6.6,6.1,7.2,6.5,6.5,4.7,4.2,4.6,7.6,8.7,9.2,8.7,9.3,9.9,10.4,9.5,9.8,7.3,7.6,9.7,16.1,7.3,9.0,12.5,17.2,17.9]
 };

@@ -1,1 +1,9 @@
-/* Macro addition slide styles. Empty until those slides are added. */
+/* Dec 3 additions (slides 4-7). On phones the chart keeps a usable height and the slide scrolls instead of squeezing the chart. */
+@media(max-width:900px){
+  .slide.dec3-add{overflow-y:auto}
+  .slide.dec3-add .chart-stage{flex:none}
+  .slide.dec3-add .chart-wrap{height:260px}
+  .slide.dec3-add .chart-frame.image-card{max-height:none}
+  .slide.dec3-add .aside{gap:8px}
+  .slide.dec3-add .bignum{font-size:3.2rem}
+}

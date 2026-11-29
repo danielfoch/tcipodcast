@@ -8,7 +8,9 @@
   .slide.dec3-add{padding-bottom:124px}
 }
 @media(max-width:900px){
-  .slide.dec3-add{overflow-y:auto}
+  /* The fixed footer is 68px. End the slide above it, with the same 124px end
+     padding used on desktop, so aside and credit text never sit underneath. */
+  .slide.dec3-add{overflow-y:auto;bottom:88px;padding-bottom:124px}
   .slide.dec3-add .chart-stage{flex:none}
   .slide.dec3-add .chart-wrap{height:260px}
   .slide.dec3-add .chart-frame.image-card{max-height:none}

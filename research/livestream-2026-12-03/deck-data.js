@@ -26,20 +26,20 @@ window.DECK_DATA.variableShare = {
 };
 
 /* Q2 2026 real GDP, quarterly percent change, not annualized.
-   Statistics Canada, The Daily, Aug. 28, 2026: "Real gross domestic product (GDP) increased 0.8%
-   in the second quarter of 2026." https://www150.statcan.gc.ca/n1/daily-quotidien/260828/dq260828a-eng.htm */
+   Statistics Canada, The Daily, Nov. 30, 2026 revised the second quarter from 0.8% to 1.0%.
+   https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm
+   The Aug. 28, 2026 Daily had printed 0.8%. */
 window.DECK_DATA.q2Gdp = {
   labels: ["Q2 2026"],
-  values: [0.8]
+  values: [1.0]
 };
 
-/* Q3 2026 expectations only. The official print is not out (StatCan releases Nov. 30, 2026, 8:30 a.m. ET).
-   BoC October 2026 MPR estimate for Q3: 2% annualized, as cited by RBC.
-   RBC forecast for Q3: 1.5% annualized.
-   RBC Forward Guidance, week of Nov. 30, 2026 (Claire Fan and Abbey Xu). */
+/* Q3 2026 real GDP, quarterly percent change, not annualized.
+   Statistics Canada, The Daily, Nov. 30, 2026: real GDP rose 0.5% in the third quarter.
+   https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm */
 window.DECK_DATA.q3Gdp = {
-  labels: [["BoC October", "estimate"], "RBC forecast"],
-  values: [2.0, 1.5]
+  labels: ["Q3 2026"],
+  values: [0.5]
 };
 
 /* United Fidelity Bank, fsb, Evansville, Indiana. Closed Nov 27, 2026. FDIC press release, Nov 27, 2026.

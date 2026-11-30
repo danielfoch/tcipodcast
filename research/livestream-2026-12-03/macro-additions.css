@@ -1,1 +1,22 @@
-/* Macro addition slide styles. Empty until those slides are added. */
+/* Dec 3 additions (slide 4 onward). Credits stay at least 18px and clear the fixed footer. */
+.slide.dec3-add .credit{
+  font-size:18px;
+  line-height:1.35;
+  flex-shrink:0;
+}
+@media(min-width:901px){
+  .slide.dec3-add{padding-bottom:124px}
+}
+@media(max-width:900px){
+  /* The fixed footer is 68px. End the slide above it, with the same 124px end
+     padding used on desktop, so aside and credit text never sit underneath. */
+  .slide.dec3-add,
+  .slide.ai-dollar-bonds{overflow-y:auto;bottom:88px;padding-bottom:124px}
+  .slide.dec3-add .chart-stage,
+  .slide.ai-dollar-bonds .chart-stage{flex:none}
+  .slide.dec3-add .chart-wrap,
+  .slide.ai-dollar-bonds .chart-wrap{height:260px}
+  .slide.dec3-add .chart-frame.image-card{max-height:none}
+  .slide.dec3-add .aside{gap:8px}
+  .slide.dec3-add .bignum{font-size:3.2rem}
+}

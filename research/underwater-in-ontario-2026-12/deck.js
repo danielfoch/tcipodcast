@@ -55,19 +55,14 @@
     });
   }
   function countUp(slide){
+    // Show the source value immediately. A count-up flashes a wrong figure
+    // (0.20 on the way to 0.32) and can be screenshotted mid-flight.
+    // prefers-reduced-motion takes the same path: no animation.
     slide.querySelectorAll("[data-count]").forEach((el) => {
       const target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || "0", 10);
       const pre = el.dataset.prefix || "", suf = el.dataset.suffix || "";
       const num = (x) => el.hasAttribute("data-sep") ? x.toLocaleString("en-CA", { minimumFractionDigits: dec, maximumFractionDigits: dec }) : x.toFixed(dec);
-      const final = pre + num(target) + suf;
-      if (reduce) { el.textContent = final; return; }
-      const dur = parseInt(el.dataset.duration || "1400", 10), t0 = performance.now();
-      const step = (t) => {
-        const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-        el.textContent = p < 1 ? pre + num(target * e) + suf : final;
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
+      el.textContent = pre + num(target) + suf;
     });
   }
 

@@ -137,20 +137,38 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
 h1,h2,.lede,.credit,.aside p,.attribution{overflow-wrap:break-word}
 
 @media(max-width:800px){
-  html,body{overflow:auto;height:auto;min-height:100%}
-  .deck{height:auto;min-height:100dvh}
+  /* The slide is the scroll container. The page itself stays locked so a
+     fixed footer cannot clip a line that the slide can still scroll to. */
+  html,body{height:100%;overflow:hidden}
+  .deck{height:100%;min-height:0}
   .slide{
-    position:relative;inset:auto;display:none;height:auto;min-height:100dvh;
-    overflow:visible;transform:none;padding:20px 20px 112px;
+    position:absolute;inset:0;display:none;
+    height:100%;max-height:100%;min-height:0;
+    overflow-x:hidden;overflow-y:auto;
+    overscroll-behavior:contain;
+    justify-content:flex-start;
+    transform:none;
+    padding:12px 14px 104px;
+    -webkit-overflow-scrolling:touch;
   }
   .slide.active{display:flex}
-  .title-slide .topbar,.quote-slide .topbar{position:relative;top:auto;left:auto;max-width:100%}
-  .quote-slide{justify-content:flex-start}
-  .title-slide.episode{padding-top:12px}
-  .title-slide h1,.one-liner h1,h2{max-width:100%}
-  .chart-stage{min-height:300px}
-  .chart-wrap{height:300px;min-height:300px}
-  .many-bars .chart-stage,.many-bars .chart-wrap{height:720px;min-height:720px}
-  .footerbar{position:sticky;bottom:0}
-  .topbar .kicker{font-size:14px}
+  .title-slide,.title-slide.episode,.one-liner,.quote-slide,.statement{justify-content:flex-start;padding-top:12px}
+  .title-slide .topbar,.quote-slide .topbar{position:relative;top:auto;left:auto;max-width:100%;margin-bottom:12px}
+  .title-slide.episode h1{font-size:1.45rem;max-width:100%;line-height:1.12}
+  .title-slide h1::after{margin-top:14px}
+  .title-slide .lede,.slide .lede{font-size:1rem;margin-top:12px;max-width:100%}
+  .title-slide h1,.one-liner h1,.statement h1,.quote-slide h2,h2{max-width:100%}
+  h2{font-size:1.55rem}
+  .quote-slide h2{font-size:1.45rem}
+  .bignum{font-size:3.1rem}
+  .chart-stage,.chart-stage.has-aside{flex:none;min-height:0;display:grid;grid-template-columns:1fr}
+  .chart-frame,.chart-slot{overflow:visible;height:auto;min-height:0;flex:none}
+  .chart-wrap{height:210px;min-height:210px;flex:none}
+  .many-bars .chart-stage,.many-bars .chart-wrap{height:560px;min-height:560px}
+  .credit{flex-shrink:0}
+  .aside{gap:10px}
+  .footerbar{position:fixed}
+  .topbar{margin-bottom:10px}
+  .topbar .kicker{font-size:13px;letter-spacing:.04em}
+  .hint{margin-top:16px}
 }

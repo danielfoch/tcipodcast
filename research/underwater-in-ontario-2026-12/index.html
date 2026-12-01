@@ -831,6 +831,21 @@
         return { size: ctx.chart.width < 700 ? narrow : wide };
       }
 
+      const phone = () => window.innerWidth < 800;
+
+      function wrapLines(ctx, label, maxW) {
+        const words = String(label).split(" ").filter(Boolean);
+        const lines = [];
+        let line = "";
+        words.forEach((word) => {
+          const next = line ? line + " " + word : word;
+          if (!line || ctx.measureText(next).width <= maxW) line = next;
+          else { lines.push(line); line = word; }
+        });
+        if (line) lines.push(line);
+        return lines;
+      }
+
       function bars(id, spec) {
         const fmt = spec.fmt;
         Deck.chart(id, () => ({
@@ -849,7 +864,7 @@
             indexAxis: "y",
             responsive: true,
             maintainAspectRatio: false,
-            layout: { padding: { left: 4, right: 96, top: 8, bottom: 12 } },
+            layout: { padding: { left: 4, right: phone() ? 52 : 96, top: 8, bottom: phone() ? 20 : 12 } },
             animation: Deck.reduce ? false : { duration: 800, easing: "easeOutCubic", delay: (c) => c.type === "data" ? c.dataIndex * 60 : 0 },
             plugins: {
               legend: { display: false },
@@ -860,22 +875,56 @@
                 min: spec.min,
                 max: spec.max,
                 grid: { color: T.grid },
-                ticks: { color: T.muted, font: (ctx) => size(ctx, 18, 13), callback: (v) => fmt(Number(v)) },
-                title: { display: true, text: spec.axis, color: T.muted, font: (ctx) => size(ctx, 18, 13) }
+                ticks: {
+                  color: T.muted,
+                  autoSkip: true,
+                  maxTicksLimit: phone() ? 4 : 8,
+                  maxRotation: 0,
+                  minRotation: 0,
+                  font: (ctx) => size(ctx, 18, 12),
+                  callback: (v) => {
+                    const full = fmt(Number(v));
+                    if (!phone() || full.indexOf("%") === -1) return full;
+                    return full.replace(/(\.\d*?)0+(%)/, "$1$2").replace(/\.(%)/, "$1");
+                  }
+                },
+                title: { display: true, text: spec.axis, color: T.muted, font: (ctx) => size(ctx, 18, 11) }
               },
               y: {
                 grid: { display: false },
                 afterFit(scale) {
-                  const px = scale.chart.width < 700 ? 13 : 18;
+                  const narrow = scale.chart.width < 700;
+                  const px = narrow ? 13 : 18;
                   const c = scale.chart.ctx;
                   c.save();
                   c.font = "700 " + px + "px \"DM Sans\", sans-serif";
+                  const cap = narrow ? Math.min(118, scale.chart.width * 0.40) : scale.chart.width;
                   let w = 0;
-                  scale.chart.data.labels.forEach((label) => { w = Math.max(w, c.measureText(String(label)).width); });
+                  scale.chart.data.labels.forEach((label) => {
+                    const lines = narrow ? wrapLines(c, label, cap) : [String(label)];
+                    lines.forEach((line) => { w = Math.max(w, c.measureText(line).width); });
+                  });
                   c.restore();
-                  scale.width = Math.ceil(w + 16);
+                  const room = narrow ? scale.chart.width * 0.42 : w + 16;
+                  scale.width = Math.ceil(Math.min(w + 14, room));
                 },
-                ticks: { color: T.text, autoSkip: false, font: (ctx) => ({ size: ctx.chart.width < 700 ? 13 : 18, weight: 700 }) }
+                ticks: {
+                  color: T.text,
+                  autoSkip: false,
+                  padding: 4,
+                  font: (ctx) => ({ size: ctx.chart.width < 700 ? 13 : 18, weight: 700 }),
+                  callback(value) {
+                    const label = this.getLabelForValue(value);
+                    if (this.chart.width >= 700) return label;
+                    const c = this.chart.ctx;
+                    c.save();
+                    c.font = "700 13px \"DM Sans\", sans-serif";
+                    const cap = Math.min(118, this.chart.width * 0.40);
+                    const lines = wrapLines(c, label, cap);
+                    c.restore();
+                    return lines.length > 1 ? lines : label;
+                  }
+                }
               }
             }
           },
@@ -883,28 +932,50 @@
             id: id + "-labels",
             afterDatasetsDraw(chart) {
               const ctx = chart.ctx;
-              const px = chart.width < 700 ? 13 : 18;
+              const narrow = chart.width < 700;
+              const px = narrow ? 13 : 18;
               ctx.save();
               ctx.font = "700 " + px + "px \"DM Sans\", sans-serif";
-              ctx.textBaseline = "middle";
               const plotLeft = chart.chartArea.left;
               const plotRight = chart.chartArea.right;
+              const plotTop = chart.chartArea.top;
+              const plotBottom = chart.chartArea.bottom;
+              const placed = [];
+              const hits = (box) => placed.some((p) => box.x < p.x + p.w && box.x + box.w > p.x && box.y < p.y + p.h && box.y + box.h > p.y);
               chart.getDatasetMeta(0).data.forEach((bar, i) => {
                 if (!bar || !Number.isFinite(bar.x)) return;
                 const text = fmt(spec.values[i]);
                 const tw = ctx.measureText(text).width;
+                const th = px + 2;
                 const negative = spec.values[i] < 0;
-                let x = negative ? bar.x - tw - 8 : bar.x + 8;
-                if (negative && x < plotLeft + 2) x = bar.x + 8;
-                if (!negative && x + tw > plotRight - 2) x = bar.x - tw - 8;
-                if (x < 4) x = 4;
-                if (x + tw > chart.width - 4) x = chart.width - tw - 4;
+                const fits = (x, y, baseline) => {
+                  const top = baseline === "bottom" ? y - th : y - th / 2;
+                  const box = { x, y: top, w: tw, h: th };
+                  const inPlot = box.x >= plotLeft + 1 && box.x + box.w <= plotRight - 1 && box.y >= plotTop && box.y + box.h <= plotBottom;
+                  return inPlot && !hits(box) ? box : null;
+                };
+                const outside = negative ? bar.x - tw - 8 : bar.x + 8;
+                const inside = negative ? bar.x + 8 : bar.x - tw - 8;
+                const aboveX = Math.max(plotLeft + 2, Math.min(plotRight - tw - 2, bar.x - tw / 2));
+                const choices = [
+                  { x: outside, y: bar.y, baseline: "middle" },
+                  { x: inside, y: bar.y, baseline: "middle" },
+                  { x: aboveX, y: bar.y - bar.height / 2 - 2, baseline: "bottom" }
+                ];
+                let chosen = null;
+                for (const c of choices) {
+                  const box = fits(c.x, c.y, c.baseline);
+                  if (box) { chosen = { ...c, box }; break; }
+                }
+                if (!chosen) return;
+                placed.push(chosen.box);
+                ctx.textAlign = "left";
+                ctx.textBaseline = chosen.baseline;
                 ctx.lineWidth = 4;
                 ctx.strokeStyle = "rgba(6,19,29,.92)";
-                ctx.strokeText(text, x, bar.y);
+                ctx.strokeText(text, chosen.x, chosen.y);
                 ctx.fillStyle = T.text;
-                ctx.textAlign = "left";
-                ctx.fillText(text, x, bar.y);
+                ctx.fillText(text, chosen.x, chosen.y);
               });
               ctx.restore();
             }
@@ -984,7 +1055,7 @@
         values: D.sparksVolume.values,
         hot: [0, 1], min: -20, max: 0,
         axis: "Percent, about, within six months",
-        fmt: (v) => "-" + Math.abs(v) + "%"
+        fmt: (v) => Number(v) === 0 ? "0%" : "-" + Math.abs(Number(v)) + "%"
       });
       bars("used-terms", {
         labels: D.usedTerms.labels,

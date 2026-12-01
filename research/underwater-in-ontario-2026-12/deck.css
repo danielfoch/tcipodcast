@@ -164,7 +164,8 @@ h1,h2,.lede,.credit,.aside p,.attribution{overflow-wrap:break-word}
   .chart-stage,.chart-stage.has-aside{flex:none;min-height:0;display:grid;grid-template-columns:1fr}
   .chart-frame,.chart-slot{overflow:visible;height:auto;min-height:0;flex:none}
   .chart-wrap{height:210px;min-height:210px;flex:none}
-  .many-bars .chart-stage,.many-bars .chart-wrap{height:560px;min-height:560px}
+  .many-bars .chart-stage{height:min(520px, calc(100dvh - 320px));min-height:300px}
+  .many-bars .chart-wrap{height:100%;min-height:0}
   .credit{flex-shrink:0}
   .aside{gap:10px}
   .footerbar{position:fixed}

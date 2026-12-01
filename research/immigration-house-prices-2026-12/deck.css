@@ -121,11 +121,12 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
   color:var(--text);font-size:18px;line-height:1.45;
 }
 @media(max-width:900px){
-  .slide{overflow-y:auto}
+  .slide{overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:108px}
+  .chart-stage{flex:0 0 auto;min-height:min(380px,46vh)}
   .kicker{font-size:14px;letter-spacing:.1em}
   .credit,.hint{font-size:16px}
   .counter{font-size:16px}
   h2{font-size:1.65rem}
-  .chart-wrap{min-height:200px}
+  .chart-wrap{min-height:min(360px,42vh)}
   .deck.show-notes .slide.active > .speaker-notes{font-size:16px;right:16px;left:16px}
 }

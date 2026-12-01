@@ -1422,8 +1422,20 @@
     });
     (function () {
       const T = Deck.theme;
-      if (window.Chart) Chart.defaults.font.size = 18;
-      const sizeFor = (w) => (!w || w >= 1100 ? 18 : 13);
+      const tickSize = (narrow) => (narrow ? 11 : 14);
+      function wrapWords(text, maxChars) {
+        const cap = Math.max(8, maxChars);
+        const words = String(text).split(/\s+/).filter(Boolean);
+        const lines = [];
+        let line = "";
+        words.forEach((word) => {
+          const next = line ? line + " " + word : word;
+          if (line && next.length > cap) { lines.push(line); line = word; }
+          else line = next;
+        });
+        if (line) lines.push(line);
+        return lines.length <= 1 ? (lines[0] || text) : lines;
+      }
       function fmt(cfg, v) {
         const d = cfg.decimals == null ? (cfg.kind === "percent" || cfg.kind === "rate" ? 1 : 0) : cfg.decimals;
         if (cfg.kind === "percent" || cfg.kind === "rate" || cfg.kind === "number") {
@@ -1440,6 +1452,9 @@
       Object.keys(window.DECK_DATA.charts).forEach((id) => {
         const cfg = window.DECK_DATA.charts[id];
         Deck.chart(id, () => {
+          const canvas = document.getElementById(id);
+          const w = canvas ? canvas.clientWidth : 0;
+          const narrow = w > 0 && w < 700;
           const datasets = cfg.series.map((series) => {
             if (series.type === "line") {
               return {
@@ -1457,11 +1472,44 @@
           const value = cfg.horizontal ? "x" : "y";
           const cat = cfg.horizontal ? "y" : "x";
           const scales = {};
+          const catCount = Math.max(1, cfg.labels.length);
+          const size = tickSize(narrow);
+          const slot = narrow && !cfg.horizontal ? Math.max(36, (w * 0.55) / catCount) : 180;
+          const labelChars = Math.max(8, Math.floor(slot / (size * 0.58)));
+          const twoLines = (label) => {
+            const text = String(label);
+            const words = text.split(/\s+/).filter(Boolean);
+            if (words.length >= 2) {
+              let best = [words[0], words.slice(1).join(" ")];
+              for (let i = 1; i < words.length; i++) {
+                const pair = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+                if (Math.max(pair[0].length, pair[1].length) < Math.max(best[0].length, best[1].length)) best = pair;
+              }
+              return best;
+            }
+            const year = text.match(/^(.*?)([-/])(\d{2,4})$/);
+            if (year) return [year[1] + year[2], year[3]];
+            return [text, "\u00a0"];
+          };
+          let wrapped = cfg.labels.map((label) => {
+            const lines = wrapWords(label, labelChars);
+            return Array.isArray(lines) ? lines : [lines];
+          });
+          const mixed = wrapped.some((lines) => lines.length > 1) && wrapped.some((lines) => lines.length === 1);
+          if (narrow && !cfg.horizontal && mixed) wrapped = cfg.labels.map(twoLines);
+          const stagger = narrow && !cfg.horizontal && catCount >= 3 && wrapped.every((lines) => lines.length === 1);
           scales[cat] = {
             grid: { display: false },
             ticks: {
-              color: T.text, autoSkip: false, maxRotation: 0, minRotation: 0,
-              font: (ctx) => ({ size: sizeFor(ctx.chart && ctx.chart.width), weight: 700 }),
+              color: T.text, autoSkip: false, maxRotation: 0, minRotation: 0, padding: narrow ? 6 : 4,
+              font: () => ({ size, weight: 700 }),
+              callback(value, index) {
+                const label = cfg.labels[value] == null ? value : cfg.labels[value];
+                if (!narrow || cfg.horizontal) return label;
+                const stack = wrapped[value] || [label];
+                if (stagger && index % 2 === 1) return ["\u00a0", ...stack];
+                return stack.length === 1 ? stack[0] : stack;
+              },
             },
           };
           scales[value] = {
@@ -1469,12 +1517,16 @@
             suggestedMin: cfg.min, suggestedMax: cfg.max,
             grid: { color: T.grid },
             title: {
-              display: true, text: cfg.yTitle, color: T.muted,
-              font: (ctx) => ({ size: sizeFor(ctx.chart && ctx.chart.width), weight: 700 }),
+              display: true,
+              text: narrow ? wrapWords(cfg.yTitle, 18) : cfg.yTitle,
+              color: T.muted,
+              font: () => ({ size, weight: 700 }),
+              padding: narrow ? 6 : 4,
             },
             ticks: {
               color: T.muted,
-              font: (ctx) => ({ size: sizeFor(ctx.chart && ctx.chart.width) }),
+              padding: 4,
+              font: () => ({ size }),
               callback: (v) => fmt(cfg, v),
             },
           };
@@ -1486,11 +1538,18 @@
             options: {
               indexAxis: cfg.horizontal ? "y" : "x",
               responsive: true, maintainAspectRatio: false,
-              layout: { padding: { top: cfg.horizontal ? 8 : 36, right: cfg.horizontal ? 128 : 8, bottom: 4, left: 4 } },
+              layout: {
+                padding: {
+                  top: cfg.horizontal ? 12 : (narrow ? 32 : 36),
+                  right: cfg.horizontal ? (narrow ? 96 : 128) : (narrow ? 28 : 12),
+                  bottom: narrow && !cfg.horizontal ? 22 : 10,
+                  left: narrow ? 12 : 8,
+                },
+              },
               plugins: {
                 legend: {
                   display: cfg.series.length > 1,
-                  labels: { color: T.text, usePointStyle: true, font: { size: 18, weight: 700 } },
+                  labels: { color: T.text, usePointStyle: true, font: { size, weight: 700 } },
                 },
                 tooltip: { callbacks: { label: (c) => c.dataset.label + ": " + fmt(cfg, c.raw) } },
               },
@@ -1499,7 +1558,8 @@
             plugins: [{
               id: "valueLabels-" + id,
               afterDatasetsDraw(chart) {
-                const size = chart.width >= 1100 ? 18 : 12;
+                const size = chart.width < 700 ? 11 : 14;
+                const slotW = chart.chartArea ? chart.chartArea.width / Math.max(1, cfg.labels.length) : 80;
                 chart.data.datasets.forEach((ds, di) => {
                   if (ds.type === "line") return;
                   const meta = chart.getDatasetMeta(di);
@@ -1509,6 +1569,10 @@
                     const ctx = chart.ctx;
                     ctx.save();
                     ctx.font = "700 " + size + "px \"DM Sans\", sans-serif";
+                    if (!cfg.horizontal && chart.width < 700 && ctx.measureText(text).width > slotW - 6) {
+                      ctx.restore();
+                      return;
+                    }
                     ctx.lineWidth = 4;
                     ctx.strokeStyle = "rgba(6,19,29,.92)";
                     ctx.fillStyle = T.text;

@@ -17,6 +17,8 @@ const siteEntries = [
   'episodes',
   'shows',
   'research',
+  // Unlisted 2027 sponsor kit. Do not add it to the sitemap, nav, or research index.
+  'sponsors',
 ];
 
 const failures = [];

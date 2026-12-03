@@ -283,9 +283,35 @@
       <p class="speaker-notes">The reported quarterly series ends June 30, 2026. FRED dates quarters by their starting date; chart positions use quarter end. Q2 calculation: ($93.607725T public equities − $15.969055T fund shares) / $32.563T GDP × 100 = 238.4258%. The separate Dec. 2 estimate is the source's rounded 231%, not a new Fed observation. Quarterly history is the downloaded source snapshot, not a splice with Wilshire or another market series. Historical peak labels are computed within the dot-com, pre-GFC, pandemic and recent periods. Rates, overseas earnings, and changing profit shares limit comparisons. Next scheduled Fed release is Dec. 10. Retrieved Dec. 3, 2026.</p>
     </section>
 
+    <section class="slide bitcoin-gold-slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/">
+          <img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network">
+        </a>
+        <span class="kicker">The Canadian Investor · Livestream notes</span>
+      </div>
+
+      <span class="kicker">Bitcoin / gold futures · Dec. 2, 2016 – Dec. 2, 2026</span>
+      <h2 style="margin-bottom:24px">One bitcoin buys 16.0 ounces of gold.</h2>
+      <div class="chart-stage has-aside">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="bitcoin-gold-indicator" aria-label="Ten-year Bitcoin to gold futures ratio, in troy ounces per bitcoin. Daily observations on matching dates, December 2 2016 through December 2 2026. Latest 16.00. Downloadable data below."></canvas></div></div>
+        <div class="aside">
+          <div class="bignum">16.0<span style="font-size:.35em"> oz</span></div>
+          <p>Per bitcoin · Dec. 2, 2026 close</p>
+          <button id="bitcoin-gold-replay" type="button" style="align-self:flex-start;background:transparent;border:1px solid var(--teal);border-radius:6px;padding:7px 14px;font-size:15px">↻ Replay chart</button>
+          <p>• Rising line: bitcoin gains against gold.</p>
+          <p>• 60% below the 10-year ratio high of 39.9 oz.</p>
+          <p>• Relative prices, not an investment total return.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Yahoo Finance <a href="https://finance.yahoo.com/quote/BTC-USD/history/" target="_blank" rel="noopener">BTC-USD</a> / <a href="https://finance.yahoo.com/quote/GC=F/history/" target="_blank" rel="noopener">GC=F gold futures</a>, daily unadjusted closes. Gold is the front-month futures proxy, not spot bullion. Retrieved Dec. 3, 2026.</p>
+      <p class="credit data-credit"><a href="./bitcoin-gold-data.csv" download>Download prices and ratios</a> · 2,515 matching-date observations. USD per BTC ÷ USD per troy oz. Weekends and missing dates excluded; no forward filling. Daily closing times differ.</p>
+      <p class="speaker-notes">The ratio removes the common dollar unit. A falling line means bitcoin underperforms the gold futures price. Latest inputs: BTC $58,867.99; gold futures $3,679.50 per troy ounce. Daily source date labels are matched, but Bitcoin trades around the clock and gold futures have different session closes. The series is not a simultaneous tradable spread. Futures contract rolls and futures-versus-spot basis can affect comparisons. The 10-year high is 39.8725 oz on 2024-12-17; labels mark the highest matching-date observations in 2017, 2021 and 2024 plus the latest point. Chart excludes the incomplete Dec. 3 session.</p>
+    </section>
+
     <div class="footerbar">
       <div class="progress" aria-hidden="true"><span></span></div>
-      <div class="counter">1 / 12</div>
+      <div class="counter">1 / 13</div>
       <div class="navbtns">
         <button type="button" data-prev aria-label="Previous slide">‹</button>
         <button type="button" data-next aria-label="Next slide">›</button>
@@ -297,6 +323,8 @@
   <script src="./deck.js"></script>
   <script src="./buffett-data.js"></script>
   <script src="./buffett-chart.js"></script>
+  <script src="./bitcoin-gold-data.js"></script>
+  <script src="./bitcoin-gold-chart.js"></script>
   <script>
     document.addEventListener("keydown", (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;

@@ -16,6 +16,24 @@
       ]
     },
     {
+      "source": "/merch-style-guide/a53b6640a177",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/merch-style-guide/a53b6640a177/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": "/merch-style-guide/a53b6640a177/:path*",
       "headers": [
         {

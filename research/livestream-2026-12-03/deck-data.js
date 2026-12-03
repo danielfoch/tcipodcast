@@ -87,3 +87,50 @@ window.DECK_DATA.youthDuration = {
   women: [10.7,13.1,12.7,12.3,11.5,11.8,14.8,19.9,17.8,15.4,14.0,14.2,10.0,10.0,9.7,13.2,14.1,15.8,15.3,13.7,13.1,11.7,10.2,7.6,6.2,5.4,6.4,5.4,5.4,5.2,4.7,3.9,3.7,5.5,7.2,8.2,8.5,9.3,9.7,7.9,7.8,8.0,5.7,5.7,7.3,11.4,6.8,7.9,11.9,14.4,17.5],
   men: [10.5,11.8,12.0,10.9,10.7,12.8,17.1,23.5,19.0,17.1,15.7,14.4,10.8,10.5,11.5,15.4,18.6,20.3,18.9,15.2,14.8,12.8,11.4,10.0,8.3,6.6,6.1,7.2,6.5,6.5,4.7,4.2,4.6,7.6,8.7,9.2,8.7,9.3,9.9,10.4,9.5,9.8,7.3,7.6,9.7,16.1,7.3,9.0,12.5,17.2,17.9]
 };
+
+/* Official New York Fed SOFR, selected prints only. Not the daily path.
+   Dec. 2, 2025: 4.01, the last print at or above 4% before Nov. 30, 2026.
+   May 20, 2026: 3.50, the 2026 low.
+   Nov. 27, 2026: 3.98. Nov. 30, 2026: 4.03, the only 2026 print at or above 4.00%.
+   https://www.newyorkfed.org/markets/reference-rates/sofr
+   https://fred.stlouisfed.org/series/sofr */
+window.DECK_DATA.sofrPrints = {
+  labels: [["Dec. 2", "2025"], ["May 20", "2026 low"], ["Nov. 27", "2026"], ["Nov. 30", "2026"]],
+  values: [4.01, 3.50, 3.98, 4.03],
+  line: 4.00
+};
+
+/* New York Fed standing repo, temporary open market operations, USD billions.
+   Nov. 27 23.150, Nov. 30 41.668, Dec. 1 34.010. Official sum 98.828.
+   Comparison: 245.0 over the three business days Sept. 15, 16 and 18, 2008.
+   https://www.newyorkfed.org/markets/desk-operations/repo
+   https://fred.stlouisfed.org/series/RPONTTLD */
+window.DECK_DATA.fedRepo = {
+  labels: [["This week", "3 business days"], ["Sept. 2008", "3 business days"]],
+  days: [
+    { label: "Nov. 27", value: 23.150 },
+    { label: "Nov. 30", value: 41.668 },
+    { label: "Dec. 1", value: 34.010 }
+  ],
+  sum: 98.828,
+  gfcLabel: "Sept. 2008",
+  gfc: 245
+};
+
+/* US Treasury daily par yield, 10-year, official closes from Nov. 19 to Dec. 1, 2026.
+   Every business day in that window. Nov. 26 was a holiday, so it is not missing from this list.
+   https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026 */
+window.DECK_DATA.tenYear = {
+  labels: ["Nov. 19", "Nov. 20", "Nov. 23", "Nov. 24", "Nov. 25", "Nov. 27", "Nov. 30", "Dec. 1"],
+  values: [5.04, 4.92, 4.92, 4.91, 4.85, 4.94, 4.93, 5.06],
+  line: 5.00
+};
+
+/* Oracle 5-year CDS, basis points. Vendors stay separate.
+   S&P Global Ratings: 198 on Dec. 5, 2008.
+   Reuters, citing S&P Global Market Intelligence: 356 on Nov. 25, 2026.
+   Bloomberg chart in the Global Markets Investor post: 371, stamped Nov. 25. Not an independent pull. */
+window.DECK_DATA.oracleCds = {
+  labels: [["S&P", "Dec. 5, 2008"], ["Reuters / S&P", "Nov. 25, 2026"], ["Bloomberg chart", "Nov. 25, claim"]],
+  values: [198, 356, 371]
+};

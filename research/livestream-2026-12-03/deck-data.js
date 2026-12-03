@@ -42,6 +42,29 @@ window.DECK_DATA.q3Gdp = {
   values: [0.5]
 };
 
+/* Q3 2026 residential investment, quarterly percent change, not annualized.
+   Statistics Canada, The Daily, Nov. 30, 2026, "Investment in residential structures bolstered by increase in renovations."
+   https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm
+   Residential structures +2.5, renovations +4.5, new construction +1.4, ownership transfer costs +1.2
+   (ownership transfer costs rose 6.6 in Q2). */
+window.DECK_DATA.housingQ3 = {
+  labels: ["Renovations", "New construction", ["Resale", "costs"], "All residential"],
+  values: [4.5, 1.4, 1.2, 2.5]
+};
+
+/* Monthly percent change in real GDP by industry, all industries, Canada.
+   Levels: Statistics Canada Table 36-10-0434-01, chained (2017) dollars, seasonally adjusted at annual rates.
+   CSV https://www150.statcan.gc.ca/n1/tbl/csv/36100434-eng.zip dated Nov. 30, 2026.
+   Each printed month is (level / previous level - 1) * 100, rounded half up to 1 decimal.
+   September 2026 level 2,383,264 vs August 2,390,036 = -0.283, which rounds to -0.3, matching The Daily.
+   October 2026 is NOT in the table. It is the advance estimate +0.2 from The Daily, Nov. 30, 2026,
+   https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130b-eng.htm and is flagged advance: true. */
+window.DECK_DATA.monthlyGdp = {
+  months: ["2025-05","2025-06","2025-07","2025-08","2025-09","2025-10","2025-11","2025-12","2026-01","2026-02","2026-03","2026-04","2026-05","2026-06","2026-07","2026-08","2026-09","2026-10"],
+  changes: [-0.2,-0.1,0.5,-0.1,0.3,-0.2,0.1,0.1,0.0,0.2,-0.1,0.6,0.4,0.5,0.0,0.0,-0.3,0.2],
+  advance: [false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true]
+};
+
 /* United Fidelity Bank, fsb, Evansville, Indiana. Closed Nov 27, 2026. FDIC press release, Nov 27, 2026.
    As of Sept 30, 2026: about $5.9B total assets, $5.4B total deposits. Estimated cost to the DIF: $1.83B. USD billions.
    The third label is wrapped so it stays inside the axis at 390px wide. */

@@ -256,9 +256,35 @@
       <p class="speaker-notes">Say it once more and stop. Banks are selling AI loan risk; a U.S. bank failure lands on the deposit insurance fund; 36% of Canadian chartered-bank mortgage balances float into a Dec. 9 decision, with growth slowing and young people waiting longer for work.</p>
     </section>
 
+    <section class="slide buffett-slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/">
+          <img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network">
+        </a>
+        <span class="kicker">The Canadian Investor · Livestream notes</span>
+      </div>
+
+      <span class="kicker">U.S. public-company market value / nominal GDP · 1970–2026</span>
+      <h2 style="margin-bottom:24px">The Buffett indicator remains near record highs.</h2>
+      <div class="chart-stage has-aside">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="buffett-indicator" aria-label="Buffett indicator quarterly history from 1970 through Q2 2026, 238.4 percent. Separate December 2, 2026 estimate: 231 percent. Downloadable data below."></canvas></div></div>
+        <div class="aside">
+          <div class="bignum">231%</div>
+          <p>Dec. 2, 2026 close <strong>estimate</strong></p>
+          <p class="muted">Latest reported quarter:<br><strong>238.4% · Q2 2026</strong></p>
+          <p>• Stocks are worth more than twice annual U.S. output.</p>
+          <p>• Foreign earnings and profit margins complicate historical comparisons.</p>
+          <p>• A valuation gauge, not a timing signal.</p>
+        </div>
+      </div>
+      <p class="credit">Sources: <a href="https://www.thetrading.tools/buffett-indicator" target="_blank" rel="noopener">The Trading Tools, Dec. 2 snapshot</a>; <a href="https://fred.stlouisfed.org/series/BOGZ1LM883164115Q" target="_blank" rel="noopener">Fed Z.1 public equities</a>; <a href="https://fred.stlouisfed.org/series/GDP" target="_blank" rel="noopener">BEA nominal GDP via FRED</a>. Company equity excludes ETF and closed-end fund shares throughout. Quarterly market value / same-quarter GDP (annual rate) × 100.</p>
+      <p class="credit data-credit"><a href="./buffett-source.csv" download>Download source CSV</a> · Fed release Sept. 11, 2026. Dashed estimate: Q2 company value scaled by VTI price change (−1.5%), over Q3 GDP ($33.056T; Nov. 25 vintage). No daily history implied.</p>
+      <p class="speaker-notes">The reported quarterly series ends June 30, 2026. FRED dates quarters by their starting date; chart positions use quarter end. Q2 calculation: ($93.607725T public equities − $15.969055T fund shares) / $32.563T GDP × 100 = 238.4258%. The separate Dec. 2 estimate is the source's rounded 231%, not a new Fed observation. Quarterly history is the downloaded source snapshot, not a splice with Wilshire or another market series. Historical peak labels are computed within the dot-com, pre-GFC, pandemic and recent periods. Rates, overseas earnings, and changing profit shares limit comparisons. Next scheduled Fed release is Dec. 10. Retrieved Dec. 3, 2026.</p>
+    </section>
+
     <div class="footerbar">
       <div class="progress" aria-hidden="true"><span></span></div>
-      <div class="counter">1 / 11</div>
+      <div class="counter">1 / 12</div>
       <div class="navbtns">
         <button type="button" data-prev aria-label="Previous slide">‹</button>
         <button type="button" data-next aria-label="Next slide">›</button>
@@ -268,6 +294,8 @@
   <script src="./chart.umd.min.js"></script>
   <script src="./deck-data.js"></script>
   <script src="./deck.js"></script>
+  <script src="./buffett-data.js"></script>
+  <script src="./buffett-chart.js"></script>
   <script>
     document.addEventListener("keydown", (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return;

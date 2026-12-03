@@ -11,12 +11,23 @@
   /* The fixed footer is 68px. End the slide above it, with the same 124px end
      padding used on desktop, so aside and credit text never sit underneath. */
   .slide.dec3-add,
-  .slide.ai-dollar-bonds{overflow-y:auto;bottom:88px;padding-bottom:124px}
+  .slide.ai-dollar-bonds,
+  .slide.buffett-slide,
+  .slide.bitcoin-gold-slide{overflow-y:auto;bottom:88px;padding-bottom:124px}
   .slide.dec3-add .chart-stage,
-  .slide.ai-dollar-bonds .chart-stage{flex:none}
+  .slide.ai-dollar-bonds .chart-stage,
+  .slide.buffett-slide .chart-stage,
+  .slide.bitcoin-gold-slide .chart-stage{flex:none}
   .slide.dec3-add .chart-wrap,
   .slide.ai-dollar-bonds .chart-wrap{height:260px}
+  /* These two charts use fixed 15px axis titles. A short canvas leaves no plot. */
+  .slide.buffett-slide .chart-wrap,
+  .slide.bitcoin-gold-slide .chart-wrap{height:520px}
   .slide.dec3-add .chart-frame.image-card{max-height:none}
-  .slide.dec3-add .aside{gap:8px}
-  .slide.dec3-add .bignum{font-size:3.2rem}
+  .slide.dec3-add .aside,
+  .slide.buffett-slide .aside,
+  .slide.bitcoin-gold-slide .aside{gap:8px}
+  .slide.dec3-add .bignum,
+  .slide.buffett-slide .bignum,
+  .slide.bitcoin-gold-slide .bignum{font-size:3.2rem}
 }

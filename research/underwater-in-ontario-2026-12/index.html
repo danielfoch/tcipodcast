@@ -1,0 +1,1079 @@
+<!--
+  How to add a slide: paste a <section class="slide" data-slide> before .footerbar.
+  Chart: kicker names the period, h2 is the title, canvas sits in .chart-wrap, axis ticks name the units, then <p class="credit"> for the source and <p class="credit data-credit"> for the dataset. Put values in deck-data.js and call Deck.chart before Deck.start().
+  Speaker notes: <p class="speaker-notes"> inside the section. Off the canvas until N is pressed.
+  Few words. No em dashes. Mortgage and policy rates cite WOWA only.
+-->
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <base href="./">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Underwater in Ontario | TCI research</title>
+  <link rel="icon" href="./logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./deck.css">
+</head>
+<body>
+  <div class="deck">
+    <div class="cam-zone" aria-hidden="true"></div>
+
+    <section class="slide title-slide theme-ink episode active" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/">
+          <img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network">
+        </a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">December 2026 · Nick Hill and Dan Foch</span>
+      <h1>Underwater in Ontario: Equifax's 13-Year Delinquency High and What a December Hike Does</h1>
+      <p class="lede">By the end you'll know who in Canada owes more than their home is worth, why most of them are fine for now, and what a December 9 hike does to that.</p>
+      <p class="lede">Being underwater only costs you money when you have to sell or refinance, and a December hike pushes more people into having to.</p>
+      <p class="hint">Arrow keys move. N shows notes.</p>
+      <p class="speaker-notes">Block 1, cold open, about 2 minutes. Say the promise, then the big idea, once. Nick: Equifax Q3, out Nov. 24, delinquency 0.32%, highest since tracking began in 2013. 7.2% of condo mortgages likely underwater. Bank decides Dec. 9. Markets say 60% chance of a hike, WOWA CORRA forwards Nov. 23. Dan: what an underwater owner says when they phone you. No record date and no episode number on the run sheet.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 2 · Q3 2026 · 90+ day mortgage balances</span>
+      <h2 style="margin-bottom:16px">Mortgage delinquency is 0.32%.</h2>
+      <div class="chart-stage has-aside">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="delinq" aria-label="90+ day mortgage balance delinquency, 0.32 percent, Q3 2026. Axis runs from 0 to 1 percent."></canvas></div></div>
+        <div class="aside">
+          <div class="bignum" data-count="0.32" data-decimals="2" data-suffix="%">0.32%</div>
+          <p>Highest since Equifax began tracking this in 2013.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Mortgage delinquencies reach a 13-year high</a>.</p>
+      <p class="credit data-credit">90+ day mortgage balance delinquency, 0.32%. The axis tops out at 1% so the bar stays in scale.</p>
+      <p class="speaker-notes">Dan's question on this block: 0.32% sounds tiny. Why should anyone care? Because it is the highest since 2013, it has risen for 16 quarters, and the dollars are slipping faster than the count. Ontario and B.C. are 91% of the growth.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 2 · Q3 2026 vs Q3 2025</span>
+      <h2 style="margin-bottom:16px">That rate is up 31.1% in a year.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="31.1" data-decimals="1" data-suffix="%">31.1%</div>
+          <p>Year-over-year rise in the 90+ day mortgage balance delinquency rate.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">Up 31.1% year over year. This is the change in the rate, not 31.1% of mortgages.</p>
+      <p class="speaker-notes">Say "up 31.1% from a year ago," then pause. Do not let it land as "31% of mortgages are late." The level is 0.32%.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 2 · through Q3 2026</span>
+      <h2 style="margin-bottom:16px">Sixteen straight quarterly rises.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="16">16</div>
+          <p>Consecutive quarters of higher mortgage delinquency.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. Rebecca Oakes: delinquencies have been climbing for four years. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">Sixteenth consecutive quarterly increase. Equifax does not print the 16 earlier rates in this release, so there is no path chart.</p>
+      <p class="speaker-notes">No sparkline. The release gives the count of rises, not the 16 quarterly readings. Do not sketch a line from memory.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 2 · yearly growth · Q3 2026</span>
+      <h2 style="margin-bottom:16px">Ontario and B.C. are 91% of the growth.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="91" data-suffix="%">91%</div>
+          <p>Share of the yearly growth in seriously late mortgages.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">Ontario and British Columbia homeowners account for 91% of the annual growth in severely delinquent mortgage accounts.</p>
+      <p class="speaker-notes">This is their share of the growth, not their share of all late mortgages. The other provinces are the remaining 9% of the growth. Equifax states the 91%, not a province-by-province split of that growth.</p>
+    </section>
+
+    <section class="slide quote-slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 2 · Rebecca Oakes · Nov. 24, 2026</span>
+      <h2>"The dollar value of delinquent mortgages is rising much faster than the actual number."</h2>
+      <p class="attribution">Rebecca Oakes, Equifax Canada. Bigger mortgages are the ones slipping.</p>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="speaker-notes">Oakes, vice president of advanced analytics. Quote her. The release does not give the dollar growth and the count growth as two numbers, so do not invent the gap.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 2 · non-mortgage delinquency · Q3 2026</span>
+      <h2 style="margin-bottom:16px">Mortgage holders are slipping on other credit.</h2>
+      <div class="chart-stage">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="other-credit" aria-label="Year-over-year change in non-mortgage delinquency, Q3 2026. Mortgage holders up 9.8 percent. Consumers with no mortgage, a 3.4 percent improvement, drawn as minus 3.4."></canvas></div></div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">Mortgage holders, non-mortgage delinquency up 9.8% year over year. Consumers without a mortgage, a 3.4% improvement, drawn as -3.4.</p>
+      <p class="speaker-notes">People with a mortgage got 9.8% worse on their other credit. People with no mortgage got 3.4% better. Equifax calls the second an improvement. The minus sign is that reading, so say "3.4% better," not "delinquency of minus 3.4."</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 2 · Q3 2026</span>
+      <h2 style="margin-bottom:16px">Consumer debt is $2.74 trillion.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="2.74" data-decimals="2" data-prefix="$" data-suffix="T">$2.74T</div>
+          <p>Up 4.68% from a year earlier.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">Total Canadian consumer debt $2.74 trillion, up 4.68% year over year.</p>
+      <p class="speaker-notes">One sentence, then move on. The release also says up 2.07% from the previous quarter. Use that only if someone asks. Nick's question for Dan: clients with big 2021 and 2022 mortgages, who is renewing into a higher payment this year?</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 3 · Q3 2026 · Equifax estimate</span>
+      <h2 style="margin-bottom:16px">Ontario holds about 70% of underwater mortgages.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="70" data-suffix="%">70%</div>
+          <p>Estimated share of Canadian mortgages in negative equity.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">Ontario accounts for an estimated 70% of mortgages in negative equity. Equifax's estimate. Likely underwater.</p>
+      <p class="speaker-notes">Say "estimated" and "likely." This is not a land-title count, and it is not from the Bank of Canada papers.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 3 · share of that province's mortgages · Q3 2026</span>
+      <h2 style="margin-bottom:16px">5% of Ontario mortgages are likely underwater.</h2>
+      <div class="chart-stage">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="underwater-prov" aria-label="Share of mortgages in negative equity, Q3 2026, Equifax estimate. Ontario 5 percent, British Columbia 1.85 percent, Quebec 1.10 percent."></canvas></div></div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">Ontario 5% of mortgages in the province. British Columbia 1.85%. Quebec 1.10%. Equifax estimates. The 5% is a different cut from Ontario's 70% share of the national count.</p>
+      <p class="speaker-notes">Two different cuts. 70% is Ontario's share of Canada's underwater mortgages. 5% is the share of Ontario mortgages. B.C. 1.85%, Quebec 1.10%. The debate later asks if Ontario's 5% is above 5% a year from now.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 3 · likely underwater · Q3 2026</span>
+      <h2 style="margin-bottom:16px">Condos 7.2%. Freeholds 2.7%.</h2>
+      <div class="chart-stage">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="condo-freehold" aria-label="Share of mortgages likely in negative equity, Q3 2026. Condominiums 7.2 percent. Freehold houses 2.7 percent."></canvas></div></div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">About 7.2% of condominium mortgages are likely in negative equity, compared with 2.7% of freehold house mortgages.</p>
+      <p class="speaker-notes">Clip line, if you use it here: "7.2% of condo mortgages are likely underwater. Freeholds, 2.7%." Dan's question: is this just the Toronto investor condo? Equifax's own line is a particular type of property, a particular window, a particular province.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 3 · bought in 2022 · Q3 2026</span>
+      <h2 style="margin-bottom:16px">2022 buyers: 8.4% likely underwater.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="8.4" data-decimals="1" data-suffix="%">8.4%</div>
+          <p>Bought near the peak. Equifax's negative-equity risk rate.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">Homeowners who bought in 2022, near the market peak: 8.4% of those mortgages have negative-equity risk.</p>
+      <p class="speaker-notes">Nick's question from the book: preconstruction buyers from 2021 and 2022 closing now. What are appraisals coming in at versus the contract price? This 8.4% is Equifax, not those appraisals.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 3 · Ontario · ages 26 to 35 · Q3 2026</span>
+      <h2 style="margin-bottom:16px">About one in four young Ontario mortgages.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum">1 in 4</div>
+          <p>Ages 26 to 35. Thought to be underwater.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">In Ontario, approximately one in four mortgages held by consumers aged 26 to 35 are thought to be in negative equity. Equifax does not print a rounded percent for this cut. The headline "nearly 1 in 4 mortgage holders" is a different line, about rate stress, not this age group.</p>
+      <p class="speaker-notes">Do not turn "one in four" into 25%. Do not mix it up with the headline, which is about nearly one in four mortgage holders feeling a rate increase. That headline points at variable mortgages and large HELOCs.</p>
+    </section>
+
+    <section class="slide quote-slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 3 · Rebecca Oakes · Nov. 24, 2026</span>
+      <h2>"Negative equity is still relatively uncommon."</h2>
+      <p class="attribution">"For most of these homeowners it isn't an immediate problem as long as they can keep up with their payments."</p>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. Quote, Rebecca Oakes. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="speaker-notes">Read the quote. Then her next line, in your own words: the challenge comes if they need to sell or refinance. She also says these same homeowners are more likely to be behind on other credit. That is the big idea, from Equifax, before we get to the Bank.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 3 · what the number is</span>
+      <h2 style="margin-bottom:16px">Every underwater figure here is Equifax's estimate.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <p>Likely underwater. Thought to be underwater.</p>
+          <p class="muted">The Bank papers measure prices. They do not measure negative equity.</p>
+        </div>
+      </div>
+      <p class="credit">Equifax wording, Q3 2026 Market Pulse, Nov. 24, 2026. Bank of Canada: Gaa and Terajima, Sparks at Bank, Nov. 26, 2026, and Booth and Terajima, Staff Working Paper 2026-43, last updated Nov. 25, 2026.</p>
+      <p class="speaker-notes">Say this once, plainly, before the Bank slides. If a chart later shows a price drop, that is not an underwater count. All of the underwater shares on this deck are Equifax.</p>
+    </section>
+
+    <section class="slide quote-slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 3 · clip</span>
+      <h2>They got on the ladder, and the ladder went down.</h2>
+      <p class="attribution">Dan's clip. Ontario condo, 2022. Ages 26 to 35.</p>
+      <p class="credit">Clip from the run sheet. The 7.2%, 2.7%, and one-in-four lines inside it are Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026.</p>
+      <p class="speaker-notes">Full clip: If you bought an Ontario condo in 2022, there's a real chance you owe more than it's worth. Equifax says 7.2% of condo mortgages are likely underwater. Freeholds, 2.7%. In Ontario, about one in four mortgages held by people aged 26 to 35 is thought to be underwater. That's the generation everyone told to get on the ladder. They got on, and the ladder went down.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 4 · who feels a hike now · Q3 2026</span>
+      <h2 style="margin-bottom:16px">1.4 million float. 1.3 million have a large HELOC.</h2>
+      <div class="chart-stage">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="exposed" aria-label="Q3 2026. About 1.4 million variable-rate mortgages. An additional 1.3 million consumers with a HELOC balance over 50 thousand dollars. Of 9.1 million mortgage holders."></canvas></div></div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">Of 9.1 million mortgage holders, about 1.4 million have a variable-rate mortgage, plus 1.3 million consumers with a HELOC over $50,000. The two bars are those two counts. They are not a split of the 9.1 million.</p>
+      <p class="speaker-notes">Equifax says "an additional 1.3 million," so do not add 1.4 and 1.3 and call it the share of the 9.1 million. Variable payments and HELOCs move with the rate. Fixed payments wait for renewal.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 4 · extra interest per year · per quarter point</span>
+      <h2 style="margin-bottom:16px">A quarter point costs about $860 million, and $419 million.</h2>
+      <div class="chart-stage">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="quarter-point" aria-label="Extra interest per year from a quarter-point hike. About 860 million dollars on variable-rate mortgages. About 419 million dollars on HELOCs. Equifax, Q3 2026."></canvas></div></div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">Every quarter-point hike adds roughly $860 million a year in interest on variable-rate mortgages and $419 million on HELOCs.</p>
+      <p class="speaker-notes">Roughly, Equifax's word. A year of interest, not a monthly payment. This is the December hike if it is 25 basis points, on the people who float. It is not a house-price forecast.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 4 · Equifax · Nov. 24, 2026</span>
+      <h2 style="margin-bottom:16px">Fixed-rate holders are protected until renewal.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <p>A variable payment or a HELOC feels a hike within weeks.</p>
+          <p class="muted">A fixed rate waits for the renewal date.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. Rebecca Oakes. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="speaker-notes">Oakes: variable-rate borrowers can feel an increase within weeks. Others may not feel it until they renew or refinance. "Largely protected until they renew" is Equifax's line for fixed-rate holders.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 4 · WOWA · policy rate and prime</span>
+      <h2 style="margin-bottom:16px">Policy rate 2.50%. Prime 4.70%.</h2>
+      <div class="chart-stage">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="rate-stack" aria-label="WOWA. Bank of Canada policy rate 2.50 percent. Prime rate 4.70 percent."></canvas></div></div>
+      </div>
+      <p class="credit">Source: WOWA, <a href="https://wowa.ca/bank-of-canada-interest-rate" target="_blank" rel="noopener">Bank of Canada interest rate</a>, current rate 2.5%, page last updated Oct. 28, 2026. Prime: WOWA, <a href="https://wowa.ca/mortgage-rates" target="_blank" rel="noopener">best mortgage rates</a>, "as of December 1, 2026, the prime rate in Canada is 4.70%."</p>
+      <p class="credit data-credit">Policy rate 2.50%. Prime 4.70%. Read Dec. 1, 2026. The next decision is Dec. 9, so this is the rate going into that meeting.</p>
+      <p class="speaker-notes">Rates from WOWA only. Policy rate page last updated Oct. 28, 2026, the day of the last hike, and the page title still shows 2.5% in December 2026. Prime is the Dec. 1 line on the mortgage-rate page. RBC, Scotiabank, BMO, CIBC and National Bank are each listed at 4.70% there. TD's mortgage prime is a separate footnote on that page. Do not quote it as 4.70.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 4 · WOWA CORRA forwards · Nov. 23, 2026</span>
+      <h2 style="margin-bottom:16px">December 9 is possible, not done.</h2>
+      <div class="chart-stage">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="dec9-odds" aria-label="WOWA CORRA forwards as of November 23, 2026. December 9, 2026: 60 percent chance of 2.75 percent, 40 percent chance of a hold at 2.50 percent."></canvas></div></div>
+      </div>
+      <p class="credit">Source: WOWA, <a href="https://wowa.ca/bank-of-canada-interest-rate" target="_blank" rel="noopener">Bank of Canada interest rate</a>. Changes implied by forward contracts on CORRA, as of Nov. 23, 2026.</p>
+      <p class="credit data-credit">Dec. 9, 2026: 2.75% at 60%, and 2.50% at 40%. A hike is the market's lean. The Bank has not voted.</p>
+      <p class="speaker-notes">Say "possible, not done" out loud. 60% hike to 2.75%, 40% hold at 2.50%. As of Nov. 23, not as of show day. If WOWA updates the table before you record, read the new row. Do not say the Bank will hike.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 4 · lowest insured · Nov. 30, 2026, 11:24 a.m. ET</span>
+      <h2 style="margin-bottom:16px">Lowest insured: fixed 4.34%, variable 3.59%.</h2>
+      <div class="chart-stage">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="insured-rates" aria-label="WOWA lowest insured mortgage rates, November 30, 2026, 11:24 a.m. ET. 5-year fixed 4.34 percent. 5-year variable 3.59 percent."></canvas></div></div>
+      </div>
+      <p class="credit">Source: WOWA, <a href="https://wowa.ca/mortgage-rates" target="_blank" rel="noopener">Best mortgage rates in Canada</a>, updated Nov. 30, 2026, 11:24 a.m. ET.</p>
+      <p class="credit data-credit">Lowest 5-year fixed insured 4.34%. Lowest 5-year variable insured 3.59%. Insured only. The gap between these two prints is 0.75 percentage points, which is subtraction, not a third WOWA rate.</p>
+      <p class="speaker-notes">Dan's question: variable is still about 75 basis points under fixed. With hike odds at 60%, would you still take the variable? 75 basis points is 4.34 minus 3.59. Say "on these two WOWA prints," and say insured. Rates move. This row is Nov. 30 at 11:24 a.m. ET.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 5 · surprise 1-point hike · about six months</span>
+      <h2 style="margin-bottom:16px">Resales fall about 10%. New mortgages, about 15%.</h2>
+      <div class="chart-stage">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="sparks-volume" aria-label="Bank of Canada Sparks article, November 2026. An unexpected 1 percentage point rate increase: housing resales down about 10 percent and mortgage originations down about 15 percent within about six months."></canvas></div></div>
+      </div>
+      <p class="credit">Source: Charles Gaa and Yaz Terajima, "How monetary policy affects Canada's housing market," Sparks at Bank, Bank of Canada, Nov. 26, 2026. <a href="https://www.bankofcanada.ca/2026/11/sparks-at-bank-article-2026-26/" target="_blank" rel="noopener">Sparks article</a>. Work by Stéphane Surprenant, as described there.</p>
+      <p class="credit data-credit">Unexpected increase of 1 percentage point. Within about six months, resales down about 10%, mortgage originations down about 15%. The article's "about," plotted at those rounded figures.</p>
+      <p class="speaker-notes">This is a surprise full point, not December's quarter point. Say "about." Mortgage originations, meaning new mortgages. Prices are the next slide, and they are slower.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 5 · surprise 1-point hike · a year or two</span>
+      <h2 style="margin-bottom:16px">Prices fall about 5%, more slowly.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="5" data-suffix="%">5%</div>
+          <p>Roughly, after a year or two. Same 1-point surprise.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Gaa and Terajima, Sparks at Bank, Bank of Canada, Nov. 26, 2026. <a href="https://www.bankofcanada.ca/2026/11/sparks-at-bank-article-2026-26/" target="_blank" rel="noopener">Sparks article</a>.</p>
+      <p class="credit data-credit">House prices decline by roughly 5% after a year or two. Not an Equifax underwater share.</p>
+      <p class="speaker-notes">Slower and smaller than the volume hit. Roughly 5%. Do not turn this into "5% more people go underwater." The papers do not measure equity.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 5 · surprise 1-point hike · year one</span>
+      <h2 style="margin-bottom:16px">Starts and permits fall about 8% to 10%.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum">8% to 10%</div>
+          <p>During the first year. The article's range, not a midpoint.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Gaa and Terajima, Sparks at Bank, Bank of Canada, Nov. 26, 2026. <a href="https://www.bankofcanada.ca/2026/11/sparks-at-bank-article-2026-26/" target="_blank" rel="noopener">Sparks article</a>.</p>
+      <p class="credit data-credit">Construction permits and housing starts fall by roughly 8% to 10% during the first year after an unexpected 1 percentage point increase. No single point inside that range is printed.</p>
+      <p class="speaker-notes">Say the range. Do not pick 9. Colleagues at the Bank, as the article credits them. Still a 1-point surprise.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 5 · the existing stock</span>
+      <h2 style="margin-bottom:16px">A year of building adds about 1% to the stock.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="1" data-suffix="%">1%</div>
+          <p>Net new construction, against the homes already standing.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Gaa and Terajima, Sparks at Bank, Bank of Canada, Nov. 26, 2026. <a href="https://www.bankofcanada.ca/2026/11/sparks-at-bank-article-2026-26/" target="_blank" rel="noopener">Sparks article</a>.</p>
+      <p class="credit data-credit">On average, net new construction in a given year adds only about 1% to the millions of homes that already exist.</p>
+      <p class="speaker-notes">So an 8 to 10% dip in starts barely moves the stock. That is why the article says rates cannot clear the structural limits on building.</p>
+    </section>
+
+    <section class="slide quote-slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 5 · Sparks at Bank · Nov. 26, 2026</span>
+      <h2>Rates cannot fix the limits on building.</h2>
+      <p class="attribution">Gaa and Terajima. Monetary policy cannot remove the structural barriers.</p>
+      <p class="credit">Source: Gaa and Terajima, Sparks at Bank, Bank of Canada, Nov. 26, 2026. <a href="https://www.bankofcanada.ca/2026/11/sparks-at-bank-article-2026-26/" target="_blank" rel="noopener">Sparks article</a>.</p>
+      <p class="speaker-notes">Their line, shortened: interest rates cannot resolve the structural barriers that constrain housing supply. Affordability over the long term depends on easing those constraints. Paraphrase. Do not add a number.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 5 · resale prices · six to 24 months</span>
+      <h2 style="margin-bottom:16px">Demand-driven price growth falls about 10 points.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="10" data-suffix=" pts">10 pts</div>
+          <p>Roughly. A one-point surprise. Cumulative, over six to 24 months.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Edward Booth and Yaz Terajima, Staff Working Paper 2026-43, "Demand-Supply Decomposition of House-Price Inflation and the Impact of Monetary Policy," Bank of Canada. Dated Oct. 29, 2026. Cover last updated Nov. 25, 2026. <a href="https://www.bankofcanada.ca/wp-content/uploads/2026/11/swp2026-43.pdf" target="_blank" rel="noopener">PDF</a>.</p>
+      <p class="credit data-credit">A one-percentage-point monetary policy shock lowers cumulative demand-driven house-price inflation by roughly 10 percentage points over the six-to-24-month horizon. Resale market. "Roughly," so this is not plotted as an exact 10.0.</p>
+      <p class="speaker-notes">Percentage points of price growth, not 10% of homeowners. The footnote peaks at -9.248 at month 12. The sentence you should say is the paper's own "roughly 10 percentage points" over six to 24 months. Staff research. Views are the authors', not a Governing Council forecast.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 5 · resale market · every horizon they test</span>
+      <h2 style="margin-bottom:16px">The supply response is not significant.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <p>Statistically insignificant at every horizon in the three-year window.</p>
+          <p class="muted">That is not a printed coefficient of zero.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Booth and Terajima, Staff Working Paper 2026-43, Bank of Canada, last updated Nov. 25, 2026. <a href="https://www.bankofcanada.ca/wp-content/uploads/2026/11/swp2026-43.pdf" target="_blank" rel="noopener">PDF</a>.</p>
+      <p class="credit data-credit">Resale supply-driven house-price inflation: no statistically significant response at any horizon. New housing is a different result. Supply there responds more, especially for structures.</p>
+      <p class="speaker-notes">Say "resale," and say "not significant." The run sheet's "statistically zero" means insignificant, not a coefficient of 0. Do not claim new-home supply is insignificant. The paper says supply plays a larger role in new housing.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 5 · resales and completions</span>
+      <h2 style="margin-bottom:16px">Resale is about 70% of resales plus new completions.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="70" data-suffix="%">70%</div>
+          <p>Roughly. Units. So the resale result carries most of the market.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Booth and Terajima, Staff Working Paper 2026-43, section 5, Bank of Canada, last updated Nov. 25, 2026. <a href="https://www.bankofcanada.ca/wp-content/uploads/2026/11/swp2026-43.pdf" target="_blank" rel="noopener">PDF</a>.</p>
+      <p class="credit data-credit">Resale units represent roughly 70% of the sum of resale transactions and new-housing completions in their Figure 3. The authors call the implication suggestive, not a formal aggregation.</p>
+      <p class="speaker-notes">Why the resale result matters: it is most of the units. Say "roughly 70%," and say it is resales divided by resales plus completions, not 70% of the housing stock.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 5 · their reading of lock-in</span>
+      <h2 style="margin-bottom:16px">Cheap locked rates keep owners from listing.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <p>When rates rise against a cheap locked rate, owners are less likely to move.</p>
+          <p class="muted">The paper's reading. No listing percent is printed.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Booth and Terajima, Staff Working Paper 2026-43, section 5.2, Bank of Canada, last updated Nov. 25, 2026. <a href="https://www.bankofcanada.ca/wp-content/uploads/2026/11/swp2026-43.pdf" target="_blank" rel="noopener">PDF</a>.</p>
+      <p class="speaker-notes">Lock-in is how they read the flat supply response. They cite the mortgage lock-in literature. They do not estimate a Canadian listing drop in this paper. Nick's side of the debate uses this: no flood of sellers. Label it as the paper's interpretation.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 5 · do not scale their result for them</span>
+      <h2 style="margin-bottom:16px">They measured a surprise 1-point hike.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <p>Scaling that to 25 basis points is our read, not theirs.</p>
+        </div>
+      </div>
+      <p class="credit">Sparks at Bank, Nov. 26, 2026, and Staff Working Paper 2026-43. Both report a 1 percentage point surprise. Neither publishes a 25 basis point case.</p>
+      <p class="speaker-notes">Nick asks: a quarter point is not a full point. Is any of this scary for 25 basis points? Answer carefully. If you divide by four, say that the division is ours. Do not put a scaled chart on screen. December's move, if it happens, may also not be a surprise of the kind they study.</p>
+    </section>
+
+    <section class="slide title-slide theme-ink statement idea" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">After the Bank research · say it again</span>
+      <h1>Being underwater only costs you money when you have to sell or refinance, and a December hike pushes more people into having to.</h1>
+      <p class="speaker-notes">Restate the big idea in your own words if you want, but land this sentence. Then the debate. The hike is still a 60% market probability, not a decision.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Debate · draft · confirm before you record</span>
+      <h2 style="margin-bottom:16px">Will Ontario's underwater share be over 5% in Q3 2027?</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <p>Equifax's Q3 2027 Market Pulse. More than 5% of Ontario mortgages.</p>
+          <p class="muted">These sides are a draft. Not a final call.</p>
+        </div>
+      </div>
+      <p class="credit">The 5% baseline is Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. The question and the two sides are the run sheet's draft, Dec. 1, 2026. Confirm them before you hit record.</p>
+      <p class="speaker-notes">Opening 45 to 60 seconds each, no script, then two or three minutes back and forth. Close with a number on the record: "Dan: Ontario underwater share hits X% in Q3 2027." The sheet leaves both numbers blank. Do not fill them in here. If you both land the same way, call it a steelman on air.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Debate · Nick · draft, not final</span>
+      <h2 style="margin-bottom:16px">Nick's draft: no. It peaks around here.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <p>People keep paying. Principal comes down. Listings stay tight.</p>
+        </div>
+      </div>
+      <p class="credit">Draft side from the run sheet, Dec. 1, 2026. Ammo on the sheet: Equifax on negative equity still being uncommon, Staff Working Paper 2026-43 on resale supply, WOWA policy rate 2.50%.</p>
+      <p class="speaker-notes">Nick's ammo, all already on earlier slides. Equifax: still relatively uncommon, as long as they can keep up with payments. SWP 2026-43: resale supply barely moves, lock-in keeps owners from listing. WOWA: policy rate 2.50%, nowhere near 2023. Draft. Confirm before record.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Debate · Dan · draft, not final</span>
+      <h2 style="margin-bottom:16px">Dan's draft: yes. A hike and more closings push it up.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <p>December, renewals, and 2022 condo closings.</p>
+        </div>
+      </div>
+      <p class="credit">Draft side from the run sheet, Dec. 1, 2026. Ammo on the sheet: Equifax 5%, condos 7.2%, 2022 buyers 8.4%. Sparks price path. WOWA's 60% and Equifax's 16 quarterly rises.</p>
+      <p class="speaker-notes">Dan's ammo, already on earlier slides. Equifax: 5% of Ontario mortgages, condos 7.2%, 2022 buyers 8.4%. Sparks: a surprise 1-point hike takes prices down roughly 5% over a year or two. Say that shock size. WOWA: 60% odds of a Dec. 9 hike. Delinquency up 16 quarters. Draft. Confirm before record.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 6 · auto loans · September 2026</span>
+      <h2 style="margin-bottom:16px">About 40% of recent auto loans are underwater.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="40" data-suffix="%">40%</div>
+          <p>Estimated. Loans opened in the last four years.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. As of September 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">An estimated 40% of auto loans that originated in the last four years are in negative equity. The borrower owes more than the vehicle is worth.</p>
+      <p class="speaker-notes">Dan's question: if a buyer is underwater on the car, does that show up when they try to qualify for a house? Equifax says negative equity is far more widespread in auto lending than in mortgages. Say estimated.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 6 · auto loan terms · Q3 2026</span>
+      <h2 style="margin-bottom:16px">54.6% of auto loans run 84 months or longer.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="54.6" data-decimals="1" data-suffix="%">54.6%</div>
+          <p>All auto loans. The used-car cut is next.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">54.6% of auto loans now carry a term of 84 months or longer.</p>
+      <p class="speaker-notes">Oakes: longer terms can make the monthly payment easier. The trade-off shows up later, when the car is worth less. People roll the shortfall into the next car.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 6 · used vehicles · 84 months or longer</span>
+      <h2 style="margin-bottom:16px">Used-car long loans: 27% then, 49% now.</h2>
+      <div class="chart-stage">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="used-terms" aria-label="Share of used-vehicle loans with a term of 84 months or longer. 27 percent in Q3 2019. 49 percent in Q3 2026. Equifax."></canvas></div></div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">Among used vehicles, the share at 84 months or longer went from 27% in Q3 2019 to 49% in Q3 2026. Equifax says that share has doubled.</p>
+      <p class="speaker-notes">27 to 49 on used cars only. The 54.6% on the previous slide is all auto loans. Do not swap them.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 6 · credit cards · Q3 2026</span>
+      <h2 style="margin-bottom:16px">Card balances are $136.2 billion.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="136.2" data-decimals="1" data-prefix="$" data-suffix="B">$136.2B</div>
+          <p>Up 4.82% from a year earlier.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">Credit card balances $136.2 billion in Q3, up 4.82% from a year earlier.</p>
+      <p class="speaker-notes">Holiday context from Oakes, if you want it: Black Friday and the holidays are when balances usually peak. No forecast from us.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 6 · 90+ day card balances · Q3 2026</span>
+      <h2 style="margin-bottom:16px">Card delinquency is 4.09%.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="4.09" data-decimals="2" data-suffix="%">4.09%</div>
+          <p>Up slightly from a year ago. Equifax gives no size for that rise.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">90+ day card balance delinquency rate, 4.09%, up slightly from a year ago.</p>
+      <p class="speaker-notes">Say "up slightly" and stop. Do not attach a percent to the rise. The level is 4.09%.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 6 · card payments · September 2026</span>
+      <h2 style="margin-bottom:16px">3.1% pay only the minimum.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <div class="bignum" data-count="3.1" data-decimals="1" data-suffix="%">3.1%</div>
+          <p>Of active cardholders who made a payment. As of September.</p>
+        </div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">As of September, of active cardholders making payments: 62.3% paid in full, 34.6% carried part of the balance, 3.1% paid only the minimum. The 62.3 and 34.6 are in the release. This slide shows the 3.1.</p>
+      <p class="speaker-notes">If you mention the other two, they are 62.3% paid in full and 34.6% carried part of it. Same sentence, same date, September. Do not widen 3.1% to all cardholders. It is active cardholders making payments.</p>
+    </section>
+
+    <section class="slide many-bars" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 6 · non-mortgage balance delinquency · Q3 2026 vs Q3 2025</span>
+      <h2 style="margin-bottom:16px">Ontario is the only province where this rose.</h2>
+      <div class="chart-stage">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="province-late" aria-label="Year-over-year change in 90+ day non-mortgage balance delinquency by province, Q3 2026. Ontario plus 2.66 percent. Every other province in the table is down. Equifax rounds Ontario to 2.7 percent in the text."></canvas></div></div>
+      </div>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, province table, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="credit data-credit">90+ day delinquency rate by dollars, year-over-year change. Ontario +2.66%, the only increase. The release text rounds that to 2.7%. British Columbia -0.31, Alberta -3.15, Manitoba -3.98, Quebec -4.64, Nova Scotia -6.77, Saskatchewan -7.24, PEI -7.86, New Brunswick -10.07, Newfoundland -11.30. Regional totals are left off so provinces are not double counted.</p>
+      <p class="speaker-notes">The run sheet says up 2.7%. That is the prose. The table prints 2.66, which rounds to 2.7. Say 2.7% on air if you are quoting the sentence, and know the bar is the table. Non-mortgage. Not the mortgage delinquency rate.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 7 · least room · Equifax</span>
+      <h2 style="margin-bottom:16px">Variable or a large HELOC, and no cushion.</h2>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. Rebecca Oakes, closing note. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="speaker-notes">Oakes: the room to absorb another increase is narrowest for homeowners with variable-rate debt, for those whose payments have already gone up at renewal, and for those whose home or vehicle is worth less than what they owe. The run sheet adds a fourth: behind on other credit too. She says that earlier, about the negative-equity group.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 7 · least room · Equifax</span>
+      <h2 style="margin-bottom:16px">The renewal payment is already higher.</h2>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="speaker-notes">Second group in her close: payments have already gone up at renewal. Fixed holders meet the new rate on the renewal date, not on December 9.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 7 · least room · Equifax</span>
+      <h2 style="margin-bottom:16px">The home or the car is worth less than the loan.</h2>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="speaker-notes">Third group: home or vehicle worth less than the debt. Paper loss until they have to sell or refinance. That is the episode.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 7 · least room · Equifax</span>
+      <h2 style="margin-bottom:16px">Behind on other credit, too.</h2>
+      <p class="credit">Source: Equifax Canada, Q3 2026 Market Pulse, Nov. 24, 2026. Oakes, on homeowners with negative equity. <a href="https://www.equifax.ca/about-equifax/newsroom/-/intlpress/rising-interest-rates-could-put-nearly-1-in-4-mortgage-holders-at-risk-of-added-financial-stress-as-mortgage-delinquencies-reach-13-year-high/" target="_blank" rel="noopener">Same release</a>.</p>
+      <p class="speaker-notes">She says these same homeowners are more likely to be behind on other credit, which leaves fewer options. Mortgage holders' non-mortgage delinquency is up 9.8% year over year.</p>
+    </section>
+
+    <section class="slide quote-slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 7 · clip</span>
+      <h2>Call your lender before they call you.</h2>
+      <p class="attribution">"Being underwater on paper doesn't cost you a dime."</p>
+      <p class="credit">Dan's clip from the run sheet. The 0.32% inside the clip is Equifax, Nov. 24, 2026. The 60% is WOWA CORRA forwards as of Nov. 23, 2026.</p>
+      <p class="speaker-notes">Full clip: Being underwater on paper doesn't cost you a dime. Being underwater when your renewal jumps, or you lose your job, or the bank won't refinance, can cost you everything you put down. Mortgage delinquency is 0.32%, the highest Equifax has ever recorded. The market is pricing a 60% chance the Bank hikes on December 9. If that's you, call your lender before they call you. The release's wording is "highest since tracking began in 2013," which is the record they have.</p>
+    </section>
+
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 8 · before the last line</span>
+      <h2 style="margin-bottom:16px">Send us your renewal question.</h2>
+      <div class="chart-stage has-aside">
+        <div class="aside">
+          <p>For a future episode.</p>
+        </div>
+      </div>
+      <p class="credit">Close, from the run sheet. One line, either host.</p>
+      <p class="speaker-notes">Nick, one takeaway, 30 seconds. Dan, one takeaway, 30 seconds. Then this ask, once. Then the big idea one last time, and Dan's last line.</p>
+    </section>
+
+    <section class="slide title-slide theme-ink statement" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Real Estate Investor</span>
+      </div>
+      <span class="kicker">Block 8 · the line to repeat</span>
+      <h1>Underwater is a paper loss until somebody makes you sell.</h1>
+      <p class="lede">Being underwater only costs you money when you have to sell or refinance, and a December hike pushes more people into having to.</p>
+      <p class="speaker-notes">Stop on Dan's line. The lede is the big idea, third time: open, after the Bank section, and here. December 9 is still a decision, 60% to 2.75% and 40% hold, WOWA as of Nov. 23.</p>
+    </section>
+
+    <div class="footerbar">
+      <div class="progress" aria-hidden="true"><span></span></div>
+      <div class="counter">1 / 1</div>
+      <div class="navbtns">
+        <button type="button" data-prev aria-label="Previous slide">‹</button>
+        <button type="button" data-next aria-label="Next slide">›</button>
+      </div>
+    </div>
+  </div>
+  <script src="./chart.umd.min.js"></script>
+  <script src="./deck-data.js"></script>
+  <script src="./deck.js"></script>
+  <script>
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === "n" || e.key === "N") {
+        const deck = document.querySelector(".deck");
+        if (deck) deck.classList.toggle("show-notes");
+      }
+    });
+    (function () {
+      const T = Deck.theme;
+      const D = window.DECK_DATA;
+      if (window.Chart) Chart.defaults.font.size = 18;
+
+      function size(ctx, wide, narrow) {
+        return { size: ctx.chart.width < 700 ? narrow : wide };
+      }
+
+      const phone = () => window.innerWidth < 800;
+
+      function wrapLines(ctx, label, maxW) {
+        const words = String(label).split(" ").filter(Boolean);
+        const lines = [];
+        let line = "";
+        words.forEach((word) => {
+          const next = line ? line + " " + word : word;
+          if (!line || ctx.measureText(next).width <= maxW) line = next;
+          else { lines.push(line); line = word; }
+        });
+        if (line) lines.push(line);
+        return lines;
+      }
+
+      function bars(id, spec) {
+        const fmt = spec.fmt;
+        Deck.chart(id, () => ({
+          type: "bar",
+          data: {
+            labels: spec.labels,
+            datasets: [{
+              data: spec.values,
+              borderRadius: 6,
+              borderSkipped: false,
+              barPercentage: spec.values.length > 6 ? 0.78 : 0.62,
+              backgroundColor: spec.values.map((_, i) => (spec.hot || []).includes(i) ? T.red : T.teal)
+            }]
+          },
+          options: {
+            indexAxis: "y",
+            responsive: true,
+            maintainAspectRatio: false,
+            layout: { padding: { left: 4, right: phone() ? 52 : 96, top: 8, bottom: phone() ? 20 : 12 } },
+            animation: Deck.reduce ? false : { duration: 800, easing: "easeOutCubic", delay: (c) => c.type === "data" ? c.dataIndex * 60 : 0 },
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: (c) => spec.tip ? spec.tip(c.raw, c.dataIndex) : fmt(c.raw) } }
+            },
+            scales: {
+              x: {
+                min: spec.min,
+                max: spec.max,
+                grid: { color: T.grid },
+                ticks: {
+                  color: T.muted,
+                  autoSkip: true,
+                  maxTicksLimit: phone() ? 4 : 8,
+                  maxRotation: 0,
+                  minRotation: 0,
+                  font: (ctx) => size(ctx, 18, 12),
+                  callback: (v) => {
+                    const full = fmt(Number(v));
+                    if (!phone() || full.indexOf("%") === -1) return full;
+                    return full.replace(/(\.\d*?)0+(%)/, "$1$2").replace(/\.(%)/, "$1");
+                  }
+                },
+                title: { display: true, text: spec.axis, color: T.muted, font: (ctx) => size(ctx, 18, 11) }
+              },
+              y: {
+                grid: { display: false },
+                afterFit(scale) {
+                  const narrow = scale.chart.width < 700;
+                  const px = narrow ? 13 : 18;
+                  const c = scale.chart.ctx;
+                  c.save();
+                  c.font = "700 " + px + "px \"DM Sans\", sans-serif";
+                  const cap = narrow ? Math.min(118, scale.chart.width * 0.40) : scale.chart.width;
+                  let w = 0;
+                  scale.chart.data.labels.forEach((label) => {
+                    const lines = narrow ? wrapLines(c, label, cap) : [String(label)];
+                    lines.forEach((line) => { w = Math.max(w, c.measureText(line).width); });
+                  });
+                  c.restore();
+                  const room = narrow ? scale.chart.width * 0.42 : w + 16;
+                  scale.width = Math.ceil(Math.min(w + 14, room));
+                },
+                ticks: {
+                  color: T.text,
+                  autoSkip: false,
+                  padding: 4,
+                  font: (ctx) => ({ size: ctx.chart.width < 700 ? 13 : 18, weight: 700 }),
+                  callback(value) {
+                    const label = this.getLabelForValue(value);
+                    if (this.chart.width >= 700) return label;
+                    const c = this.chart.ctx;
+                    c.save();
+                    c.font = "700 13px \"DM Sans\", sans-serif";
+                    const cap = Math.min(118, this.chart.width * 0.40);
+                    const lines = wrapLines(c, label, cap);
+                    c.restore();
+                    return lines.length > 1 ? lines : label;
+                  }
+                }
+              }
+            }
+          },
+          plugins: [{
+            id: id + "-labels",
+            afterDatasetsDraw(chart) {
+              const ctx = chart.ctx;
+              const narrow = chart.width < 700;
+              const px = narrow ? 13 : 18;
+              ctx.save();
+              ctx.font = "700 " + px + "px \"DM Sans\", sans-serif";
+              const plotLeft = chart.chartArea.left;
+              const plotRight = chart.chartArea.right;
+              const plotTop = chart.chartArea.top;
+              const plotBottom = chart.chartArea.bottom;
+              const placed = [];
+              const hits = (box) => placed.some((p) => box.x < p.x + p.w && box.x + box.w > p.x && box.y < p.y + p.h && box.y + box.h > p.y);
+              chart.getDatasetMeta(0).data.forEach((bar, i) => {
+                if (!bar || !Number.isFinite(bar.x)) return;
+                const text = fmt(spec.values[i]);
+                const tw = ctx.measureText(text).width;
+                const th = px + 2;
+                const negative = spec.values[i] < 0;
+                const fits = (x, y, baseline) => {
+                  const top = baseline === "bottom" ? y - th : y - th / 2;
+                  const box = { x, y: top, w: tw, h: th };
+                  const inPlot = box.x >= plotLeft + 1 && box.x + box.w <= plotRight - 1 && box.y >= plotTop && box.y + box.h <= plotBottom;
+                  return inPlot && !hits(box) ? box : null;
+                };
+                const outside = negative ? bar.x - tw - 8 : bar.x + 8;
+                const inside = negative ? bar.x + 8 : bar.x - tw - 8;
+                const aboveX = Math.max(plotLeft + 2, Math.min(plotRight - tw - 2, bar.x - tw / 2));
+                const choices = [
+                  { x: outside, y: bar.y, baseline: "middle" },
+                  { x: inside, y: bar.y, baseline: "middle" },
+                  { x: aboveX, y: bar.y - bar.height / 2 - 2, baseline: "bottom" }
+                ];
+                let chosen = null;
+                for (const c of choices) {
+                  const box = fits(c.x, c.y, c.baseline);
+                  if (box) { chosen = { ...c, box }; break; }
+                }
+                if (!chosen) return;
+                placed.push(chosen.box);
+                ctx.textAlign = "left";
+                ctx.textBaseline = chosen.baseline;
+                ctx.lineWidth = 4;
+                ctx.strokeStyle = "rgba(6,19,29,.92)";
+                ctx.strokeText(text, chosen.x, chosen.y);
+                ctx.fillStyle = T.text;
+                ctx.fillText(text, chosen.x, chosen.y);
+              });
+              ctx.restore();
+            }
+          }]
+        }));
+      }
+
+      const pct = (digits) => (v) => (v < 0 ? "-" : "") + Math.abs(Number(v)).toFixed(digits) + "%";
+      const signed = (digits) => (v) => (v > 0 ? "+" : "") + Number(v).toFixed(digits) + "%";
+
+      bars("delinq", {
+        labels: D.delinquency.labels,
+        values: D.delinquency.values,
+        hot: [0], min: 0, max: 1,
+        axis: "Percent of mortgage balances, Q3 2026",
+        fmt: pct(2)
+      });
+      bars("other-credit", {
+        labels: D.otherCredit.labels,
+        values: D.otherCredit.values,
+        hot: [0], min: -6, max: 12,
+        axis: "Year-over-year change, percent, Q3 2026",
+        fmt: signed(1),
+        tip: (v, i) => i === 1 ? "3.4% improvement, drawn as -3.4" : "+9.8%"
+      });
+      bars("underwater-prov", {
+        labels: D.underwaterProvince.labels,
+        values: D.underwaterProvince.values,
+        hot: [0], min: 0, max: 6,
+        axis: "Percent of that province's mortgages, Q3 2026",
+        fmt: (v) => v === 5 ? "5%" : Number(v).toFixed(2) + "%"
+      });
+      bars("condo-freehold", {
+        labels: D.condoFreehold.labels,
+        values: D.condoFreehold.values,
+        hot: [0], min: 0, max: 10,
+        axis: "Percent of mortgages likely underwater, Q3 2026",
+        fmt: pct(1)
+      });
+      bars("exposed", {
+        labels: D.exposed.labels,
+        values: D.exposed.values,
+        hot: [0, 1], min: 0, max: 2,
+        axis: "Million people, Q3 2026",
+        fmt: (v) => Number(v).toFixed(1) + "M"
+      });
+      bars("quarter-point", {
+        labels: D.quarterPoint.labels,
+        values: D.quarterPoint.values,
+        hot: [0], min: 0, max: 1000,
+        axis: "Million dollars a year, per quarter point",
+        fmt: (v) => "$" + v + "M"
+      });
+      bars("rate-stack", {
+        labels: D.rateStack.labels,
+        values: D.rateStack.values,
+        hot: [0], min: 0, max: 6,
+        axis: "Percent, WOWA",
+        fmt: pct(2)
+      });
+      bars("dec9-odds", {
+        labels: D.dec9.labels,
+        values: D.dec9.values,
+        hot: [0], min: 0, max: 100,
+        axis: "Percent, CORRA forwards, Nov. 23, 2026",
+        fmt: (v) => Number(v).toFixed(0) + "%"
+      });
+      bars("insured-rates", {
+        labels: D.insuredRates.labels,
+        values: D.insuredRates.values,
+        hot: [1], min: 0, max: 6,
+        axis: "Percent, lowest insured, Nov. 30, 2026",
+        fmt: pct(2)
+      });
+      bars("sparks-volume", {
+        labels: D.sparksVolume.labels,
+        values: D.sparksVolume.values,
+        hot: [0, 1], min: -20, max: 0,
+        axis: "Percent, about, within six months",
+        fmt: (v) => Number(v) === 0 ? "0%" : "-" + Math.abs(Number(v)) + "%"
+      });
+      bars("used-terms", {
+        labels: D.usedTerms.labels,
+        values: D.usedTerms.values,
+        hot: [1], min: 0, max: 60,
+        axis: "Percent of used-vehicle loans, 84 months or longer",
+        fmt: (v) => v + "%"
+      });
+      bars("province-late", {
+        labels: D.provinceLate.labels,
+        values: D.provinceLate.values,
+        hot: [0], min: -14, max: 6,
+        axis: "Year-over-year change, percent, Q3 2026",
+        fmt: signed(2)
+      });
+
+      Deck.start();
+    })();
+  </script>
+</body>
+</html>

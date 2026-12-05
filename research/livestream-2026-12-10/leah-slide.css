@@ -1,118 +1,81 @@
-/* One slide: Leah Files on the Nvidia posts. Does not restyle the deck. */
+/* Three Leah Files slides. Does not restyle the rest of the deck. */
 .leah-slide{overflow-x:hidden;overflow-y:auto}
-.leah-slide h2{margin-bottom:8px}
-@media(min-width:901px){
-  .leah-slide .topbar{margin-bottom:12px}
-}
-.leah-slide .chart-stage{
-  grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);
-  gap:16px;
-  flex:1 1 auto;
-  min-height:min-content;
-}
+.leah-slide h2{margin-bottom:12px}
+.leah-slide .chart-stage{grid-template-columns:minmax(0,1fr);min-height:0}
 .leah-slide .tweet-card,
 .leah-slide .photo-card{
   flex-direction:column;
   align-items:stretch;
   justify-content:flex-start;
-  min-height:0;
   overflow:visible;
+  width:min(100%,920px);
+  height:auto;
+  align-self:center;
+  margin-inline:auto;
 }
-.leah-slide .tweet-card{padding:34px 20px 14px}
 .leah-slide .tweet-card blockquote{margin:0;min-width:0}
-.leah-slide .tweet-who{
-  margin:0;
-  font:800 1rem/1.2 Manrope,sans-serif;
-}
+.leah-slide .tweet-who{margin:0;font:800 18px/1.3 Manrope,sans-serif}
 .leah-slide .tweet-who span{margin-left:8px;font-weight:600;color:var(--muted)}
-.leah-slide .tweet-when{margin:4px 0 12px;font-size:13px;color:var(--faint)}
-.leah-slide .tweet-hook{margin:0;font-size:clamp(1rem,1.2vw,1.2rem);line-height:1.38}
-.leah-slide .photo-card{align-items:center;justify-content:center;gap:10px}
-.leah-slide .photo-card img{max-height:min(38vh,420px);width:auto;max-width:100%}
+.leah-slide .tweet-when{margin:6px 0 16px;font-size:18px;line-height:1.35;color:var(--faint)}
+.leah-slide .tweet-hook{margin:0;font-size:clamp(18px,1.6vw,28px);line-height:1.4}
+.leah-slide .photo-card{align-items:center;gap:16px;width:min(100%,880px)}
+.leah-slide .photo-card img{max-height:min(52vh,620px);width:auto;max-width:100%}
 .leah-slide .photo-caption{
   align-self:stretch;
   margin:0;
-  font-size:13.5px;
+  font-size:18px;
   line-height:1.35;
-  text-align:left;
+  text-align:center;
   color:var(--text);
 }
-.leah-slide .theory{margin-top:8px;flex-shrink:0}
-.leah-slide .theory-label{
-  margin:0 0 8px;
-  font:700 11px/1 Manrope,sans-serif;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:var(--red);
-}
-.leah-slide .cascade{
+.leah-slide .credit{overflow-wrap:anywhere;margin-top:12px;font-size:18px;line-height:1.4}
+.leah-cascade .cascade{
+  flex:1;
+  min-height:0;
   display:grid;
   grid-template-columns:repeat(6,minmax(0,1fr));
-  gap:8px 18px;
+  grid-template-rows:minmax(160px,1fr);
+  gap:18px;
   margin:0;
 }
-.leah-slide .step{
-  position:relative;
+.leah-cascade .step{
   min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:10px;
   background:var(--card);
   border:1px solid var(--card-line);
-  border-radius:10px;
-  padding:8px 10px 10px;
+  border-radius:14px;
+  padding:22px 18px;
 }
-.leah-slide .step b{
-  font:800 11px/1 Manrope,sans-serif;
-  letter-spacing:.08em;
-  color:var(--teal);
-}
-.leah-slide .step p{margin:4px 0 0;font-size:13px;line-height:1.3}
-.leah-slide .step:not(:last-child)::after{
-  content:"";
-  position:absolute;
-  right:-13px;
-  top:50%;
-  margin-top:-5px;
-  border-width:5px 0 5px 7px;
-  border-style:solid;
-  border-color:transparent transparent transparent var(--teal);
-}
-.leah-slide .credit{overflow-wrap:anywhere;margin-top:8px}
-@media(max-height:780px) and (min-width:901px){
-  .leah-slide h2{font-size:2rem}
-  .leah-slide .tweet-hook{font-size:1rem;line-height:1.32}
-  .leah-slide .tweet-when{margin-bottom:8px}
-  .leah-slide .photo-card img{max-height:28vh}
-  .leah-slide .photo-caption{font-size:13px}
-  .leah-slide .theory{margin-top:4px}
-  .leah-slide .step{padding:4px 8px 6px}
-  .leah-slide .step p{font-size:12px;line-height:1.25}
-}
-@media(max-width:1100px) and (min-width:901px){
-  .leah-slide .cascade{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 16px}
-  .leah-slide .step:nth-child(3)::after{display:none}
+.leah-cascade .step b{font:800 18px/1 Manrope,sans-serif;letter-spacing:.06em;color:var(--teal)}
+.leah-cascade .step p{margin:0;font-size:18px;line-height:1.3}
+@media(min-width:1600px){
+  .leah-slide .tweet-who,
+  .leah-slide .tweet-when,
+  .leah-slide .photo-caption,
+  .leah-slide .credit,
+  .leah-cascade .step b,
+  .leah-cascade .step p{font-size:20px}
+  .leah-slide .tweet-hook{font-size:28px}
 }
 @media(max-width:900px){
   .leah-slide{
     overflow-x:hidden;
     overflow-y:auto;
     bottom:88px;
-    padding-bottom:124px;
+    padding-bottom:28px;
     -webkit-overflow-scrolling:touch;
   }
-  .leah-slide .chart-stage{flex:none;grid-template-columns:1fr}
+  .leah-slide .chart-stage{flex:none}
   .leah-slide .chart-frame{max-height:none}
-  .leah-slide .tweet-card,
-  .leah-slide .photo-card{overflow:visible}
-  .leah-slide .step:nth-child(3)::after{display:block}
-  .leah-slide .photo-card img{max-height:240px;height:auto}
-  .leah-slide .cascade{grid-template-columns:1fr;gap:14px}
-  .leah-slide .step:not(:last-child)::after{
-    right:auto;
-    left:16px;
-    top:auto;
-    bottom:-12px;
-    margin-top:0;
-    border-width:7px 5px 0;
-    border-color:var(--teal) transparent transparent;
+  .leah-slide .photo-card img{max-height:280px;height:auto}
+  .leah-cascade .cascade{
+    flex:none;
+    grid-template-columns:1fr;
+    grid-template-rows:none;
+    gap:8px;
   }
-  .leah-slide .credit{margin-top:14px}
+  .leah-cascade .step{padding:10px 16px;gap:4px}
 }

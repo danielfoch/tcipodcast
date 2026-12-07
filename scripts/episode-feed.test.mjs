@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { classifyShow, formatDuration, formatFeedDate, loadEpisodes, parseItem, takeItems } from './episode-feed.mjs';
+import { classifyShow, formatDuration, formatFeedDate, loadEpisodes, parseItem, takeItems } from './episode-feed.cjs';
 
 const INVESTOR = 0;
 const REAL_ESTATE = 1;

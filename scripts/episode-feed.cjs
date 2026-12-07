@@ -28,7 +28,7 @@ const NAMED_ENTITIES = {
   hellip: '\u2026',
 };
 
-export function decodeXml(text) {
+function decodeXml(text) {
   return String(text).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity, body) => {
     if (body[0] === '#') {
       const hex = body[1] === 'x' || body[1] === 'X';
@@ -41,12 +41,12 @@ export function decodeXml(text) {
   });
 }
 
-export function formatFeedDate(date) {
+function formatFeedDate(date) {
   const day = String(date.getUTCDate()).padStart(2, '0');
   return `${day} ${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
 }
 
-export function formatDuration(raw) {
+function formatDuration(raw) {
   const value = String(raw ?? '').trim();
   if (/^\d+$/.test(value)) {
     const total = Number(value);
@@ -65,7 +65,7 @@ export function formatDuration(raw) {
   return value;
 }
 
-export function classifyShow(feedShowIndex, description) {
+function classifyShow(feedShowIndex, description) {
   if (feedShowIndex === 1) {
     return { showIndex: 1, showName: 'The Canadian Real Estate Investor' };
   }
@@ -90,7 +90,7 @@ function enclosureUrl(item) {
   return match ? decodeXml(match[1]).trim() : '';
 }
 
-export function parseItem(itemXml, feedShowIndex, now) {
+function parseItem(itemXml, feedShowIndex, now) {
   const episodeType = tagText(itemXml, 'itunes:episodeType').toLowerCase();
   if (episodeType === 'trailer') return null;
   const title = tagText(itemXml, 'title').replace(/\s+/g, ' ').trim();
@@ -118,7 +118,7 @@ export function parseItem(itemXml, feedShowIndex, now) {
 
 // RSS items are newest-first. Keep a partial <item> when it spans chunks, and
 // stop once `limit` items are in hand so the full archive is not downloaded.
-export function takeItems(buffer, items, limit) {
+function takeItems(buffer, items, limit) {
   let rest = buffer;
   while (items.length < limit) {
     const start = rest.indexOf('<item>');
@@ -131,7 +131,7 @@ export function takeItems(buffer, items, limit) {
   return '';
 }
 
-export async function readRecentItemXml(response, limit) {
+async function readRecentItemXml(response, limit) {
   const items = [];
   if (!response.body || typeof response.body.getReader !== 'function') {
     const text = typeof response.text === 'function' ? await response.text() : '';
@@ -171,7 +171,7 @@ async function readFeed(feed, { fetchImpl, now, perFeed, timeoutMs }) {
   return itemXml.map((xml) => parseItem(xml, feed.showIndex, now)).filter(Boolean);
 }
 
-export async function loadEpisodes({
+async function loadEpisodes({
   fetchImpl = globalThis.fetch,
   now = new Date(),
   perFeed = 40,
@@ -192,3 +192,14 @@ export async function loadEpisodes({
     .sort((a, b) => (a.publishedAt < b.publishedAt ? 1 : a.publishedAt > b.publishedAt ? -1 : 0));
   return episodes.slice(0, limit);
 }
+
+module.exports = {
+  decodeXml,
+  formatFeedDate,
+  formatDuration,
+  classifyShow,
+  parseItem,
+  takeItems,
+  readRecentItemXml,
+  loadEpisodes,
+};

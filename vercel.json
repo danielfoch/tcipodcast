@@ -14,6 +14,24 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/sponsors/bridgewater-c6x4et2/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/sponsors/bridgewater-c6x4et2/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

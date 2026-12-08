@@ -112,6 +112,62 @@ async function checkHtml(file) {
   }
 }
 
+async function checkHiddenSponsorDeck(htmlFiles) {
+  const sponsorsRoot = path.join(root, 'sponsors');
+  const entries = await readdir(sponsorsRoot, { withFileTypes: true });
+  const decks = entries.filter((entry) => entry.isDirectory() && entry.name.startsWith('bridgewater-'));
+  if (decks.length !== 1) {
+    fail(`expected one unlisted Bridgewater deck, found ${decks.length}`);
+    return;
+  }
+  const slug = decks[0].name;
+  const deckPath = `sponsors/${slug}/index.html`;
+  const html = await readFile(path.join(root, deckPath), 'utf8');
+  if (!/noindex,\s*nofollow/i.test(html)) fail(`${deckPath} is missing noindex,nofollow`);
+  const slideCount = (html.match(/<section class="slide[\s"]/g) || []).length;
+  if (slideCount !== 10) fail(`${deckPath} should have 10 slides, found ${slideCount}`);
+  const appleLinks = (html.match(/https:\/\/podcasts\.apple\.com\//g) || []).length;
+  const youtubeLinks = (html.match(/https:\/\/www\.youtube\.com\/watch/g) || []).length;
+  if (appleLinks !== 10) fail(`${deckPath} should have 10 Apple episode links, found ${appleLinks}`);
+  if (youtubeLinks !== 4) fail(`${deckPath} should have 4 YouTube episode links, found ${youtubeLinks}`);
+  for (const phrase of [
+    'TCI internal estimate',
+    'Not from analytics',
+    'One week of data',
+    'Spotify listeners only',
+    'Older figure',
+    'no 90-day or 12-month figure',
+    '$35 CAD CPM',
+    '$5,000 CAD minimum',
+    'Québec is about 30%',
+  ]) {
+    if (!html.includes(phrase)) fail(`${deckPath} is missing required wording: ${phrase}`);
+  }
+  if (html.toLowerCase().includes('quietly') || html.includes('\u2014')) {
+    fail(`${deckPath} contains disallowed copy`);
+  }
+  if (/canada'?s\s*#1/i.test(html)) fail(`${deckPath} adds a ranking claim that is not in the deck`);
+  const vercel = JSON.parse(await readFile(path.join(root, 'vercel.json'), 'utf8'));
+  const covered = (vercel.headers || []).some((rule) =>
+    String(rule.source).includes(slug) &&
+    (rule.headers || []).some((header) => header.key.toLowerCase() === 'x-robots-tag' && /noindex/i.test(header.value))
+  );
+  const directoryCovered = (vercel.headers || []).some((rule) => rule.source === `/sponsors/${slug}/`);
+  if (!covered || !directoryCovered) fail(`vercel.json is missing an X-Robots-Tag noindex header for /sponsors/${slug}/`);
+  for (const relative of ['sitemap.xml', 'robots.txt', 'index.html', 'app.js', 'data.js', 'research/index.html']) {
+    const text = (await readFile(path.join(root, relative), 'utf8')).toLowerCase();
+    if (text.includes(slug.toLowerCase()) || text.includes('bridgewater')) {
+      fail(`${relative} mentions the unlisted Bridgewater deck`);
+    }
+  }
+  for (const file of htmlFiles) {
+    const relative = path.relative(root, file);
+    if (relative === deckPath) continue;
+    const text = await readFile(file, 'utf8');
+    if (text.includes(slug)) fail(`${relative} links to the unlisted Bridgewater deck`);
+  }
+}
+
 async function checkSitemap() {
   const xml = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
@@ -127,6 +183,7 @@ const files = await walk(root);
 const htmlFiles = files.filter((file) => file.endsWith('.html'));
 for (const file of htmlFiles) await checkHtml(file);
 await checkSitemap();
+await checkHiddenSponsorDeck(htmlFiles);
 
 for (const required of [
   'index.html',

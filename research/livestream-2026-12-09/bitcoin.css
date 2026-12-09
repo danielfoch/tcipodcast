@@ -5,11 +5,13 @@
 .sentiment-layout{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:center;flex:1;min-height:0}.sentiment-reading{text-align:center}.sentiment-reading .gauge{max-width:360px;margin:18px auto 8px}.sentiment-reading .fear-label{font-size:30px}.sentiment-reading p{font-size:17px;line-height:1.5;margin:14px 0}.sentiment-zones{display:grid;gap:10px}.zone-row{display:flex;align-items:center;gap:20px;padding:12px 18px;border:1px solid var(--card-line);border-left:4px solid var(--zone);border-radius:8px;background:var(--card)}.zone-row>span{width:78px;flex-shrink:0;font:700 19px Manrope,sans-serif;color:var(--zone)}.zone-row h3{margin:0;font-size:18px;color:var(--text)}.zone-row p{margin:3px 0 0;font-size:14px;line-height:1.4;color:var(--muted)}.zone-extreme-fear{--zone:var(--red);background:rgba(255,90,105,.1)}.zone-fear{--zone:#e29d69}.zone-neutral{--zone:#9fb6c6}.zone-greed{--zone:#79bec8}.zone-extreme-greed{--zone:var(--teal)}
 @media(max-height:650px){.sentiment-reading .gauge{max-width:270px;margin:10px auto}.sentiment-zones{gap:6px}.zone-row{padding:8px 14px}.zone-row p{font-size:12px}.zone-row h3{font-size:16px}.sentiment-reading p{font-size:14px}}
 @media(max-width:900px){.sentiment-layout{gap:24px;grid-template-columns:1fr 1.3fr}.zone-row{gap:10px;padding:9px 12px}.zone-row>span{width:60px;font-size:15px}.zone-row p{font-size:12px}.zone-row h3{font-size:16px}}
-/* Scale the news typography with each tile, including large broadcast displays. */
-.bitcoin-news .btc-news-card{container-type:size;padding:clamp(16px,2vh,30px) clamp(20px,1.7vw,42px);gap:clamp(8px,1vh,14px)}
-.bitcoin-news .btc-news-card .kicker{font-size:clamp(12px,min(2.6cqw,7cqh),24px);letter-spacing:.12em}
-.bitcoin-news .btc-news-card h3{font-size:clamp(36px,min(8cqw,25cqh),96px);line-height:1.04}
-.bitcoin-news .btc-news-card:first-child h3{font-size:clamp(28px,min(5.9cqw,20cqh),72px)}
-.bitcoin-news .btc-news-card p{font-size:clamp(14px,min(3.4cqw,8.5cqh),34px);line-height:1.35}
-.bitcoin-news .btc-news-card .card-source{font-size:clamp(10px,min(2cqw,5cqh),16px)}
-@media(max-height:650px){.bitcoin-news .btc-news-card{padding:10px 14px;gap:5px}.bitcoin-news .btc-news-card .kicker{font-size:11px}.bitcoin-news .btc-news-card h3{font-size:32px}.bitcoin-news .btc-news-card:first-child h3{font-size:25px}.bitcoin-news .btc-news-card p{font-size:13px}.bitcoin-news .btc-news-card .card-source{font-size:9px}}
+/* Topic titles lead every tile; figures are supporting details. */
+.bitcoin-news .btc-news-card{container-type:size;padding:clamp(14px,1.7vh,26px) clamp(18px,1.4vw,34px);gap:clamp(6px,.8vh,10px)}
+.bitcoin-news .btc-news-card h3,.bitcoin-news .btc-news-card:first-child h3{font-family:"DM Serif Display",Georgia,serif;font-size:clamp(27px,min(5.8cqw,16cqh),64px);line-height:1.07;color:var(--text);margin:0}
+.bitcoin-news .btc-news-card p{font-size:clamp(13px,min(2.9cqw,7.8cqh),29px);line-height:1.35}
+.bitcoin-news .btc-news-card .tile-detail{font-family:"DM Sans",sans-serif;font-size:clamp(17px,min(3.5cqw,9cqh),36px);font-weight:500;line-height:1.15;color:var(--teal)}
+.bitcoin-news .btc-news-card .card-source{font-size:clamp(9px,min(1.8cqw,4cqh),14px)}
+.crypto-post{margin:0;min-height:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px}.crypto-post a{display:block;min-height:0;flex:1}.crypto-post img{display:block;width:100%;height:100%;object-fit:contain;object-position:left center}.crypto-post figcaption{font-size:clamp(8px,1.5cqw,12px);color:var(--faint)}
+.bitcoin-news .btc-news-card:first-child{gap:clamp(4px,.6vh,8px)}
+.bitcoin-news .btc-news-card:first-child .tile-detail{display:none}
+@media(max-height:650px){.bitcoin-news .btc-news-card{padding:10px 14px;gap:5px}.bitcoin-news .btc-news-card h3,.bitcoin-news .btc-news-card:first-child h3{font-size:26px}.bitcoin-news .btc-news-card p{font-size:12px}.bitcoin-news .btc-news-card .tile-detail{font-size:17px}.bitcoin-news .btc-news-card .card-source{font-size:8px}}

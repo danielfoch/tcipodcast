@@ -11,3 +11,9 @@
 .odds-note{font-size:clamp(15px,1.4vw,24px);margin:16px 0 0}.odds-grid~.credit{margin-top:8px;padding-top:0;font-size:11px}
 @media(prefers-reduced-motion:reduce){.odds-bar,.active .odds-bar{transform:none;animation:none}}
 @media(max-width:1000px){.odds-grid{gap:16px}.odds-card{padding:12px}}
+
+/* Default Polymarket format: animated historical line chart, date X / probability Y. */
+.odds-line{stroke-dasharray:1;stroke-dashoffset:1}.active .odds-line{animation:odds-line-draw 2.4s linear .15s both}
+@keyframes odds-line-draw{to{stroke-dashoffset:0}}
+.odds-legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px;margin:6px 0}.odds-legend span:before{content:"━ ";font-weight:bold}
+@media(prefers-reduced-motion:reduce){.odds-line,.active .odds-line{stroke-dashoffset:0;animation:none}}

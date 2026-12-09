@@ -1,1 +1,13 @@
-.odds-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0;margin-top:16px}.odds-card{padding:clamp(20px,2.5vh,36px);border:1px solid var(--card-line);border-top:3px solid var(--teal);border-radius:14px;background:var(--card);display:flex;flex-direction:column;justify-content:space-between;min-height:0}.odds-card h3{font:clamp(28px,2.8vw,56px)/1.1 "DM Serif Display",serif;margin:0}.odds-label,.odds-volume{color:var(--muted);font-size:14px;margin:8px 0}.odds-row{display:grid;grid-template-columns:140px 1fr 70px;align-items:center;gap:14px;font-size:clamp(16px,1.3vw,26px);padding:6px 0}.odds-row b{text-align:right;font-size:1.2em;font-weight:600}.odds-track{height:16px;background:rgba(159,182,198,.12);border-radius:4px;overflow:hidden}.odds-track i{display:block;height:100%;background:var(--teal);min-width:2px}.odds-row:nth-of-type(4) i,.odds-row:nth-of-type(5) i{background:var(--red)}.odds-note{font-size:clamp(15px,1.4vw,24px);margin:16px 0 0}.odds-grid~.credit{margin-top:8px;padding-top:0;font-size:11px}@media(max-width:1000px){.odds-row{grid-template-columns:110px 1fr 58px;gap:8px;font-size:14px}.odds-grid{gap:16px}.odds-card{padding:16px}}
+/* Polymarket presentation convention: labeled X/Y axes and replayed animation. */
+.odds-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0;margin-top:16px}
+.odds-card{padding:18px 20px;border:1px solid var(--card-line);border-top:3px solid var(--teal);border-radius:14px;background:var(--card);display:flex;flex-direction:column;min-height:0}
+.odds-card h3{font:clamp(28px,2.8vw,56px)/1.1 "DM Serif Display",serif;margin:0}
+.odds-label,.odds-volume{color:var(--muted);font-size:13px;margin:6px 0}
+.odds-xy{width:100%;flex:1;min-height:0;font-family:"DM Sans",sans-serif;overflow:visible}
+.odds-gridline{stroke:rgba(159,182,198,.2);stroke-width:1}.odds-axis{fill:none;stroke:var(--muted);stroke-width:1.5}
+.odds-tick{fill:var(--muted);font-size:14px}.odds-axis-title{fill:var(--muted);font-size:15px}.odds-value{fill:var(--cream,#fff8ee);font-size:18px;font-weight:700}
+.odds-bar{transform-origin:0 270px;transform:scaleY(0)}.active .odds-bar{animation:odds-grow 1s cubic-bezier(.22,.61,.36,1) var(--delay) both}
+@keyframes odds-grow{to{transform:scaleY(1)}}
+.odds-note{font-size:clamp(15px,1.4vw,24px);margin:16px 0 0}.odds-grid~.credit{margin-top:8px;padding-top:0;font-size:11px}
+@media(prefers-reduced-motion:reduce){.odds-bar,.active .odds-bar{transform:none;animation:none}}
+@media(max-width:1000px){.odds-grid{gap:16px}.odds-card{padding:12px}}

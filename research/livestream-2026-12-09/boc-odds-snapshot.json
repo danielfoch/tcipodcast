@@ -1,0 +1,78 @@
+[
+  {
+    "date": "January 27, 2027",
+    "slug": "bank-of-canada-decision-in-january-2027",
+    "updatedAt": "2026-12-09T18:27:08.034388Z",
+    "markets": [
+      {
+        "outcome": "50+ bp cut",
+        "yesPricePercent": 1.4500000000000002,
+        "bid": 0.003,
+        "ask": 0.026
+      },
+      {
+        "outcome": "25 bp cut",
+        "yesPricePercent": 0.95,
+        "bid": 0.004,
+        "ask": 0.015
+      },
+      {
+        "outcome": "No change",
+        "yesPricePercent": 64.5,
+        "bid": 0.62,
+        "ask": 0.67
+      },
+      {
+        "outcome": "25 bp hike",
+        "yesPricePercent": 34.5,
+        "bid": 0.32,
+        "ask": 0.37
+      },
+      {
+        "outcome": "50+ bp hike",
+        "yesPricePercent": 3.35,
+        "bid": 0.003,
+        "ask": 0.064
+      }
+    ],
+    "volume": 31263.990062000004
+  },
+  {
+    "date": "March 3, 2027",
+    "slug": "bank-of-canada-decision-in-march-2027",
+    "updatedAt": "2026-12-09T18:27:08.034388Z",
+    "markets": [
+      {
+        "outcome": "50+ bp cut",
+        "yesPricePercent": 2.3,
+        "bid": 0.003,
+        "ask": 0.043
+      },
+      {
+        "outcome": "25 bp cut",
+        "yesPricePercent": 4.3999999999999995,
+        "bid": 0.005,
+        "ask": 0.083
+      },
+      {
+        "outcome": "No change",
+        "yesPricePercent": 60.0,
+        "bid": 0.58,
+        "ask": 0.62
+      },
+      {
+        "outcome": "25 bp hike",
+        "yesPricePercent": 34.5,
+        "bid": 0.32,
+        "ask": 0.37
+      },
+      {
+        "outcome": "50+ bp hike",
+        "yesPricePercent": 2.4,
+        "bid": 0.011,
+        "ask": 0.037
+      }
+    ],
+    "volume": 24381.353090999997
+  }
+]

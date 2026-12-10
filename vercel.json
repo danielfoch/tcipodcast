@@ -32,6 +32,24 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/sponsors/countrywide-723kz3/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/sponsors/countrywide-723kz3/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

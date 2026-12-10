@@ -190,6 +190,27 @@ async function checkHiddenCountrywideDeck(htmlFiles) {
   }
 }
 
+async function checkHiddenLoonieHourDeck(htmlFiles) {
+  const slug = 'loonie-hour-b375b6';
+  const deckPath = `sponsors/${slug}/index.html`;
+  if (!(await exists(deckPath))) {
+    fail(`${deckPath} is missing`);
+    return;
+  }
+  const html = await assertUnlistedDeck(htmlFiles, slug, 'loonie hour');
+  if (!html) return;
+  if (!html.includes('https://www.tcipodcast.ca/sponsors/loonie-hour-b375b6/')) {
+    fail(`${deckPath} canonical must stay on the unlisted Loonie Hour URL`);
+  }
+  if (!html.includes('data-calc') || !html.includes('data-out="grossEp"') || !html.includes('data-out="grossMo"') || !html.includes('data-out="grossYr"')) {
+    fail(`${deckPath} is missing the revenue calculator`);
+  }
+  const script = await readFile(path.join(root, `sponsors/${slug}/deck.js`), 'utf8');
+  if (!script.includes('data-calc') || !script.includes('grossEp')) {
+    fail(`sponsors/${slug}/deck.js is missing the revenue calculator`);
+  }
+}
+
 async function checkSitemap() {
   const xml = await readFile(path.join(root, 'sitemap.xml'), 'utf8');
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
@@ -207,6 +228,7 @@ for (const file of htmlFiles) await checkHtml(file);
 await checkSitemap();
 await checkHiddenSponsorDeck(htmlFiles);
 await checkHiddenCountrywideDeck(htmlFiles);
+await checkHiddenLoonieHourDeck(htmlFiles);
 
 for (const required of [
   'index.html',

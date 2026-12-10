@@ -22,7 +22,10 @@
     if (progress) progress.style.width = ((index + 1) / slides.length) * 100 + "%";
     if (counter) counter.textContent = (index + 1) + " / " + slides.length;
     const hash = "#" + (index + 1);
-    if (location.hash !== hash) history.replaceState(null, "", hash);
+    if (location.hash !== hash) {
+      // Keep the deck path. A bare hash is resolved against <base href="../../"> and would replace the URL with the homepage.
+      history.replaceState(null, "", location.pathname + location.search + hash);
+    }
   }
 
   function fromHash() {

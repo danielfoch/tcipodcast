@@ -50,6 +50,24 @@
           "value": "noindex, nofollow"
         }
       ]
+    },
+    {
+      "source": "/sponsors/loonie-hour-b375b6/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/sponsors/loonie-hour-b375b6/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ]
 }

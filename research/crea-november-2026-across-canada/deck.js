@@ -39,7 +39,7 @@
           if (displayValue == null && options.mode === 'count') label = fmt(value);
           ctx.textAlign = horizontal ? (value < 0 ? 'right' : 'left') : 'center';
           ctx.textBaseline = horizontal ? 'middle' : 'bottom';
-          const x = horizontal ? element.x + (value < 0 ? -6 : 6) : element.x;
+          const x = horizontal ? (value < 0 ? (compact() ? element.base - 6 : element.x - 6) : element.x + 6) : element.x;
           const y = horizontal ? element.y : element.y - 7;
           ctx.fillText(label, x, y);
         });
@@ -76,7 +76,7 @@
         ctx.font = `700 ${compact() ? 10 : 13}px "DM Sans"`;
         ctx.textAlign = 'left';
         ctx.textBaseline = 'top';
-        const labelX = Math.min(pixel + 5, area.right - (compact() ? 98 : 150));
+        const labelX = compact() ? area.left : Math.min(pixel + 5, area.right - 150);
         ctx.fillText(item.label, labelX, area.top + (item.offset || 4));
       });
       ctx.restore();
@@ -107,7 +107,7 @@
       plugins:{legend:{display:false},tooltip:{enabled:true},valueLabels:{display:true,mode:options.mode || 'pct',decimals:options.decimals},guide:options.guide || null},
       scales:{
         x:{beginAtZero:options.beginAtZero !== false,min:options.min,max:options.max,grid:{color:C.grid},ticks:{color:C.muted,callback:options.tick},title:{display:true,text:options.title || '',color:C.muted,font:{size:compact()?12:15,weight:'600'}}},
-        y:{grid:{display:false},ticks:{color:C.text,font:{size:compact()?10:14,weight:'600'}}}
+        y:{grid:{display:false},ticks:{autoSkip:false,color:C.text,font:{size:compact()?10:14,weight:'600'}}}
       }
     })
   });
@@ -118,7 +118,7 @@
       options:common({
         layout:{padding:{top:35,right:20,bottom:8,left:4}},
         plugins:{legend:{display:false},tooltip:{enabled:true},valueLabels:{display:true,mode:'count'},guide:null},
-        scales:{x:{grid:{display:false},ticks:{color:C.text,font:{size:compact()?12:15,weight:'700'}}},y:{beginAtZero:true,max:50000,grid:{color:C.grid},ticks:{color:C.muted,callback:value=>fmt(value)},title:{display:true,text:'Seasonally adjusted sales, count',color:C.muted,font:{size:compact()?12:15,weight:'600'}}}}
+        scales:{x:{grid:{display:false},ticks:{autoSkip:false,color:C.text,font:{size:compact()?12:15,weight:'700'}}},y:{beginAtZero:true,max:50000,grid:{color:C.grid},ticks:{color:C.muted,callback:value=>fmt(value)},title:{display:true,text:'Seasonally adjusted sales, count',color:C.muted,font:{size:compact()?12:15,weight:'600'}}}}
       })
     }),
     inventoryNational: () => horizontalBars(['November 2026'],[D.national.monthsInventory],[C.teal],{

@@ -8,19 +8,19 @@
   // Columns match equity-data.js. The legend and hover values come from the plotted rows.
   const groups = {
     canadaBanks: [
-      ['TD Bank','TD','gold'],
-      ['Bank of Montreal','BMO','teal'],
-      ['National Bank','NA','lilac'],
-      ['CIBC','CM','white'],
-      ['Scotiabank','BNS','green'],
-      ['Royal Bank','RY','red']
+      ['Bank of Montreal','BMO','gold'],
+      ['Scotiabank','BNS','red'],
+      ['Royal Bank','RY','teal'],
+      ['CIBC','CM','lilac'],
+      ['TD Bank','TD','white'],
+      ['National Bank','NA','green']
     ],
     usBanks: [
-      ['JPMorgan Chase','JPM','gold'],
+      ['Goldman Sachs','GS','gold'],
+      ['Bank of America','BAC','red'],
       ['Citigroup','C','teal'],
-      ['Goldman Sachs','GS','lilac'],
-      ['Bank of America','BAC','green'],
-      ['Wells Fargo','WFC','red']
+      ['Wells Fargo','WFC','lilac'],
+      ['JPMorgan Chase','JPM','green']
     ],
     indexes: [
       ['S&P/TSX Composite','CAD','red'],
@@ -45,6 +45,7 @@
   };
   // Match the YTD slide's company order, colours and fund line style.
   groups.drawdowns=groups.chips;
+  const isBank=group=>group==='canadaBanks'||group==='usBanks';
   const peakLabels=['Jun 25','Jun 22','Jun 30','Jun 22','Jun 2','Oct 6'];
   const percent = (v,d=1) => (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)+'%';
   const small = () => innerWidth <= 900;
@@ -63,7 +64,7 @@
   function bounds(rows, visible) {
     // Keep zero in the same place for the two bank slides. Zoom when a presenter filters lines.
     const bankGroup=rows===samples.canadaBanks || rows===samples.usBanks;
-    if (bankGroup && visible.length===rows[0].length-1) return {min:-30,max:50,step:10};
+    if (bankGroup && visible.length===rows[0].length-1) return {min:-35,max:0,step:5};
     const values=rows.flatMap(r=>visible.map(i=>r[i+1]));
     const lo=Math.min(0,...values), hi=Math.max(0,...values);
     const step=[2,2.5,5,10,15,20,25,50,100].find(v=>(hi-lo)/v<=8) || 100;
@@ -71,7 +72,7 @@
   }
 
   function graph(group, rows, names, key) {
-    const dd=group==='drawdowns';
+    const dd=group==='drawdowns', bank=isBank(group);
     const labelSize=Math.max(12,Math.min(21,Math.round(innerWidth/88)));
     const font={family:'"DM Sans", sans-serif',size:labelSize,weight:'500'};
     const labels={color:'#c2d7e4',font,padding:small()?4:8};
@@ -81,7 +82,7 @@
       data:rows.map(r=>({x:utcDay(r[0]),y:r[i+1]})),
       borderColor:palette[tint],backgroundColor:palette[tint],clip:10,
       pointBorderColor:'#081b29',pointBorderWidth:1.4,
-      borderWidth:dd?(i===0?3.5:2.3):small()?2.3:group==='indexes'?4:3.4,
+      borderWidth:dd||bank?(i===0?3.5:2.3):small()?2.3:group==='indexes'?4:3.4,
       pointRadius:c=>c.dataIndex===rows.length-1?(small()?3.5:5.8):0,
       pointHoverRadius:6,pointHitRadius:7,borderJoinStyle:'round',tension:0,
       borderDash:ticker==='SMH'?[10,5]:[]
@@ -94,7 +95,7 @@
         layout:{padding:{top:8,right:16,bottom:0,left:0}},
         interaction:{intersect:false,mode:'index',axis:'x'},
         plugins:{legend:{display:false},tooltip:{
-          itemSort:(a,b)=>b.parsed.y-a.parsed.y, padding:13, titleFont:font,bodyFont:font,
+          itemSort:(a,b)=>bank?a.parsed.y-b.parsed.y:b.parsed.y-a.parsed.y, padding:13, titleFont:font,bodyFont:font,
           usePointStyle:true,callbacks:{
             title:items=>date(items[0].parsed.x).toLocaleDateString('en-US',
               {timeZone:'UTC',month:'short',day:'numeric',year:'numeric'}),
@@ -102,7 +103,7 @@
           }
         }},
         scales:{
-          x:{type:'linear',min:utcDay(rows[0][0]),max:utcDay(rows.at(-1)[0]),
+          x:{type:'linear',min:bank?utcDay('2026-01-01'):utcDay(rows[0][0]),max:utcDay(rows.at(-1)[0]),
             afterBuildTicks:s=>{s.ticks=dd?drawdownTicks(rows):xticks();},border:{display:false},grid:{display:false},
             ticks:{...labels,autoSkip:false,maxRotation:0,callback:n=>{
               const t=date(n);
@@ -152,7 +153,13 @@
       title.textContent=group==='drawdowns' && ticker==='SMH'?'VanEck SMH':name;
       const sub=document.createElement('span');
       sub.className='return-symbol';
-      sub.textContent=group==='drawdowns'?'Peak · '+peakLabels[i]:ticker;
+      if (isBank(group)) {
+        const peak=rows.findLast(row=>row[i+1]===0);
+        const stamp=date(utcDay(peak[0])).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+        sub.textContent=ticker+' · Peak '+stamp;
+      } else {
+        sub.textContent=group==='drawdowns'?'Peak · '+peakLabels[i]:ticker;
+      }
       const value=document.createElement('strong');
       value.textContent=percent(rows.at(-1)[i+1]);
       button.append(title,sub,value);

@@ -1,6 +1,6 @@
 # December 17, 2026 livestream
 
-The original eleven slides cover monetary policy, bond yields, housing and household finances. The inflation segment starts on [slide 12](https://www.tcipodcast.ca/research/livestream-2026-12-17/#12). Use the arrow keys to move through the deck. End jumps to the January odds. C toggles the camera guide.
+The original eleven slides cover monetary policy, bond yields, housing and household finances. The inflation segment starts on [slide 12](https://www.tcipodcast.ca/research/livestream-2026-12-17/#12). Use the arrow keys to move through the deck. The [January odds](https://www.tcipodcast.ca/research/livestream-2026-12-17/#16) lead into the [market charts](https://www.tcipodcast.ca/research/livestream-2026-12-17/#17). End jumps to Macklem’s remarks. C toggles the camera guide.
 
 ## Slide list
 
@@ -20,6 +20,11 @@ The original eleven slides cover monetary policy, bond yields, housing and house
 14. U.S. annual headline CPI, core PCE and final-demand PPI
 15. How a bakery’s price increase could reach the checkout
 16. January 27 rate hike odds for the Bank of Canada and the Fed
+17. One year of Canadian 5-year and U.S. 2-year and 10-year government bond yields
+18. U.S. corporate credit spreads and the extra yield on five hyperscalers’ bonds
+19. CAD/USD in U.S. cents per Canadian dollar over one year
+20. Five years of the U.S. Dollar Index
+21. Tiff Macklem on AI financing, market risk and keeping cash for outages
 
 ## On-air notes
 
@@ -33,7 +38,26 @@ The original eleven slides cover monetary policy, bond yields, housing and house
 
 **16 · One date, two decisions.** “Both banks meet on January 27. How much of a gap do you see between the odds of another hike here and in the U.S.?” Use the timestamp and percentages on screen. The Canadian market has much less trading volume than the U.S. one. These are market prices, and a lower hike probability can mean either a hold or a cut.
 
-## Data behind the new slides
+**17 · The yield curve.** “A year ago you got 67 basis points more for lending to Washington for ten years instead of two. Today that difference is only 17.” The two-year yield rose 116 basis points, versus 66 for the ten-year. In Canada the five-year went from 2.98% to 3.25%. It matters to anyone renewing a fixed-rate mortgage, though lenders also price their own funding costs and margins.
+
+**18 · The price of credit risk.** “A hundred basis points is one percentage point. The extra yield on high-yield bonds went from 2.91 percentage points over Treasuries to 3.85. For investment grade it went from 0.80 to 1.01.” On the right, five large tech companies offered about 40 basis points *above other investment-grade companies* by late November. The tech comparison uses Bloomberg’s corporate index. Adding that 40 to the FRED reading would mix benchmarks and dates.
+
+**19 · What the loonie buys.** “If you needed a thousand U.S. dollars for a trip, that cost you about 64 Canadian dollars more than it did a year ago, even before the bank took its cut.” A falling CAD/USD line means one Canadian dollar buys fewer U.S. cents. The Bank of Canada publishes the reciprocal quote, which rose from 1.3770 to 1.4412 Canadian dollars per U.S. dollar.
+
+**20 · The broader dollar.** “How much of the loonie’s move is happening across other currencies? The U.S. dollar has been rising against the basket too.” DXY rose from 96.51 on December 15, 2021, to 105.72 on December 15, 2026, still below the 114.11 closing high on September 27, 2022. The chart covers five years. For a one-year comparison, the index stood at 98.15 on December 15, 2025. DXY gives the euro much more weight than the loonie.
+
+**21 · What worried Macklem.** “If a big AI project gets cancelled, who has already borrowed, or promised to pay, on the assumption it goes ahead?” Canadian banks’ direct exposure remains modest, though it is growing. Lenders also finance non-bank funds. Similar models can trigger simultaneous selling and a handful of cloud providers can create a shared point of failure. Macklem sees potential productivity gains and wants financial institutions to test how they would keep services running during a disruption. His advice in the fireside chat concerned physical cash for everyday purchases during an outage. He gave no specific portfolio allocation.
+
+## Market data and sources
+
+- [Bank of Canada five-year benchmark](https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/) and [U.S. Treasury par yields](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612). The 2- and 10-year series use [DGS2](https://fred.stlouisfed.org/series/DGS2) and [DGS10](https://fred.stlouisfed.org/series/DGS10), checked against Treasury for 2026 and extended with the December 15 Treasury observation. The graph samples the last common date in each seven-day interval as well as the two endpoints.
+- St. Louis Fed FRED publishes the ICE BofA U.S. [investment-grade](https://fred.stlouisfed.org/series/BAMLC0A0CM) and [high-yield](https://fred.stlouisfed.org/series/BAMLH0A0HYM2) option-adjusted spreads. Each percentage point equals 100 basis points. The graph uses weekly weekday averages with the actual opening and latest observations, December 15, 2025 and December 14, 2026. The high for each series comes from all daily observations in the window.
+- [Wells Fargo Investment Institute, December 15](https://www.wellsfargoadvisors.com/research-analysis/strategy/chart-of-week.htm?cid=GC) and [the dated chart](https://www.wellsfargoadvisors.com/images2/mvp/our-insights/chart-of-week/chart-of-the-week-121526.gif) use Bloomberg data through November 30. The small plot shows estimates read from the monthly line from December 2025 to November 2026. It measures the average option-adjusted spread on U.S. dollar bonds from Alphabet, Amazon, Meta, Microsoft and Oracle less the Bloomberg U.S. Aggregate Corporate Bond Index spread. Values are approximate to the nearest basis point.
+- [Bank of Canada exchange rates](https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/). Divide 100 by the daily FXUSDCAD quote to get U.S. cents per Canadian dollar. The annual change uses unrounded values.
+- [DXY history via ChartVault](https://aveceasar.github.io/dxy/), [December 15 close via Yahoo Finance](https://finance.yahoo.com/quote/DX-Y.NYB/history/), [December 2021 close via S&P Global](https://www.spglobal.com/market-intelligence/en/news-insights/research/daily-global-market-summary-15-december-2021) and [ICE currency weights](https://www.ice.com/insights/indexation-and-etfs/managing-us-dollar-risk-in-uncertain_times). The line uses weekly index closes, both endpoints and the highest and lowest daily closes. The last point is the completed December 15 session.
+- [Macklem’s Vancouver speech](https://www.bankofcanada.ca/2026/12/financial-stability-in-the-age-of-ai/) and [the December 15 video of his cash comments](https://globalnews.ca/video/12193911/tiff-macklem-recommends-canadians-keep-some-cash-on-hand-in-the-event-of-an-ai-cyberattack).
+
+## Inflation and January odds sources
 
 - [Statistics Canada’s November release](https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm) and the [Reuters poll](https://www.reuters.com/world/americas/canadas-annual-inflation-rate-falls-sharply-24-november-2026-12-14/) provide the actual and expected readings.
 - [Bank of Canada](https://www.bankofcanada.ca/stats/cpi) supplies revised headline, trim and median readings. [Statistics Canada table 18-10-0004-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401) covers all food. See the [core inflation dashboard](https://www.bankofcanada.ca/rates/indicators/inflation-dashboard/core-inflation/) for the role of each measure.

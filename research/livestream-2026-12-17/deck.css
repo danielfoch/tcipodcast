@@ -199,3 +199,46 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
   .chart-frame{min-height:300px}.split-charts{min-height:450px}.slide .credit{margin-top:8px}
   .footerbar{background:var(--bg-edge)}.slide .credit+.credit{padding-top:0}
 }
+
+/* Rates and FX follow the inflation section's layout and use the same camera clearance. */
+.markets .yield-readings .reading{column-gap:.8vw}
+.markets .yield-readings small{font-size:clamp(15px,1.13vw,23px)}
+.markets .currency{grid-template-columns:minmax(0,1fr) minmax(220px,22%)}
+.currency-key{display:flex;flex-direction:column;justify-content:center;gap:7vh}
+.currency-key span{display:block;font:600 clamp(17px,1.4vw,28px)/1.2 Manrope,sans-serif;color:#c3d6e4}
+.currency-key strong{display:block;font:400 clamp(52px,5.9vw,114px)/1.12 "DM Serif Display",Georgia,serif;letter-spacing:-.035em}
+.currency-key .latest strong,.ig-label{color:var(--aqua)}
+.currency-key .prior strong{font-size:clamp(44px,4vw,80px)}
+.credit-layout{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);flex:1;min-height:0;gap:3.1vw}
+.credit-main,.tech-premium{display:flex;flex-direction:column;min-height:0;min-width:0}
+.credit-layout .plot{flex:1}
+.credit-key{display:flex;column-gap:3vw;align-items:baseline;margin:0 0 1.8vh 1vw}
+.credit-key>div{display:flex;align-items:baseline;column-gap:.72vw;font:700 clamp(15px,1.34vw,27px)/1.15 Manrope,sans-serif}
+.hy-label{color:var(--coral)}
+.credit-key strong{font:400 clamp(26px,2.4vw,48px)/1.12 "DM Serif Display",Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
+.tech-premium{border-left:1px solid rgba(159,182,198,.33);padding-left:2.35vw;gap:1.4vh}
+.tech-premium h3{margin:0;font:400 clamp(26px,2.1vw,42px)/1.1 "DM Serif Display",Georgia,serif;letter-spacing:-.015em;text-wrap:balance}
+.tech-premium p{font-size:clamp(15px,1.3vw,26px);line-height:1.36;margin:0;color:#cfdeea;text-wrap:pretty}
+.tech-premium b{color:var(--gold)}
+.tech-premium .tech-issuers{font-size:clamp(13px,1.07vw,22px);color:#b6cbd7}
+#macklem-ai .feature{grid-template-columns:1fr 1.43fr}
+#macklem-ai .jumbo{font-size:clamp(84px,7.9vw,155px);line-height:1.23;color:var(--coral)}
+#macklem-ai .feature-main{padding-right:0}
+#macklem-ai .story .insight:last-child b{color:var(--gold)}
+@media (min-width:901px) and (max-height:820px){
+  .tech-premium h3{font-size:2.02vw}.tech-premium p{font-size:1.25vw}.tech-premium .tech-issuers{font-size:1.07vw}
+  .credit-key{column-gap:2.4vw}.credit-key>div{font-size:1.22vw}
+  .markets .credit{font-size:clamp(11px,.86vw,14px)}
+  #macklem-ai .story .insight{font-size:min(1.44vw,2.62vh)}
+}
+@media(max-width:900px),(max-height:560px){
+  .credit-layout{display:flex;flex-direction:column;flex:none;gap:22px}
+  .credit-layout .plot{flex:none;height:clamp(240px,36vh,370px)}
+  .tech-premium{padding:16px 0 0 0;border:none;border-top:1px solid var(--card-line)}
+  .tech-premium .plot{height:180px}
+  .credit-key,.currency-key{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;gap:14px}
+  .credit-key>div{flex-direction:column;gap:4px}
+  .currency-key{justify-content:flex-start;gap:8vw}.currency-key span{font-size:14px}
+  .currency-key strong,.currency-key .prior strong{font-size:clamp(34px,7vw,49px)}
+  #macklem-ai .jumbo{font-size:clamp(70px,16vw,112px)}
+}

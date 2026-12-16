@@ -120,18 +120,29 @@
   Deck.start = () => (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(fromHash);
 
   /* Helpers for slide scripts */
-  // Progressive line draw-in (Chart.js "progressive line" pattern).
-  Deck.drawIn = (points, total = 1600) => {
-    if (reduce) return false;
-    const step = total / Math.max(1, points);
-    const prevY = (ctx) => ctx.index === 0 ? ctx.chart.scales.y.getPixelForValue(ctx.chart.scales.y.min)
-      : ctx.chart.getDatasetMeta(ctx.datasetIndex).data[ctx.index - 1].getProps(["y"], true).y;
-    return {
-      x: { type: "number", easing: "linear", duration: step, from: NaN,
-        delay(ctx){ if (ctx.type !== "data" || ctx.xStarted) return 0; ctx.xStarted = true; return ctx.index * step; } },
-      y: { type: "number", easing: "linear", duration: step, from: prevY,
-        delay(ctx){ if (ctx.type !== "data" || ctx.yStarted) return 0; ctx.yStarted = true; return ctx.index * step; } }
-    };
+  // Reveal the true paths horizontally. Never draw through a missing month.
+  Deck.lineReveal = {
+    id: 'streamReveal',
+    afterInit(chart) { chart.progressiveStart = null; },
+    beforeDatasetsDraw(chart) {
+      const {ctx, chartArea: a} = chart;
+      if (reduce || !a) return;
+      const now = performance.now();
+      if (chart.progressiveStart === null) chart.progressiveStart = now;
+      const fraction = Math.max(0, Math.min(1, (now - chart.progressiveStart - 180) / 1550));
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(a.left - 12, a.top - 12, (a.width + 24) * fraction, a.height + 24);
+      ctx.clip();
+      if (fraction < 1 && !chart.nextReveal) {
+        chart.nextReveal = requestAnimationFrame(() => {
+          chart.nextReveal = 0;
+          if (chart.canvas) chart.draw();
+        });
+      }
+    },
+    afterDatasetsDraw(chart) { if (!reduce && chart.chartArea) chart.ctx.restore(); },
+    beforeDestroy(chart) { cancelAnimationFrame(chart.nextReveal); }
   };
   Deck.fmt = (n, d = 0) => n.toLocaleString("en-CA", { minimumFractionDigits: d, maximumFractionDigits: d });
 })();

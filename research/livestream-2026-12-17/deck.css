@@ -261,7 +261,7 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
   font:400 clamp(26px,min(2.5vw,4.85vh),52px)/1 "DM Serif Display",Georgia,serif;letter-spacing:-.025em}
 #ytd-indexes .return-row{padding-block:3vh}
 #ytd-indexes .return-row strong{font-size:clamp(36px,3.3vw,68px)}
-#ytd-chips .return-row{padding-block:1.04vh}
+#ytd-chips .return-row,#chip-drawdowns .return-row{padding-block:1.04vh}
 .return-row[aria-pressed="false"] .return-name,.return-row[aria-pressed="false"] strong,
 .return-row[aria-pressed="false"] .return-symbol{opacity:.42}
 .return-row[aria-pressed="false"] .return-name{text-decoration:line-through}
@@ -276,9 +276,38 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
 @media(max-width:900px),(max-height:560px){
   .equity-body{display:flex;flex-direction:column;flex:none;gap:15px}
   .equity-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
-  .equity-key .return-row,#ytd-indexes .return-row,#ytd-chips .return-row{padding-block:10px}
+  .equity-key .return-row,#ytd-indexes .return-row,#ytd-chips .return-row,#chip-drawdowns .return-row{padding-block:10px}
   .return-name{font-size:16px;gap:7px}.return-name::before{width:16px;border-width:3px}
   .return-symbol{padding-left:23px;font-size:12px}
   .return-row strong,#ytd-indexes .return-row strong{font-size:27px}
 }
 @media(max-width:620px){.equity-key{display:flex}.equity-body .plot{height:295px}}
+
+/* Keep the November sales pace visually distinct from full-year cash outflow forecasts. */
+#openai-outlook .reports{display:grid;grid-template-columns: .92fr 1.08fr;align-items:center;flex:1;min-height:0}
+.reports h3{font:400 clamp(24px,2.25vw,48px)/1.14 "DM Serif Display",Georgia,serif;letter-spacing:-.012em;margin:0}
+.reports p{margin:0;font-size:clamp(17px,1.5vw,32px);line-height:1.37;color:#d2e1eb;text-wrap:pretty}
+.reports .sales-pace{padding-right:4.2vw}
+.reports .sales-pace b{color:var(--gold)}
+.sales-pace .jumbo{font-size:min(8.2vw,14vh);color:var(--gold);margin:1.6vh 0}
+.sales-pace .product-gap{margin-top:2.2vh}
+.reports .burn{border-left:1px solid #406077;padding:1vh 0 1vh 4.2vw}
+.reports .burn b{color:var(--coral)}
+.burn-list{margin:3.5vh 0;display:grid;gap:2.6vh}
+.burn-list>div{display:grid;grid-template-columns:29% 1fr 17%;gap:1.1vw;align-items:center}
+.burn-list dt{font:600 clamp(15px,1.28vw,27px)/1.2 Manrope,sans-serif;color:#c8dae6}
+.burn-list dd{margin:0;display:contents}
+.burn-list strong{font:400 clamp(26px,2.65vw,56px)/1.1 "DM Serif Display",Georgia,serif;letter-spacing:-.035em;text-align:right;white-space:nowrap;color:var(--tone)}
+.burn-list i{height:min(2.6vh,1.55vw);background:var(--tone);width:var(--amount);transform-origin:left center}
+@keyframes draw-burn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:no-preference){
+  .slide.active .burn-list i{animation:draw-burn .92s ease-out var(--lag) both}
+}
+#openai-outlook .credit{font-size:clamp(12px,.97vw,19px)}
+@media(max-width:900px),(max-height:560px){
+  #openai-outlook .reports{grid-template-columns:1fr;flex:none;gap:22px}
+  .reports .sales-pace{padding-right:0}.sales-pace .jumbo{font-size:66px}
+  .reports .burn{padding:18px 0 0;border-left:0;border-top:1px solid #406077}
+  .burn-list{gap:16px;margin:20px 0}.burn-list>div{grid-template-columns:29% 1fr 62px;gap:10px}
+  .burn-list i{height:12px}.burn-list dt{font-size:14px}
+}

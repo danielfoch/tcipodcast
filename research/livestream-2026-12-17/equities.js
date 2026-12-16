@@ -1,4 +1,4 @@
-/* Weekly equity charts. One common baseline, with each market in local currency. */
+/* Weekly YTD returns and daily drawdowns, each in local currency. */
 (function () {
   const samples = window.DECK_DATA.equities;
   const palette = {
@@ -28,6 +28,9 @@
       ['Nvidia','NVDA','green']
     ]
   };
+  // Match the YTD slide's company order, colours and fund line style.
+  groups.drawdowns=groups.chips;
+  const peakLabels=['Jun 25','Jun 22','Jun 30','Jun 22','Jun 2','Oct 6'];
   const percent = (v,d=1) => (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d)+'%';
   const small = () => innerWidth <= 900;
   const utcDay = str => Date.parse(str+'T00:00:00Z')/86400000;
@@ -37,6 +40,11 @@
   // A consistent calendar scale on all three slides. January starts beside the year-end baseline.
   const xticks = () => months.flatMap((m,i) => (small() && i%2) ? [] :
     [{value:Date.UTC(2026,i,1)/86400000}]);
+  const drawdownTicks=rows=>{
+    const midYear=small()?[2,5,8]:[1,3,5,7,9];
+    return [utcDay(rows[0][0]),...midYear.map(i=>Date.UTC(2026,i,1)/86400000),
+      utcDay(rows.at(-1)[0])].map(value=>({value}));
+  };
   function bounds(rows, visible) {
     const values=rows.flatMap(r=>visible.map(i=>r[i+1]));
     const lo=Math.min(0,...values), hi=Math.max(0,...values);
@@ -45,6 +53,7 @@
   }
 
   function graph(group, rows, names, key) {
+    const dd=group==='drawdowns';
     const labelSize=Math.max(12,Math.min(21,Math.round(innerWidth/88)));
     const font={family:'"DM Sans", sans-serif',size:labelSize,weight:'500'};
     const labels={color:'#c2d7e4',font,padding:small()?4:8};
@@ -54,7 +63,7 @@
       data:rows.map(r=>({x:utcDay(r[0]),y:r[i+1]})),
       borderColor:palette[tint],backgroundColor:palette[tint],clip:10,
       pointBorderColor:'#081b29',pointBorderWidth:1.4,
-      borderWidth:small()?2.3:group==='indexes'?4:3.4,
+      borderWidth:dd?(i===0?3.5:2.3):small()?2.3:group==='indexes'?4:3.4,
       pointRadius:c=>c.dataIndex===rows.length-1?(small()?3.5:5.8):0,
       pointHoverRadius:6,pointHitRadius:7,borderJoinStyle:'round',tension:0,
       borderDash:ticker==='SMH'?[10,5]:[]
@@ -76,8 +85,12 @@
         }},
         scales:{
           x:{type:'linear',min:utcDay(rows[0][0]),max:utcDay(rows.at(-1)[0]),
-            afterBuildTicks:s=>{s.ticks=xticks();},border:{display:false},grid:{display:false},
-            ticks:{...labels,autoSkip:false,maxRotation:0,callback:n=>months[date(n).getUTCMonth()]}},
+            afterBuildTicks:s=>{s.ticks=dd?drawdownTicks(rows):xticks();},border:{display:false},grid:{display:false},
+            ticks:{...labels,autoSkip:false,maxRotation:0,callback:n=>{
+              const t=date(n);
+              if(dd && t.getUTCMonth()===11) return 'Dec ’'+String(t.getUTCFullYear()).slice(-2);
+              return months[t.getUTCMonth()];
+            }}},
           y:{min:range.min,max:range.max,border:{display:false},
             grid:{drawTicks:false,color:c=>c.tick.value===0?'#96afbf':'rgba(181,207,222,.18)',
               lineWidth:c=>c.tick.value===0?1.9:1},
@@ -118,10 +131,10 @@
       button.title='Show or hide '+name;
       const title=document.createElement('span');
       title.className='return-name';
-      title.textContent=name;
+      title.textContent=group==='drawdowns' && ticker==='SMH'?'VanEck SMH':name;
       const sub=document.createElement('span');
       sub.className='return-symbol';
-      sub.textContent=ticker;
+      sub.textContent=group==='drawdowns'?'Peak · '+peakLabels[i]:ticker;
       const value=document.createElement('strong');
       value.textContent=percent(rows.at(-1)[i+1]);
       button.append(title,sub,value);

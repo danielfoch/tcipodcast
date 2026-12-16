@@ -1,6 +1,6 @@
 # December 17, 2026 livestream
 
-The original eleven slides cover monetary policy, bond yields, housing and household finances. The inflation segment starts on [slide 12](https://www.tcipodcast.ca/research/livestream-2026-12-17/#12). Use the arrow keys to move through the deck. The [January odds](https://www.tcipodcast.ca/research/livestream-2026-12-17/#16) lead into the [market charts](https://www.tcipodcast.ca/research/livestream-2026-12-17/#17). The [equity charts](https://www.tcipodcast.ca/research/livestream-2026-12-17/#22) follow Macklem’s remarks. End jumps to semiconductors. Click a name to hide its line or restore it. The vertical scale adjusts to the visible series. Returning to a slide restores all lines. C toggles the camera guide.
+The original eleven slides cover monetary policy, bond yields, housing and household finances. The inflation segment starts on [slide 12](https://www.tcipodcast.ca/research/livestream-2026-12-17/#12). Use the arrow keys to move through the deck. The [January odds](https://www.tcipodcast.ca/research/livestream-2026-12-17/#16) lead into the [market charts](https://www.tcipodcast.ca/research/livestream-2026-12-17/#17). The [equity charts](https://www.tcipodcast.ca/research/livestream-2026-12-17/#22) follow Macklem’s remarks. The [drawdown chart](https://www.tcipodcast.ca/research/livestream-2026-12-17/#25) follows the YTD chip chart. End jumps to the [OpenAI reports](https://www.tcipodcast.ca/research/livestream-2026-12-17/#26). Click a name to hide its line or restore it. The vertical scale adjusts to the visible series. Returning to a slide restores all lines. C toggles the camera guide.
 
 ## Slide list
 
@@ -28,6 +28,8 @@ The original eleven slides cover monetary policy, bond yields, housing and house
 22. S&P/TSX Composite, S&P 500 and Nasdaq Composite year to date
 23. Amazon, Meta, Microsoft, Alphabet and Oracle year to date
 24. Micron, SK hynix, ASML, VanEck Semiconductor ETF, Broadcom and Nvidia year to date
+25. Daily drawdowns for the same six semiconductor investments over the last year
+26. OpenAI’s reported revenue shortfalls and cash burn forecasts
 
 ## On-air notes
 
@@ -57,9 +59,41 @@ The original eleven slides cover monetary policy, bond yields, housing and house
 
 **24 · Semiconductors.** “How would you guess the chip ETF did if all you knew was that Nvidia fell 36%? The VanEck fund actually gained almost 14%.” Micron and SK hynix led this group. Click their two names to expand the other four lines, then click again to restore them. SK hynix’s local return is in won. Its Nasdaq listing began in July, so the Korean ordinary shares provide a consistent full-year comparison.
 
-## Equity chart calculations
+**25 · Same stock, two starting prices.** “If you owned Micron at the start of the year, you were up 160%. If you bought at the June 25 closing high, you were down almost 39%. Both investors owned the exact same stock.” A US$100 stake at year-end grew to about US$260. A US$100 stake at the June peak was worth about US$61 on December 15. It would take a 63.3% gain from that close to revisit the peak. Micron’s deepest closing drawdown was 51.0% on November 20. Click any name to hide or restore its line.
 
-All three charts measure the cumulative price change from each market’s last 2025 close to December 15, 2026, the final full trading day before preparation. Each observation equals 100 × (current close ÷ year-end close − 1). We use split-adjusted closing prices and exclude dividends and currency conversion. Points are Friday closes, or the latest previous close on local holidays, plus the starting point and December 15. The right-hand figures use the last observation.
+**26 · What the reports say about OpenAI.** “The Wall Street Journal reported that OpenAI’s sales pace was running nearly 20% below its fourth-quarter outlook in November. The 42% shortfall was specific to its business product. Separately, The Information reported that the cash OpenAI expected to use this year had gone from $25 billion to $45 billion.”
+
+- Keep the period clear. November’s US$50 billion annualized figure estimates a year of sales at the current pace. Q4 was still in progress. The Journal put total sales growth at 3% from October to November, so sales could rise while still trailing a target.
+- Cash burn is the net cash a company uses over a period. The US$45 billion for 2026 and US$40 billion for 2027 are reported forecasts. The November revenue pace and full-year cash burn cover different periods and measure different things. Subtracting one from the other would give a misleading picture of profitability.
+- For discussion, how much more financing might OpenAI need if customers spend less than the company expected? Reuters reported some banks had reservations about increasing OpenAI’s unused credit line. OpenAI declined to comment on that story.
+
+## Sources for slide 26
+
+The figures come from reporting on internal information. OpenAI has yet to publish final fourth-quarter results. All amounts are in U.S. dollars.
+
+- [The Wall Street Journal, December 3 ET](https://www.wsj.com/tech/ai/anthropic-ipo-openai-funding-a98add56) reported the company-wide annualized revenue estimate, the nearly 20% gap and the definition of annualized revenue. The figure was roughly flat against the end of September.
+- [The Wall Street Journal, December 11](https://www.wsj.com/tech/ai/openai-financials-show-just-how-much-it-has-riding-on-new-model-launches-e6b6ac98) reviewed figures showing a 42% gap for the business product in November and the monthly sales growth rate.
+- [The Information, December 1](https://www.theinformation.com/articles/openai-expects-cash-burn-surge-45-billion-year-forecasts) cited people familiar with the financial projections for 2026 and 2027.
+- [Reuters, December 16](https://www.reuters.com/world/openai-faces-resistance-banks-bid-additional-credit-sources-say-2026-12-16/) gave the earlier US$25 billion figure and attributed the revised cash forecasts to The Information. The two outlets draw on the same report for those forecasts. The change is (45 ÷ 25 − 1) × 100 = 80%.
+
+## Drawdowns on slide 25
+
+The chart uses the last 365 calendar days ending December 15, 2026. For each security, divide the day’s closing price by its highest close from December 16, 2025 through that day, subtract one, then multiply by 100. A new high resets the drawdown to zero. The figures beside the lines show the current drawdown. The deepest decline over the period appears separately below. Peak and low dates in the table are in 2026.
+
+| Security | Peak date | Peak close | Dec 15 close | Current drawdown | Deepest drawdown |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Micron | Jun 25 | US$1,213.56 | US$743.26 | −38.8% | −51.0% (Nov 20) |
+| SK hynix | Jun 22 | ₩2,919,000 | ₩1,155,000 | −60.4% | −64.7% (Nov 25) |
+| ASML | Jun 30 | US$1,989.44 | US$1,271.99 | −36.1% | −37.3% (Dec 10) |
+| VanEck Semiconductor ETF | Jun 22 | US$668.91 | US$409.58 | −38.8% | −40.2% (Nov 20) |
+| Broadcom | Jun 2 | US$481.57 | US$349.95 | −27.3% | −39.5% (Nov 5) |
+| Nvidia | Oct 6 | US$239.24 | US$119.22 | −50.2% | −50.2% (Dec 15) |
+
+[Daily prices from Fiscal.ai](https://fiscal.ai/) cover the four U.S.-listed stocks and [SMH](https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/). [StockQuote](https://www.stockquote.io/stocks/000660.KS/history) supplies SK hynix’s Seoul-listed ordinary shares, with the [December 15 close from Yonhap](https://en.yna.co.kr/view/AEN20261215007400320) as a cross-check. Use split-adjusted local closes, excluding dividends and foreign exchange changes. The chart covers all 251 U.S. and 244 Korean sessions. When one market is closed, the line holds its most recent close.
+
+## Equity chart calculations for slides 22–24
+
+All three YTD charts measure the cumulative price change from each market’s last 2025 close to December 15, 2026, the final full trading day before preparation. Each observation equals 100 × (current close ÷ year-end close − 1). We use split-adjusted closing prices and exclude dividends and currency conversion. Points are Friday closes, or the latest previous close on local holidays, plus the starting point and December 15. The right-hand figures use the last observation.
 
 | Series | Currency | 2025 close | Dec 15 close | YTD |
 | --- | --- | ---: | ---: | ---: |

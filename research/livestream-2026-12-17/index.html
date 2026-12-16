@@ -335,9 +335,45 @@
       <p class="credit"><a href="https://www.bankofcanada.ca/2026/12/financial-stability-in-the-age-of-ai/" target="_blank" rel="noopener">Bank of Canada, Financial stability in the age of AI</a> &nbsp;·&nbsp; <a href="https://globalnews.ca/video/12193911/tiff-macklem-recommends-canadians-keep-some-cash-on-hand-in-the-event-of-an-ai-cyberattack" target="_blank" rel="noopener">Global News, Macklem’s comments on cash</a></p>
     </section>
 
+    <section class="slide macro markets equity" data-slide id="ytd-indexes">
+      <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
+      <span class="kicker">North American indexes · YTD price return · December 15, 2026</span>
+      <h2>The TSX outpaced both U.S. indexes</h2>
+      <div class="equity-body">
+        <div class="plot"><canvas id="returns-indexes" role="img" aria-label="Year-to-date price returns. S&P/TSX Composite up 7.9%, S&P 500 up 0.7% and Nasdaq Composite down 0.6%."></canvas></div>
+        <div class="equity-key" role="group" aria-label="Toggle chart lines for North American indexes"></div>
+      </div>
+      <p class="caption reveal">The TSX led the S&amp;P 500 by 7.2 percentage points. Each index is measured in its home currency.</p>
+      <p class="credit"><a target="_blank" rel="noopener" href="https://www.spglobal.com/spdji/en/indices/equity/sp-tsx-composite-index/">S&amp;P/TSX Composite</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://returnsview.com/stock/GSPTSE/">TSX weekly history</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://fred.stlouisfed.org/series/SP500">FRED, S&amp;P 500</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://fred.stlouisfed.org/series/NASDAQCOM">Nasdaq Composite</a> &nbsp;·&nbsp; Weekly closes through Dec 15, excluding dividends.</p>
+    </section>
+
+    <section class="slide macro markets equity" data-slide id="ytd-cloud">
+      <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
+      <span class="kicker">Hyperscalers · YTD price return in USD · December 15, 2026</span>
+      <h2>Only Amazon gained among the five hyperscalers</h2>
+      <div class="equity-body">
+        <div class="plot"><canvas id="returns-cloud" role="img" aria-label="Year-to-date price returns in U.S. dollars. Amazon up 8.7%, Meta down 0.4%, Microsoft down 12.7%, Alphabet down 16.1% and Oracle down 44.4%."></canvas></div>
+        <div class="equity-key" role="group" aria-label="Toggle chart lines for Hyperscalers"></div>
+      </div>
+      <p class="caption reveal">Amazon led Oracle by 53.1 percentage points. Meta finished close to where it started the year.</p>
+      <p class="credit"><a target="_blank" rel="noopener" href="https://fiscal.ai/">Fiscal.ai, split-adjusted prices</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/googl/history/">Alphabet Class A (GOOGL)</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/orcl/history/">Oracle (ORCL)</a> &nbsp;·&nbsp; Weekly closes through Dec 15, excluding dividends.</p>
+    </section>
+
+    <section class="slide macro markets equity" data-slide id="ytd-chips">
+      <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
+      <span class="kicker">Semiconductors · YTD price return · December 15, 2026</span>
+      <h2>Micron gained 160% while Nvidia fell 36%</h2>
+      <div class="equity-body">
+        <div class="plot"><canvas id="returns-chips" role="img" aria-label="Micron gained 160.4%, SK hynix 77.4%, ASML 18.9%, VanEck Semiconductor ETF 13.7% and Broadcom 1.1%. Nvidia lost 36.1%."></canvas></div>
+        <div class="equity-key" role="group" aria-label="Toggle chart lines for Semiconductors"></div>
+      </div>
+      <p class="caption reveal">SK hynix’s return is in Korean won because its U.S. listing began in July. The other five returns are in U.S. dollars.</p>
+      <p class="credit"><a target="_blank" rel="noopener" href="https://fiscal.ai/">Fiscal.ai, split-adjusted prices</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://www.stockquote.io/stocks/000660.KS/history">SK hynix (000660.KS)</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://news.skhynix.com/en/skhynix-lists-adrs-on-nasdaq/">U.S. listing date</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/">VanEck Semiconductor ETF</a> &nbsp;·&nbsp; Weekly closes through Dec 15, excluding dividends.</p>
+    </section>
+
     <div class="footerbar">
       <div class="progress" aria-hidden="true"><span></span></div>
-      <div class="counter">1 / 21</div>
+      <div class="counter">1 / 24</div>
       <div class="navbtns"><button type="button" data-prev aria-label="Previous slide">‹</button><button type="button" data-next aria-label="Next slide">›</button></div>
     </div>
   </div>
@@ -348,6 +384,8 @@
   <script src="./inflation.js"></script>
   <script src="./market-data.js"></script>
   <script src="./markets.js"></script>
+  <script src="./equity-data.js"></script>
+  <script src="./equities.js"></script>
   <script>
   (function(){
     const D = window.DECK_DATA, T = Deck.theme;

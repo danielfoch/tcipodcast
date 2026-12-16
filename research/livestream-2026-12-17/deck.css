@@ -242,3 +242,43 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
   .currency-key strong,.currency-key .prior strong{font-size:clamp(34px,7vw,49px)}
   #macklem-ai .jumbo{font-size:clamp(70px,16vw,112px)}
 }
+
+/* Cumulative returns. The series controls also give the latest value for each line. */
+.equity-body{display:grid;grid-template-columns:minmax(0,1fr) 28%;gap:3vw;flex:1;min-height:0}
+.equity-key{display:flex;flex-direction:column;justify-content:center;align-items:stretch;min-height:0}
+.return-row{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;
+  text-align:left;align-items:center;gap:.3vh .9vw;width:100%;margin:0;padding:1.4vh 0;
+  border:0;border-bottom:1px solid var(--card-line);background:none;cursor:pointer;
+  font-family:Manrope,sans-serif;color:var(--text)}
+.return-row:last-child{border-bottom:0}
+.return-name{display:flex;align-items:center;gap:.68vw;
+  font-size:clamp(16px,1.3vw,28px);font-weight:700;line-height:1.18;text-wrap:balance}
+.return-name::before{content:"";flex:none;width:1.65vw;border-top:4px solid var(--line)}
+.benchmark .return-name::before{border-top-style:dashed}
+.return-symbol{grid-row:2;grid-column:1;padding-left:2.33vw;
+  color:#b1c6d5;letter-spacing:.08em;font-size:clamp(12px,.92vw,19px);font-weight:600;line-height:1.18}
+.return-row strong{grid-row:1/3;grid-column:2;color:var(--line);white-space:nowrap;
+  font:400 clamp(26px,min(2.5vw,4.85vh),52px)/1 "DM Serif Display",Georgia,serif;letter-spacing:-.025em}
+#ytd-indexes .return-row{padding-block:3vh}
+#ytd-indexes .return-row strong{font-size:clamp(36px,3.3vw,68px)}
+#ytd-chips .return-row{padding-block:1.04vh}
+.return-row[aria-pressed="false"] .return-name,.return-row[aria-pressed="false"] strong,
+.return-row[aria-pressed="false"] .return-symbol{opacity:.42}
+.return-row[aria-pressed="false"] .return-name{text-decoration:line-through}
+.return-row:hover .return-name,.return-row:focus-visible .return-name{color:var(--line)}
+.return-row:focus-visible{outline:2px solid var(--line);outline-offset:3px}
+.slide.active .return-row:nth-child(5){animation-delay:.42s}
+.slide.active .return-row:nth-child(6){animation-delay:.5s}
+@media(max-width:1120px) and (min-width:901px){
+  .equity-body{grid-template-columns:minmax(0,1fr) 31%;gap:2.4vw}
+  .return-name{font-size:1.42vw}.return-row strong{font-size:2.5vw}
+}
+@media(max-width:900px),(max-height:560px){
+  .equity-body{display:flex;flex-direction:column;flex:none;gap:15px}
+  .equity-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+  .equity-key .return-row,#ytd-indexes .return-row,#ytd-chips .return-row{padding-block:10px}
+  .return-name{font-size:16px;gap:7px}.return-name::before{width:16px;border-width:3px}
+  .return-symbol{padding-left:23px;font-size:12px}
+  .return-row strong,#ytd-indexes .return-row strong{font-size:27px}
+}
+@media(max-width:620px){.equity-key{display:flex}.equity-body .plot{height:295px}}

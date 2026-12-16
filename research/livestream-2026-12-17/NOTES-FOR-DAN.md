@@ -1,6 +1,6 @@
 # December 17, 2026 livestream
 
-The original eleven slides cover monetary policy, bond yields, housing and household finances. The inflation segment starts on [slide 12](https://www.tcipodcast.ca/research/livestream-2026-12-17/#12). Use the arrow keys to move through the deck. The [January odds](https://www.tcipodcast.ca/research/livestream-2026-12-17/#16) lead into the [market charts](https://www.tcipodcast.ca/research/livestream-2026-12-17/#17). End jumps to Macklem’s remarks. C toggles the camera guide.
+The original eleven slides cover monetary policy, bond yields, housing and household finances. The inflation segment starts on [slide 12](https://www.tcipodcast.ca/research/livestream-2026-12-17/#12). Use the arrow keys to move through the deck. The [January odds](https://www.tcipodcast.ca/research/livestream-2026-12-17/#16) lead into the [market charts](https://www.tcipodcast.ca/research/livestream-2026-12-17/#17). The [equity charts](https://www.tcipodcast.ca/research/livestream-2026-12-17/#22) follow Macklem’s remarks. End jumps to semiconductors. Click a name to hide its line or restore it. The vertical scale adjusts to the visible series. Returning to a slide restores all lines. C toggles the camera guide.
 
 ## Slide list
 
@@ -25,6 +25,9 @@ The original eleven slides cover monetary policy, bond yields, housing and house
 19. CAD/USD in U.S. cents per Canadian dollar over one year
 20. Five years of the U.S. Dollar Index
 21. Tiff Macklem on AI financing, market risk and keeping cash for outages
+22. S&P/TSX Composite, S&P 500 and Nasdaq Composite year to date
+23. Amazon, Meta, Microsoft, Alphabet and Oracle year to date
+24. Micron, SK hynix, ASML, VanEck Semiconductor ETF, Broadcom and Nvidia year to date
 
 ## On-air notes
 
@@ -48,6 +51,38 @@ The original eleven slides cover monetary policy, bond yields, housing and house
 
 **21 · What worried Macklem.** “If a big AI project gets cancelled, who has already borrowed, or promised to pay, on the assumption it goes ahead?” Canadian banks’ direct exposure remains modest, though it is growing. Lenders also finance non-bank funds. Similar models can trigger simultaneous selling and a handful of cloud providers can create a shared point of failure. Macklem sees potential productivity gains and wants financial institutions to test how they would keep services running during a disruption. His advice in the fireside chat concerned physical cash for everyday purchases during an outage. He gave no specific portfolio allocation.
 
+**22 · Canadian stocks led.** “The TSX gained 7.9% while the S&P 500 was up 0.7% and the Nasdaq Composite was down 0.6%.” That is a comparison of local stock markets. A Canadian who held an unhedged U.S. fund would also have benefited from the loonie’s decline. This chart excludes dividends and currency conversion.
+
+**23 · Hyperscalers.** “If you had picked the best and worst performers of these five, there was a 53-point gap. Amazon rose 8.7% and Oracle fell 44.4%.” Meta was down 0.4%, Microsoft fell 12.7% and Alphabet Class A fell 16.1%. All five trade in U.S. dollars.
+
+**24 · Semiconductors.** “How would you guess the chip ETF did if all you knew was that Nvidia fell 36%? The VanEck fund actually gained almost 14%.” Micron and SK hynix led this group. Click their two names to expand the other four lines, then click again to restore them. SK hynix’s local return is in won. Its Nasdaq listing began in July, so the Korean ordinary shares provide a consistent full-year comparison.
+
+## Equity chart calculations
+
+All three charts measure the cumulative price change from each market’s last 2025 close to December 15, 2026, the final full trading day before preparation. Each observation equals 100 × (current close ÷ year-end close − 1). We use split-adjusted closing prices and exclude dividends and currency conversion. Points are Friday closes, or the latest previous close on local holidays, plus the starting point and December 15. The right-hand figures use the last observation.
+
+| Series | Currency | 2025 close | Dec 15 close | YTD |
+| --- | --- | ---: | ---: | ---: |
+| S&P/TSX Composite | CAD | 31,712.8 | 34,220.9 | +7.9% |
+| S&P 500 | USD | 6,845.50 | 6,893.46 | +0.7% |
+| Nasdaq Composite | USD | 23,241.99 | 23,106.43 | −0.6% |
+| AMZN | USD | 230.82 | 250.87 | +8.7% |
+| META | USD | 660.09 | 657.72 | −0.4% |
+| MSFT | USD | 483.62 | 422.28 | −12.7% |
+| GOOGL | USD | 313.00 | 262.57 | −16.1% |
+| ORCL | USD | 194.91 | 108.32 | −44.4% |
+| MU | USD | 285.41 | 743.26 | +160.4% |
+| SK hynix 000660 | KRW | 651,000 | 1,155,000 | +77.4% |
+| ASML on Nasdaq | USD | 1,069.86 | 1,271.99 | +18.9% |
+| SMH | USD | 360.13 | 409.58 | +13.7% |
+| AVGO | USD | 346.10 | 349.95 | +1.1% |
+| NVDA | USD | 186.50 | 119.22 | −36.1% |
+
+- [S&P Dow Jones Indices](https://www.spglobal.com/spdji/en/indices/equity/sp-tsx-composite-index/) for the Canadian endpoint. [ReturnsView](https://returnsview.com/stock/GSPTSE/) for weekly levels and the 2025 close, checked against [daily TSX data](https://fire.bothub.chat/en/ticker/indices/sp-tsx-composite/history/2026). The TSX observations are rounded to one decimal place.
+- St. Louis Fed FRED for the [S&P 500](https://fred.stlouisfed.org/series/SP500) and [Nasdaq Composite](https://fred.stlouisfed.org/series/NASDAQCOM).
+- [Fiscal.ai](https://fiscal.ai/) for U.S.-listed equities and [VanEck Semiconductor ETF](https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/). Google’s parent company is represented by Alphabet Class A (GOOGL).
+- [SK hynix Korean closing prices](https://www.stockquote.io/stocks/000660.KS/history) from December 30, the last Korean trading day in 2025, with the [December 15 KRX close](https://en.yna.co.kr/view/AEN20261215007400320) cross-checked separately. [SK hynix’s U.S. listing announcement](https://news.skhynix.com/en/skhynix-lists-adrs-on-nasdaq/) explains the partial history for SKHY.
+
 ## Market data and sources
 
 - [Bank of Canada five-year benchmark](https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/) and [U.S. Treasury par yields](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202612). The 2- and 10-year series use [DGS2](https://fred.stlouisfed.org/series/DGS2) and [DGS10](https://fred.stlouisfed.org/series/DGS10), checked against Treasury for 2026 and extended with the December 15 Treasury observation. The graph samples the last common date in each seven-day interval as well as the two endpoints.
@@ -63,7 +98,7 @@ The original eleven slides cover monetary policy, bond yields, housing and house
 - [Bank of Canada](https://www.bankofcanada.ca/stats/cpi) supplies revised headline, trim and median readings. [Statistics Canada table 18-10-0004-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000401) covers all food. See the [core inflation dashboard](https://www.bankofcanada.ca/rates/indicators/inflation-dashboard/core-inflation/) for the role of each measure.
 - [BLS CPI-U](https://www.bls.gov/news.release/archives/cpi_12102026.htm), [BLS PPI table A](https://www.bls.gov/news.release/archives/ppi_12152026.htm) and [BEA core PCE via FRED](https://fred.stlouisfed.org/series/PCEPILFE) cover the U.S. series. For core PCE, divide each index value by the same month a year earlier, subtract one and multiply by 100. Round to one decimal place. Monthly U.S. PPI changes use seasonal adjustments. Published PPI data are subject to revision.
 - [Bank of Canada](https://polymarket.com/event/bank-of-canada-decision-in-january-2027) and [Fed](https://polymarket.com/event/fed-decision-in-january-20260729233815502) January 2027 markets. Polymarket Gamma supplies the YES token IDs. The [price history API](https://docs.polymarket.com/api-reference/markets/get-a-tokens-price-history) supplies the last available hourly quotes at or before 4 p.m. Eastern and the latest intraday observation. Each series adds the 25 bp and 50+ bp hike contract prices, excluding holds and cuts. Quotes are indicative and can sum to slightly more or less than 100% across all possible outcomes.
-- The deck checks the four public price feeds on load and when entering the final slide, at most once every three minutes through December 17 Eastern time. The December 16 snapshot stays available if the refresh fails. Both chart and labels use the same observations.
+- The deck checks the four public price feeds on load and when entering slide 16, at most once every three minutes through December 17 Eastern time. The December 16 snapshot stays available if the refresh fails. Both chart and labels use the same observations.
 
 ## Original slides and dates
 

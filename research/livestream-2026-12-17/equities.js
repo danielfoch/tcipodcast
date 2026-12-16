@@ -7,6 +7,21 @@
   };
   // Columns match equity-data.js. The legend and hover values come from the plotted rows.
   const groups = {
+    canadaBanks: [
+      ['TD Bank','TD','gold'],
+      ['Bank of Montreal','BMO','teal'],
+      ['National Bank','NA','lilac'],
+      ['CIBC','CM','white'],
+      ['Scotiabank','BNS','green'],
+      ['Royal Bank','RY','red']
+    ],
+    usBanks: [
+      ['JPMorgan Chase','JPM','gold'],
+      ['Citigroup','C','teal'],
+      ['Goldman Sachs','GS','lilac'],
+      ['Bank of America','BAC','green'],
+      ['Wells Fargo','WFC','red']
+    ],
     indexes: [
       ['S&P/TSX Composite','CAD','red'],
       ['S&P 500','USD','teal'],
@@ -37,7 +52,7 @@
   const date = day => new Date(day*86400000);
   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 
-  // A consistent calendar scale on all three slides. January starts beside the year-end baseline.
+  // A consistent calendar scale for all YTD slides. January starts beside the year-end baseline.
   const xticks = () => months.flatMap((m,i) => (small() && i%2) ? [] :
     [{value:Date.UTC(2026,i,1)/86400000}]);
   const drawdownTicks=rows=>{
@@ -46,6 +61,9 @@
       utcDay(rows.at(-1)[0])].map(value=>({value}));
   };
   function bounds(rows, visible) {
+    // Keep zero in the same place for the two bank slides. Zoom when a presenter filters lines.
+    const bankGroup=rows===samples.canadaBanks || rows===samples.usBanks;
+    if (bankGroup && visible.length===rows[0].length-1) return {min:-30,max:50,step:10};
     const values=rows.flatMap(r=>visible.map(i=>r[i+1]));
     const lo=Math.min(0,...values), hi=Math.max(0,...values);
     const step=[2,2.5,5,10,15,20,25,50,100].find(v=>(hi-lo)/v<=8) || 100;

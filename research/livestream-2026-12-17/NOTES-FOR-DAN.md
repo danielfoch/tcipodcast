@@ -1,6 +1,6 @@
 # December 17, 2026 livestream
 
-The original eleven slides cover monetary policy, bond yields, housing and household finances. The inflation segment starts on [slide 12](https://www.tcipodcast.ca/research/livestream-2026-12-17/#12). Use the arrow keys to move through the deck. The [January odds](https://www.tcipodcast.ca/research/livestream-2026-12-17/#16) lead into the [market charts](https://www.tcipodcast.ca/research/livestream-2026-12-17/#17). The [equity charts](https://www.tcipodcast.ca/research/livestream-2026-12-17/#22) follow Macklem’s remarks. The [drawdown chart](https://www.tcipodcast.ca/research/livestream-2026-12-17/#25) follows the YTD chip chart. End jumps to the [OpenAI reports](https://www.tcipodcast.ca/research/livestream-2026-12-17/#26). Click a name to hide its line or restore it. The vertical scale adjusts to the visible series. Returning to a slide restores all lines. C toggles the camera guide.
+The original eleven slides cover monetary policy, bond yields, housing and household finances. The inflation segment starts on [slide 12](https://www.tcipodcast.ca/research/livestream-2026-12-17/#12). Use the arrow keys to move through the deck. The [January odds](https://www.tcipodcast.ca/research/livestream-2026-12-17/#16) lead into the [market charts](https://www.tcipodcast.ca/research/livestream-2026-12-17/#17). The [equity charts](https://www.tcipodcast.ca/research/livestream-2026-12-17/#22) follow Macklem’s remarks. The [drawdown chart](https://www.tcipodcast.ca/research/livestream-2026-12-17/#25) follows the YTD chip chart. The [OpenAI reports](https://www.tcipodcast.ca/research/livestream-2026-12-17/#26) lead into the [Canadian banks](https://www.tcipodcast.ca/research/livestream-2026-12-17/#27). End jumps to the [U.S. banks](https://www.tcipodcast.ca/research/livestream-2026-12-17/#28). Click a name to hide its line or restore it. The vertical scale adjusts to the visible series. Returning to a slide restores all lines. C toggles the camera guide.
 
 ## Slide list
 
@@ -30,6 +30,8 @@ The original eleven slides cover monetary policy, bond yields, housing and house
 24. Micron, SK hynix, ASML, VanEck Semiconductor ETF, Broadcom and Nvidia year to date
 25. Daily drawdowns for the same six semiconductor investments over the last year
 26. OpenAI’s reported revenue shortfalls and cash burn forecasts
+27. YTD price returns for Canada’s Big Six on the TSX
+28. YTD price returns for the five largest U.S. banks by total assets
 
 ## On-air notes
 
@@ -66,6 +68,34 @@ The original eleven slides cover monetary policy, bond yields, housing and house
 - Keep the period clear. November’s US$50 billion annualized figure estimates a year of sales at the current pace. Q4 was still in progress. The Journal put total sales growth at 3% from October to November, so sales could rise while still trailing a target.
 - Cash burn is the net cash a company uses over a period. The US$45 billion for 2026 and US$40 billion for 2027 are reported forecasts. The November revenue pace and full-year cash burn cover different periods and measure different things. Subtracting one from the other would give a misleading picture of profitability.
 - For discussion, how much more financing might OpenAI need if customers spend less than the company expected? Reuters reported some banks had reservations about increasing OpenAI’s unused credit line. OpenAI declined to comment on that story.
+
+**27 · Canada’s Big Six.** “Even the weakest of the six, Royal Bank, was up 9.4%. That still beat the TSX at 7.9%. TD led with an 18.5% gain.” The average gain was 14.9%, about seven percentage points ahead of the index. Bank of Montreal and National Bank finished within a quarter of a percentage point of each other through December 15.
+
+**28 · U.S. banks.** “Every one of those six Canadian bank stocks was up. Every one of the five biggest U.S. bank stocks was down. An equal amount in each bank would have produced a gap of almost 30 percentage points between those groups, in local currencies.” JPMorgan Chase lost 9.9%, the smallest decline. Wells Fargo fell 21.4%. Even the best performer in this group lagged the S&P 500, which rose 0.7%.
+
+The two slides open with the same vertical scale. Click any name to hide or restore its line. The scale adjusts to the visible stocks and resets when you return. Changes in the Canadian dollar would also affect a Canadian investor’s return on unhedged U.S. shares.
+
+## Bank returns and sources for slides 27–28
+
+[OSFI](https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/systemically-important-banks) identifies the six Canadian banks. For the U.S., [BankRegReports](https://www.bankregreports.com/holding-companies/) ranks holding companies by consolidated assets in Federal Reserve FR Y-9C reports as of September 30, 2026. The five largest were JPMorgan Chase (US$5.09 trillion), Bank of America (US$3.43 trillion), Citigroup (US$2.94 trillion), Wells Fargo (US$2.25 trillion) and Goldman Sachs (US$2.18 trillion). The chart legends rank stocks by return.
+
+[Daily prices from Fiscal.ai](https://fiscal.ai/) use the Canadian listings in CAD and the U.S. listings in USD. The table links to each stock’s price history. Returns use the same 52 dates as slides 22–24, starting at the December 31, 2025 close, then each Friday’s last available closing price and the December 15, 2026 close. Each percentage equals 100 × (latest split-adjusted close ÷ 2025 closing price − 1). Dividends and currency conversion are excluded. The comparison indexes are the [S&P/TSX Composite](https://www.spglobal.com/spdji/en/indices/equity/sp-tsx-composite-index/) and [S&P 500](https://fred.stlouisfed.org/series/SP500) from slide 22.
+
+| Bank | Exchange | Dec 31, 2025 | Dec 15, 2026 | YTD |
+| --- | --- | ---: | ---: | ---: |
+| [TD Bank (TD)](https://stockanalysis.com/quote/tsx/TD/history/) | TSX | 129.36 | 153.31 | +18.5% |
+| [Bank of Montreal (BMO)](https://stockanalysis.com/quote/tsx/BMO/history/) | TSX | 178.25 | 209.24 | +17.4% |
+| [National Bank (NA)](https://stockanalysis.com/quote/tsx/NA/history/) | TSX | 172.61 | 202.28 | +17.2% |
+| [CIBC (CM)](https://stockanalysis.com/quote/tsx/CM/history/) | TSX | 124.43 | 144.63 | +16.2% |
+| [Scotiabank (BNS)](https://stockanalysis.com/quote/tsx/BNS/history/) | TSX | 101.23 | 111.93 | +10.6% |
+| [Royal Bank (RY)](https://stockanalysis.com/quote/tsx/RY/history/) | TSX | 233.99 | 256.04 | +9.4% |
+| [JPMorgan Chase (JPM)](https://stockanalysis.com/stocks/jpm/history/) | NYSE | 322.22 | 290.41 | −9.9% |
+| [Citigroup (C)](https://stockanalysis.com/stocks/c/history/) | NYSE | 116.69 | 104.29 | −10.6% |
+| [Goldman Sachs (GS)](https://stockanalysis.com/stocks/gs/history/) | NYSE | 879.00 | 773.76 | −12.0% |
+| [Bank of America (BAC)](https://stockanalysis.com/stocks/bac/history/) | NYSE | 55.00 | 44.21 | −19.6% |
+| [Wells Fargo (WFC)](https://stockanalysis.com/stocks/wfc/history/) | NYSE | 93.20 | 73.23 | −21.4% |
+
+The simple averages give each stock the same weight, using unrounded price changes. Canada averaged +14.89% and the U.S. averaged −14.70%, a difference of 29.59 percentage points.
 
 ## Sources for slide 26
 

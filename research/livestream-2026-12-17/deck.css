@@ -261,7 +261,7 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
   font:400 clamp(26px,min(2.5vw,4.85vh),52px)/1 "DM Serif Display",Georgia,serif;letter-spacing:-.025em}
 #ytd-indexes .return-row{padding-block:3vh}
 #ytd-indexes .return-row strong{font-size:clamp(36px,3.3vw,68px)}
-#ytd-chips .return-row,#chip-drawdowns .return-row{padding-block:1.04vh}
+#canadian-banks .return-row,#ytd-chips .return-row,#chip-drawdowns .return-row{padding-block:1.04vh}
 .return-row[aria-pressed="false"] .return-name,.return-row[aria-pressed="false"] strong,
 .return-row[aria-pressed="false"] .return-symbol{opacity:.42}
 .return-row[aria-pressed="false"] .return-name{text-decoration:line-through}
@@ -276,7 +276,7 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
 @media(max-width:900px),(max-height:560px){
   .equity-body{display:flex;flex-direction:column;flex:none;gap:15px}
   .equity-key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
-  .equity-key .return-row,#ytd-indexes .return-row,#ytd-chips .return-row,#chip-drawdowns .return-row{padding-block:10px}
+  .equity-key .return-row,#ytd-indexes .return-row,#canadian-banks .return-row,#ytd-chips .return-row,#chip-drawdowns .return-row{padding-block:10px}
   .return-name{font-size:16px;gap:7px}.return-name::before{width:16px;border-width:3px}
   .return-symbol{padding-left:23px;font-size:12px}
   .return-row strong,#ytd-indexes .return-row strong{font-size:27px}

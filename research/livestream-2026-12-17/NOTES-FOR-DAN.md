@@ -30,8 +30,8 @@ The original eleven slides cover monetary policy, bond yields, housing and house
 24. Micron, SK hynix, ASML, VanEck Semiconductor ETF, Broadcom and Nvidia year to date
 25. Daily drawdowns for the same six semiconductor investments over the last year
 26. OpenAI’s reported revenue shortfalls and cash burn forecasts
-27. YTD price returns for Canada’s Big Six on the TSX
-28. YTD price returns for the five largest U.S. banks by total assets
+27. YTD drawdowns for Canada’s Big Six on the TSX
+28. YTD drawdowns for the five largest U.S. banks by total assets
 
 ## On-air notes
 
@@ -69,33 +69,31 @@ The original eleven slides cover monetary policy, bond yields, housing and house
 - Cash burn is the net cash a company uses over a period. The US$45 billion for 2026 and US$40 billion for 2027 are reported forecasts. The November revenue pace and full-year cash burn cover different periods and measure different things. Subtracting one from the other would give a misleading picture of profitability.
 - For discussion, how much more financing might OpenAI need if customers spend less than the company expected? Reuters reported some banks had reservations about increasing OpenAI’s unused credit line. OpenAI declined to comment on that story.
 
-**27 · Canada’s Big Six.** “Even the weakest of the six, Royal Bank, was up 9.4%. That still beat the TSX at 7.9%. TD led with an 18.5% gain.” The average gain was 14.9%, about seven percentage points ahead of the index. Bank of Montreal and National Bank finished within a quarter of a percentage point of each other through December 15.
+**27 · Canada’s Big Six.** “How far have the banks fallen from their best closing prices this year? All six were at least 14% off their highs by December 15. BMO was down the most, from $257.88 in August to $209.24.” Each bank has its own peak date. Scotiabank and TD both set their highs as recently as November 4.
 
-**28 · U.S. banks.** “Every one of those six Canadian bank stocks was up. Every one of the five biggest U.S. bank stocks was down. An equal amount in each bank would have produced a gap of almost 30 percentage points between those groups, in local currencies.” JPMorgan Chase lost 9.9%, the smallest decline. Wells Fargo fell 21.4%. Even the best performer in this group lagged the S&P 500, which rose 0.7%.
+**28 · U.S. banks.** “Even JPMorgan, the U.S. bank closest to its high, was down 20.5%. That’s a bigger pullback than BMO’s 18.9%, the deepest among the Big Six.” Goldman Sachs and Bank of America both fell more than 30% from their closing highs. The U.S. group averaged 27.5% below its peaks, an 11.5 percentage point gap versus Canada.
 
-The two slides open with the same vertical scale. Click any name to hide or restore its line. The scale adjusts to the visible stocks and resets when you return. Changes in the Canadian dollar would also affect a Canadian investor’s return on unhedged U.S. shares.
+Both charts start at 0% on the first trading day of 2026. Each new closing high brings the line back to zero. The legend gives the peak date and the latest drawdown. Click a bank to hide or restore its line. Both charts open on the same scale, from zero to −35%.
 
-## Bank returns and sources for slides 27–28
+## Bank drawdowns and sources for slides 27–28
 
-[OSFI](https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/systemically-important-banks) identifies the six Canadian banks. For the U.S., [BankRegReports](https://www.bankregreports.com/holding-companies/) ranks holding companies by consolidated assets in Federal Reserve FR Y-9C reports as of September 30, 2026. The five largest were JPMorgan Chase (US$5.09 trillion), Bank of America (US$3.43 trillion), Citigroup (US$2.94 trillion), Wells Fargo (US$2.25 trillion) and Goldman Sachs (US$2.18 trillion). The chart legends rank stocks by return.
+[OSFI](https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/systemically-important-banks) identifies the six Canadian banks. For the U.S., [BankRegReports](https://www.bankregreports.com/holding-companies/) ranks holding companies by consolidated assets in Federal Reserve FR Y-9C reports as of September 30, 2026. The five largest were JPMorgan Chase (US$5.09 trillion), Bank of America (US$3.43 trillion), Citigroup (US$2.94 trillion), Wells Fargo (US$2.25 trillion) and Goldman Sachs (US$2.18 trillion). Each legend lists the deepest current drawdown first.
 
-[Daily prices from Fiscal.ai](https://fiscal.ai/) use the Canadian listings in CAD and the U.S. listings in USD. The table links to each stock’s price history. Returns use the same 52 dates as slides 22–24, starting at the December 31, 2025 close, then each Friday’s last available closing price and the December 15, 2026 close. Each percentage equals 100 × (latest split-adjusted close ÷ 2025 closing price − 1). Dividends and currency conversion are excluded. The comparison indexes are the [S&P/TSX Composite](https://www.spglobal.com/spdji/en/indices/equity/sp-tsx-composite-index/) and [S&P 500](https://fred.stlouisfed.org/series/SP500) from slide 22.
+[Fiscal.ai](https://fiscal.ai/) supplied split-adjusted daily closing prices for 241 TSX sessions in Canadian dollars and 240 NYSE sessions in U.S. dollars, from January 2 through December 15, 2026. Each date uses only closes available up to that day. Drawdown equals 100 × (daily close ÷ highest close so far in 2026 − 1). The calculation excludes dividends, intraday highs and currency conversion. Averages give every bank equal weight using unrounded drawdowns. The banks reached their highs on different days, so those averages describe the individual stocks rather than a portfolio’s decline from a common peak.
 
-| Bank | Exchange | Dec 31, 2025 | Dec 15, 2026 | YTD |
-| --- | --- | ---: | ---: | ---: |
-| [TD Bank (TD)](https://stockanalysis.com/quote/tsx/TD/history/) | TSX | 129.36 | 153.31 | +18.5% |
-| [Bank of Montreal (BMO)](https://stockanalysis.com/quote/tsx/BMO/history/) | TSX | 178.25 | 209.24 | +17.4% |
-| [National Bank (NA)](https://stockanalysis.com/quote/tsx/NA/history/) | TSX | 172.61 | 202.28 | +17.2% |
-| [CIBC (CM)](https://stockanalysis.com/quote/tsx/CM/history/) | TSX | 124.43 | 144.63 | +16.2% |
-| [Scotiabank (BNS)](https://stockanalysis.com/quote/tsx/BNS/history/) | TSX | 101.23 | 111.93 | +10.6% |
-| [Royal Bank (RY)](https://stockanalysis.com/quote/tsx/RY/history/) | TSX | 233.99 | 256.04 | +9.4% |
-| [JPMorgan Chase (JPM)](https://stockanalysis.com/stocks/jpm/history/) | NYSE | 322.22 | 290.41 | −9.9% |
-| [Citigroup (C)](https://stockanalysis.com/stocks/c/history/) | NYSE | 116.69 | 104.29 | −10.6% |
-| [Goldman Sachs (GS)](https://stockanalysis.com/stocks/gs/history/) | NYSE | 879.00 | 773.76 | −12.0% |
-| [Bank of America (BAC)](https://stockanalysis.com/stocks/bac/history/) | NYSE | 55.00 | 44.21 | −19.6% |
-| [Wells Fargo (WFC)](https://stockanalysis.com/stocks/wfc/history/) | NYSE | 93.20 | 73.23 | −21.4% |
-
-The simple averages give each stock the same weight, using unrounded price changes. Canada averaged +14.89% and the U.S. averaged −14.70%, a difference of 29.59 percentage points.
+| Bank | High date | Highest close | Dec 15 close | Dec 15 drawdown | Deepest YTD drawdown |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [Bank of Montreal (BMO)](https://stockanalysis.com/quote/tsx/BMO/history/) | Aug 14 | C$257.88 | C$209.24 | −18.9% | −18.9% (Dec 15) |
+| [Scotiabank (BNS)](https://stockanalysis.com/quote/tsx/BNS/history/) | Nov 4 | C$134.50 | C$111.93 | −16.8% | −16.8% (Dec 15) |
+| [Royal Bank (RY)](https://stockanalysis.com/quote/tsx/RY/history/) | Jul 15 | C$305.74 | C$256.04 | −16.3% | −16.3% (Dec 15) |
+| [CIBC (CM)](https://stockanalysis.com/quote/tsx/CM/history/) | Aug 14 | C$171.76 | C$144.63 | −15.8% | −15.8% (Dec 15) |
+| [TD Bank (TD)](https://stockanalysis.com/quote/tsx/TD/history/) | Nov 4 | C$178.93 | C$153.31 | −14.3% | −14.3% (Dec 14) |
+| [National Bank (NA)](https://stockanalysis.com/quote/tsx/NA/history/) | Jul 15 | C$235.32 | C$202.28 | −14.0% | −17.0% (Oct 8) |
+| [Goldman Sachs (GS)](https://stockanalysis.com/stocks/gs/history/) | Jul 15 | US$1,152.07 | US$773.76 | −32.8% | −32.8% (Dec 15) |
+| [Bank of America (BAC)](https://stockanalysis.com/stocks/bac/history/) | Aug 12 | US$64.81 | US$44.21 | −31.8% | −31.8% (Dec 15) |
+| [Citigroup (C)](https://stockanalysis.com/stocks/c/history/) | Jun 22 | US$145.67 | US$104.29 | −28.4% | −28.4% (Dec 15) |
+| [Wells Fargo (WFC)](https://stockanalysis.com/stocks/wfc/history/) | Jan 6 | US$96.39 | US$73.23 | −24.0% | −24.0% (Dec 15) |
+| [JPMorgan Chase (JPM)](https://stockanalysis.com/stocks/jpm/history/) | Aug 12 | US$365.18 | US$290.41 | −20.5% | −20.5% (Dec 15) |
 
 ## Sources for slide 26
 

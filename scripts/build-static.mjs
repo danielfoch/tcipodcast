@@ -1,4 +1,4 @@
-import { cp, mkdir, readdir, readFile, rm, stat } from 'node:fs/promises';
+import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,6 +22,8 @@ const siteEntries = [
 ];
 
 const failures = [];
+const deckListStart = '<!-- RESEARCH_DECKS_START -->';
+const deckListEnd = '<!-- RESEARCH_DECKS_END -->';
 
 function fail(message) {
   failures.push(message);
@@ -67,17 +69,17 @@ function localPath(url) {
   return pathname.slice(1);
 }
 
-async function exists(relativePath) {
+async function exists(relativePath, siteRoot = root) {
   try {
-    const info = await stat(path.join(root, relativePath));
+    const info = await stat(path.join(siteRoot, relativePath));
     return info.isFile() && info.size > 0;
   } catch {
     return false;
   }
 }
 
-async function checkHtml(file) {
-  const relativePath = path.relative(root, file);
+async function checkHtml(file, siteRoot = root) {
+  const relativePath = path.relative(siteRoot, file);
   const html = await readFile(file, 'utf8');
   const baseMatch = html.match(/<base\s+href="([^"]*)"/i);
   if (!baseMatch) {
@@ -105,11 +107,165 @@ async function checkHtml(file) {
       }
       if (resolved.origin !== 'https://tci.local') continue;
       const target = localPath(resolved);
-      if (!(await exists(target))) {
+      if (!(await exists(target, siteRoot))) {
         fail(`${relativePath} via ${documentUrl.pathname} -> ${attr} missing (${target})`);
       }
     }
   }
+}
+
+function decodeHtmlText(value = '') {
+  const named = {
+    amp: '&', apos: "'", gt: '>', lt: '<', nbsp: ' ', quot: '"',
+  };
+  return value
+    .replace(/<[^>]*>/g, '')
+    .replace(/&(#x[\da-f]+|#\d+|[a-z]+);/gi, (entity, code) => {
+      if (code[0] === '#') {
+        const radix = code[1].toLowerCase() === 'x' ? 16 : 10;
+        const digits = radix === 16 ? code.slice(2) : code.slice(1);
+        const point = Number.parseInt(digits, radix);
+        return Number.isFinite(point) ? String.fromCodePoint(point) : entity;
+      }
+      return named[code.toLowerCase()] ?? entity;
+    })
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function cleanCopy(value = '') {
+  return decodeHtmlText(value).replace(/[\u2013\u2014]/g, ':');
+}
+
+function escapeHtml(value = '') {
+  return cleanCopy(value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function metaContent(html, names) {
+  for (const tag of html.match(/<meta\b[^>]*>/gi) || []) {
+    const key = tag.match(/\b(?:name|property)=["']([^"']+)["']/i)?.[1]?.toLowerCase();
+    if (!key || !names.includes(key)) continue;
+    const content = tag.match(/\bcontent=["']([^"']*)["']/i)?.[1];
+    if (content !== undefined) return content;
+  }
+  return '';
+}
+
+const months = new Map([
+  ['jan', 0], ['january', 0], ['feb', 1], ['february', 1], ['mar', 2], ['march', 2],
+  ['apr', 3], ['april', 3], ['may', 4], ['jun', 5], ['june', 5], ['jul', 6], ['july', 6],
+  ['aug', 7], ['august', 7], ['sep', 8], ['sept', 8], ['september', 8], ['oct', 9],
+  ['october', 9], ['nov', 10], ['november', 10], ['dec', 11], ['december', 11],
+]);
+
+function deckTimestamp(...values) {
+  const text = values.map(cleanCopy).join(' ');
+  const iso = text.match(/\b(20\d{2})-(\d{2})-(\d{2})\b/);
+  if (iso) return Date.UTC(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]));
+  const dated = text.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\s+(\d{1,2}),\s*(20\d{2})\b/i);
+  if (dated) return Date.UTC(Number(dated[3]), months.get(dated[1].toLowerCase()), Number(dated[2]));
+  const monthly = text.match(/\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\s+(20\d{2})\b/i);
+  if (monthly) return Date.UTC(Number(monthly[2]), months.get(monthly[1].toLowerCase()), 1);
+  return Number.NEGATIVE_INFINITY;
+}
+
+function researchIndexDecks(html) {
+  const decks = [];
+  for (const [index, match] of [...html.matchAll(/<article class="research-card">([\s\S]*?)<\/article>/gi)].entries()) {
+    const card = match[1];
+    const slug = card.match(/href=["']research\/([^/"']+)\/(?:index\.html)?["']/i)?.[1];
+    if (!slug) continue;
+    const eyebrow = card.match(/<span class="eyebrow">([\s\S]*?)<\/span>/i)?.[1] || 'Research deck';
+    const title = card.match(/<h3>\s*<a[^>]*>([\s\S]*?)<\/a>\s*<\/h3>/i)?.[1] || slug;
+    const description = card.match(/<p>([\s\S]*?)<\/p>/i)?.[1] || 'Open the research deck and supporting charts.';
+    decks.push({
+      slug,
+      eyebrow: cleanCopy(eyebrow),
+      title: cleanCopy(title),
+      description: cleanCopy(description),
+      timestamp: deckTimestamp(eyebrow, slug),
+      index,
+    });
+  }
+  return decks;
+}
+
+function isPlaceholderDeck(slug, html) {
+  if (slug.startsWith('_')) return true;
+  if (/location\.replace\s*\(|http-equiv=["']refresh["']/i.test(html)) return true;
+  const canonical = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1]
+    || html.match(/<link\b[^>]*href=["']([^"']+)["'][^>]*rel=["']canonical["']/i)?.[1];
+  const canonicalSlug = canonical?.match(/\/research\/([^/]+)\//)?.[1];
+  return Boolean(canonicalSlug && canonicalSlug !== slug);
+}
+
+function deckFromPage(slug, html) {
+  const rawTitle = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] || slug;
+  const titleParts = cleanCopy(rawTitle).split(/\s+\|\s+/);
+  const title = titleParts.shift() || slug;
+  const visibleLabel = html.match(/class=["'][^"']*(?:kicker|eyebrow)[^"']*["'][^>]*>([\s\S]*?)<\/(?:span|p|div)>/i)?.[1] || '';
+  const metaDate = metaContent(html, ['article:published_time', 'date', 'datepublished']);
+  const timestamp = deckTimestamp(metaDate, visibleLabel, rawTitle, slug);
+  const dateLabel = Number.isFinite(timestamp)
+    ? new Intl.DateTimeFormat('en-CA', { dateStyle: 'medium', timeZone: 'UTC' }).format(timestamp)
+    : '';
+  const eyebrow = cleanCopy(visibleLabel) || [titleParts[0] || 'Research deck', dateLabel].filter(Boolean).join(' · ');
+  const description = metaContent(html, ['description', 'og:description']) || 'Open the research deck and supporting charts.';
+  return { slug, eyebrow, title, description: cleanCopy(description), timestamp };
+}
+
+async function collectResearchDecks() {
+  const researchRoot = path.join(root, 'research');
+  const indexHtml = await readFile(path.join(researchRoot, 'index.html'), 'utf8');
+  const indexed = researchIndexDecks(indexHtml);
+  const known = new Set(indexed.map((deck) => deck.slug));
+  const extras = [];
+  for (const entry of await readdir(researchRoot, { withFileTypes: true })) {
+    if (!entry.isDirectory() || known.has(entry.name) || entry.name.startsWith('_')) continue;
+    const deckFile = path.join(researchRoot, entry.name, 'index.html');
+    try {
+      const html = await readFile(deckFile, 'utf8');
+      if (!isPlaceholderDeck(entry.name, html)) extras.push(deckFromPage(entry.name, html));
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+  }
+  extras.sort((a, b) => b.timestamp - a.timestamp || a.slug.localeCompare(b.slug));
+  const decks = [...indexed];
+  for (const deck of extras) {
+    const position = decks.findIndex((existing) => deck.timestamp > existing.timestamp);
+    if (position === -1) decks.push(deck);
+    else decks.splice(position, 0, deck);
+  }
+  return decks;
+}
+
+function renderDeckCards(decks) {
+  return decks.map((deck) => `            <article class="article-card" data-research-deck="${escapeHtml(deck.slug)}">
+              <span class="eyebrow">${escapeHtml(deck.eyebrow)}</span>
+              <h3><a href="research/${escapeHtml(deck.slug)}/">${escapeHtml(deck.title)}</a></h3>
+              <p>${escapeHtml(deck.description)}</p>
+              <a class="text-button" href="research/${escapeHtml(deck.slug)}/">Open the deck</a>
+            </article>`).join('\n');
+}
+
+async function generateBlogResearchDecks() {
+  const decks = await collectResearchDecks();
+  const blogFile = path.join(dist, 'blog', 'index.html');
+  const html = await readFile(blogFile, 'utf8');
+  const start = html.indexOf(deckListStart);
+  const end = html.indexOf(deckListEnd);
+  if (start === -1 || end === -1 || end < start) {
+    throw new Error('blog/index.html is missing research deck generation markers');
+  }
+  const generated = `${deckListStart}\n${renderDeckCards(decks)}\n            ${deckListEnd}`;
+  const output = `${html.slice(0, start)}${generated}${html.slice(end + deckListEnd.length)}`;
+  await writeFile(blogFile, output);
+  return decks;
 }
 
 async function assertUnlistedDeck(htmlFiles, slug, label) {
@@ -257,6 +413,13 @@ for (const entry of siteEntries) {
   await cp(path.join(root, entry), path.join(dist, entry), { recursive: true });
 }
 
+const generatedDecks = await generateBlogResearchDecks();
+await checkHtml(path.join(dist, 'blog', 'index.html'), dist);
+if (failures.length) {
+  for (const message of failures) console.error(message);
+  process.exit(1);
+}
+
 const published = await walk(dist, { skipJunk: true });
 const unexpected = published.filter((file) => {
   const relative = path.relative(dist, file);
@@ -267,4 +430,4 @@ if (unexpected.length) {
   process.exit(1);
 }
 
-console.log(`Static site verified. Published ${published.length} files to dist/.`);
+console.log(`Static site verified. Published ${published.length} files to dist/ with ${generatedDecks.length} research decks on blog/.`);

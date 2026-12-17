@@ -78,40 +78,28 @@
   setReadings();
 
   // Refresh only the end of the series during show prep and on show day.
-  // If any of the four requests fails or is stale, keep the complete dated snapshot.
+  // If any of the four midpoint requests fails, keep the complete dated snapshot.
   const cutoff = Date.parse('2026-12-18T00:00:00-05:00') / 1000;
-  const close = Date.parse('2026-12-16T16:00:00-05:00') / 1000;
-  const dayTwo = Date.parse('2026-12-17T00:00:00-05:00') / 1000;
   const saved = J.rows.slice(0,-1);
   let checked = 0;
   async function refresh() {
-    const now = Date.now()/1000;
+    const now = Math.floor(Date.now()/1000);
     if (now >= cutoff || now - checked < 180 || now <= J.rows.at(-1)[0]) return;
     checked = now;
     try {
-      const feeds = await Promise.all(J.tokens.map(async token => {
-        const url = 'https://data-api.polymarket.com/v2/prices-history?tokenId='+token+
-          '&interval=1w&bucketSeconds=3600';
-        const r = await fetch(url, {signal:AbortSignal.timeout(6500),credentials:'omit',referrerPolicy:'no-referrer'});
-        if (!r.ok) throw Error('Price history unavailable');
-        const {data} = await r.json();
-        if (!Array.isArray(data) || !data.length) throw Error('No quotes');
-        return data.filter(p=>Number.isFinite(p.timestamp) && Number.isFinite(p.price)
-          && p.price>=0 && p.price<=1 && p.timestamp<=now+30).sort((a,b)=>a.timestamp-b.timestamp);
+      const mids = await Promise.all(J.tokens.map(async token => {
+        const url = 'https://clob.polymarket.com/midpoint?token_id='+token;
+        const r = await fetch(url, {signal:AbortSignal.timeout(6500),credentials:'omit',
+          referrerPolicy:'no-referrer',cache:'no-store'});
+        if (!r.ok) throw Error('Price unavailable');
+        const {mid} = await r.json();
+        if (mid == null || String(mid).trim()==='' || !Number.isFinite(+mid) || +mid<0 || +mid>1)
+          throw Error('Invalid midpoint');
+        return +mid;
       }));
-      const latest = Math.max(...feeds.map(feed=>feed.at(-1).timestamp));
-      if (latest <= J.rows.at(-1)[0] || latest >= cutoff || now-latest>7200) return;
-      function sample(t) {
-        const result = [t,...feeds.map((feed,i)=>{
-          const quote = feed.findLast(p=>p.timestamp<=t);
-          if (!quote || t-quote.timestamp > (i%2 ? 43200 : 7200)) throw Error('Stale quote');
-          return quote.price;
-        })];
-        if (basis(result,1)>100 || basis(result,3)>100) throw Error('Invalid sum');
-        return result;
-      }
-      const tail = latest>=dayTwo ? [sample(close),sample(latest)] : [sample(latest)];
-      J.rows = [...saved,...tail];
+      const row = [now,...mids];
+      if (basis(row,1)>100 || basis(row,3)>100) throw Error('Invalid sum');
+      J.rows = [...saved,row];
       setReadings();
       const chart = Chart.getChart('hike-odds');
       if (chart && oddsSlide.classList.contains('active')) {

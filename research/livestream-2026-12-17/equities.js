@@ -168,6 +168,12 @@
       controls.push(button);
       key.appendChild(button);
     });
+    // Keep the colour and data column tied to the bank when the ranking changes.
+    if (isBank(group)) {
+      const latest=rows.at(-1);
+      const order=controls.map((_,i)=>i).sort((a,b)=>latest[a+1]-latest[b+1]);
+      key.append(...order.map(i=>controls[i]));
+    }
     Deck.chart(id,()=>graph(group,rows,names,key));
   }
 })();

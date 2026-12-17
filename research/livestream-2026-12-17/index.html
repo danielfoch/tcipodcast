@@ -44,13 +44,13 @@
     <section class="slide" data-slide>
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
       <span class="kicker">Government of Canada · business-daily closing yields</span>
-      <h2>The Bank hiked, but the five-year yield fell 25 basis points from its early-December peak.</h2>
+      <h2>Canada’s five-year yield fell 34 basis points from its December peak.</h2>
       <div class="chart-stage has-aside">
-        <div class="chart-frame"><div class="chart-wrap"><canvas id="canada-five-year" aria-label="Five-year Government of Canada closing yield rose to 3.61 percent on December 2 and 3, then fell to 3.36 percent on December 9."></canvas></div></div>
-        <aside class="aside"><div class="bignum">3.36%</div><ul class="talking-points"><li>Down 25 bp from Dec 2–3.</li><li>Down 17 bp since Dec 4 despite the hike.</li><li>Variable and fixed mortgages follow different channels.</li></ul></aside>
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="canada-five-year" aria-label="Five-year Government of Canada closing yield rose to 3.61 percent on December 2 and 3, then fell to 3.36 percent on December 9 and 3.27 percent on December 16."></canvas></div></div>
+        <aside class="aside"><div class="bignum">3.27%</div><ul class="talking-points"><li>Down 34 bp from Dec 2–3.</li><li>Down 9 bp since the Dec 9 rate hike.</li><li>Variable and fixed mortgages follow different channels.</li></ul></aside>
       </div>
-      <p class="credit">Source: <a href="https://www.bankofcanada.ca/valet/observations/BD.CDN.5YR.DQ.YLD/json?start_date=2026-11-20&amp;end_date=2026-12-11" target="_blank" rel="noopener">Bank of Canada Valet API, BD.CDN.5YR.DQ.YLD</a>; <a href="https://www.bankofcanada.ca/rates/interest-rates/lookup-bond-yields/notes-on-canadian-bond-yields/" target="_blank" rel="noopener">methodology</a>.</p>
-      <p class="credit data-credit">Mid-market closing yields through Dec 9, not intraday observations. Lender spreads and repricing lags still matter.</p>
+      <p class="credit">Source: <a href="https://www.bankofcanada.ca/valet/observations/BD.CDN.5YR.DQ.YLD/json?start_date=2026-11-20&amp;end_date=2026-12-16" target="_blank" rel="noopener">Bank of Canada Valet API, BD.CDN.5YR.DQ.YLD</a>; <a href="https://www.bankofcanada.ca/rates/interest-rates/lookup-bond-yields/notes-on-canadian-bond-yields/" target="_blank" rel="noopener">methodology</a>.</p>
+      <p class="credit data-credit">Mid-market closing yields through Dec 16. Lender spreads and repricing lags still matter.</p>
     </section>
 
     <section class="slide" data-slide>
@@ -139,14 +139,14 @@
 
     <section class="slide" data-slide>
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
-      <span class="kicker">Federal Reserve and U.S. Treasury · Dec 9–10</span>
+      <span class="kicker">Federal Reserve and U.S. Treasury · Dec 8–16</span>
       <h2>The Fed hiked, lifted its 2027 path, and Treasury yields still fell.</h2>
       <div class="chart-stage has-aside">
         <div class="chart-frame split-charts">
           <div><h3>Fed median policy-rate path</h3><div class="chart-wrap"><canvas id="fed-path" aria-label="Federal Reserve median policy-rate projections in September and December 2026; the 2027 median rose from 4.1 to 4.6 percent."></canvas></div></div>
-          <div><h3>Treasury closing yields</h3><div class="chart-wrap"><canvas id="treasury-yields" aria-label="Five, ten and thirty-year U.S. Treasury indicative yields fell on the December 9 Federal Reserve decision day."></canvas></div></div>
+          <div><h3>Treasury closing yields</h3><div class="chart-wrap"><canvas id="treasury-yields" aria-label="Five, ten and thirty-year U.S. Treasury indicative yields fell on the December 9 Federal Reserve decision day. On December 16 they stood at 4.73%, 4.90% and 5.30% respectively."></canvas></div></div>
         </div>
-        <aside class="aside"><ul class="talking-points"><li>Target range rose to 4.00%–4.25%.</li><li>The end-2027 median rose 50 bp to 4.6%.</li><li>Five-, 10- and 30-year yields all fell on decision day.</li></ul><p class="muted small-note">Bond markets price the full future path, not just today’s policy rate.</p></aside>
+        <aside class="aside"><ul class="talking-points"><li>Target range rose to 4.00%–4.25%.</li><li>The end-2027 median rose 50 bp to 4.6%.</li><li>Five-, 10- and 30-year yields all fell on decision day.</li></ul><p class="muted small-note">All three yields remained below their pre-hike levels on Dec 16.</p></aside>
       </div>
       <p class="credit">Sources: <a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm" target="_blank" rel="noopener">Federal Reserve statement</a> and <a href="https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20261209.htm" target="_blank" rel="noopener">economic projections, Dec 9, 2026</a>; <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?data=yield&amp;page=0" target="_blank" rel="noopener">U.S. Treasury daily rates</a>.</p>
       <p class="credit data-credit">Treasury observations are closing indicative bid-side quotations near 3:30 p.m. ET, not intraday trades.</p>
@@ -239,41 +239,41 @@
       <div class="trend">
         <div class="plot"><canvas id="hike-odds" role="img" aria-label="Polymarket daily implied probabilities of a January interest rate increase by the Federal Reserve and Bank of Canada."></canvas></div>
         <dl class="readings">
-          <div class="reading fed reveal"><dt>Federal Reserve</dt><dd>79%</dd><small>January 27</small></div>
-          <div class="reading boc reveal"><dt>Bank of Canada</dt><dd>16%</dd><small>January 27</small></div>
+          <div class="reading fed reveal"><dt>Federal Reserve</dt><dd>85%</dd><small>January 27</small></div>
+          <div class="reading boc reveal"><dt>Bank of Canada</dt><dd>14%</dd><small>January 27</small></div>
         </dl>
       </div>
-      <p class="caption reveal">Hike odds combine the 25 and 50+ basis point contracts. <span id="quote-time"></span></p>
+      <p class="caption reveal">Hike odds combine the 25 and 50+ basis point contracts. <span id="quote-time">As of Dec 17 at 10:16 AM ET.</span></p>
       <p class="credit"><a href="https://polymarket.com/event/bank-of-canada-decision-in-january-2027" target="_blank" rel="noopener">Polymarket, Bank of Canada</a> &nbsp;·&nbsp; <a href="https://polymarket.com/event/fed-decision-in-january-20260729233815502" target="_blank" rel="noopener">Polymarket, Federal Reserve</a> &nbsp;·&nbsp; <a href="https://docs.polymarket.com/api-reference/markets/get-a-tokens-price-history" target="_blank" rel="noopener">Polymarket price history API</a></p>
     </section>
 
     <section class="slide macro markets" data-slide id="bond-yields">
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
-      <span class="kicker">Government bond yields · Weekly · Dec 15, 2025 to Dec 15, 2026</span>
+      <span class="kicker">Government bond yields · Weekly · Dec 16, 2025 to Dec 16, 2026</span>
       <h2>The U.S. 2-year yield rose more than a full percentage point</h2>
       <div class="trend">
-        <div class="plot"><canvas id="yield-history" role="img" aria-label="The U.S. 10-year yield rose from 4.18% to 4.84%, the U.S. 2-year from 3.51% to 4.67%, and Canada’s 5-year from 2.98% to 3.25%."></canvas></div>
+        <div class="plot"><canvas id="yield-history" role="img" aria-label="The U.S. 10-year yield rose from 4.15% to 4.90%, the U.S. 2-year from 3.48% to 4.71%, and Canada’s 5-year from 2.96% to 3.27%."></canvas></div>
         <dl class="readings yield-readings">
-          <div class="reading ppi reveal"><dt>U.S. 10-year</dt><dd>4.84%</dd><small>+66 bp</small></div>
-          <div class="reading trim reveal"><dt>U.S. 2-year</dt><dd>4.67%</dd><small>+116 bp</small></div>
-          <div class="reading headline reveal"><dt>Canada 5-year</dt><dd>3.25%</dd><small>+27 bp</small></div>
+          <div class="reading ppi reveal"><dt>U.S. 10-year</dt><dd>4.90%</dd><small>+75 bp</small></div>
+          <div class="reading trim reveal"><dt>U.S. 2-year</dt><dd>4.71%</dd><small>+123 bp</small></div>
+          <div class="reading headline reveal"><dt>Canada 5-year</dt><dd>3.27%</dd><small>+31 bp</small></div>
         </dl>
       </div>
-      <p class="caption reveal">The gap between 10-year and 2-year U.S. Treasury yields shrank from 67 to 17 basis points. Canada’s 5-year yield rose just 27 basis points.</p>
+      <p class="caption reveal">The gap between 10-year and 2-year U.S. Treasury yields shrank from 67 to 19 basis points. Canada’s 5-year yield rose 31 basis points.</p>
       <p class="credit"><a href="https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/" target="_blank" rel="noopener">Bank of Canada</a> &nbsp;·&nbsp; <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value_month=202612" target="_blank" rel="noopener">U.S. Treasury</a> &nbsp;·&nbsp; <a href="https://fred.stlouisfed.org/series/DGS2" target="_blank" rel="noopener">FRED, 2-year</a> &nbsp;·&nbsp; <a href="https://fred.stlouisfed.org/series/DGS10" target="_blank" rel="noopener">FRED, 10-year</a></p>
     </section>
 
     <section class="slide macro markets" data-slide id="credit-spreads">
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
-      <span class="kicker">U.S. credit spreads · Dec 15, 2025 to Dec 14, 2026 · Basis points</span>
-      <h2>U.S. credit spreads reached their widest levels in a year</h2>
+      <span class="kicker">U.S. credit spreads · Dec 16, 2025 to Dec 16, 2026 · Basis points</span>
+      <h2>U.S. high-yield spreads widened 91 basis points in a year</h2>
       <div class="credit-layout">
         <div class="credit-main">
           <div class="credit-key">
-            <div class="reveal"><span class="hy-label">High yield</span> <strong>385 bp</strong></div>
-            <div class="reveal"><span class="ig-label">Investment grade</span> <strong>101 bp</strong></div>
+            <div class="reveal"><span class="hy-label">High yield</span> <strong>389 bp</strong></div>
+            <div class="reveal"><span class="ig-label">Investment grade</span> <strong>103 bp</strong></div>
           </div>
-          <div class="plot"><canvas id="spread-history" role="img" aria-label="Weekly average corporate spreads over U.S. Treasuries with the first and latest daily readings. High yield rose 94 basis points and investment grade rose 21."></canvas></div>
+          <div class="plot"><canvas id="spread-history" role="img" aria-label="Weekly average corporate spreads over U.S. Treasuries with the first and latest daily readings. High yield rose from 298 to 389 basis points and investment grade rose from 81 to 103."></canvas></div>
         </div>
         <aside class="tech-premium">
           <h3>Big Tech’s credit premium</h3>
@@ -282,38 +282,38 @@
           <p class="tech-issuers reveal">Alphabet, Amazon, Meta, Microsoft and Oracle</p>
         </aside>
       </div>
-      <p class="caption reveal">The spread is the extra yield investors demand over Treasuries. It rose 94 basis points for high-yield debt and 21 for investment-grade debt.</p>
+      <p class="caption reveal">The spread is the extra yield investors demand over Treasuries. High-yield spreads eased 2 basis points from Tuesday’s peak. Investment-grade spreads held at their one-year high.</p>
       <p class="credit"><a href="https://fred.stlouisfed.org/series/BAMLH0A0HYM2" target="_blank" rel="noopener">FRED, ICE BofA high yield</a> &nbsp;·&nbsp; <a href="https://fred.stlouisfed.org/series/BAMLC0A0CM" target="_blank" rel="noopener">Investment grade</a> (weekly averages and latest readings) &nbsp;·&nbsp; <a href="https://www.wellsfargoadvisors.com/images2/mvp/our-insights/chart-of-week/chart-of-the-week-121526.gif" target="_blank" rel="noopener">Wells Fargo / Bloomberg, monthly estimates from the Nov 30 chart</a></p>
     </section>
 
     <section class="slide macro markets" data-slide id="canadian-dollar">
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
-      <span class="kicker">CAD/USD · U.S. cents per Canadian dollar · Dec 15, 2025 to Dec 15, 2026</span>
-      <h2>The loonie lost 4.5% against the U.S. dollar in a year</h2>
+      <span class="kicker">CAD/USD · U.S. cents per Canadian dollar · Dec 16, 2025 to Dec 16, 2026</span>
+      <h2>The loonie lost 5.0% against the U.S. dollar in a year</h2>
       <div class="trend currency">
-        <div class="plot"><canvas id="cad-history" role="img" aria-label="Daily U.S. cents per Canadian dollar. The Canadian dollar fell from 72.62 U.S. cents to 69.39 U.S. cents."></canvas></div>
+        <div class="plot"><canvas id="cad-history" role="img" aria-label="Daily U.S. cents per Canadian dollar. The Canadian dollar fell from 72.74 U.S. cents to 69.11 U.S. cents."></canvas></div>
         <aside class="currency-key">
-          <div class="latest reveal"><span>Dec 15, 2026</span><strong>69.39¢</strong></div>
-          <div class="prior reveal"><span>One year earlier</span><strong>72.62¢</strong></div>
+          <div class="latest reveal"><span>Dec 16, 2026</span><strong>69.11¢</strong></div>
+          <div class="prior reveal"><span>One year earlier</span><strong>72.74¢</strong></div>
         </aside>
       </div>
-      <p class="caption reveal">Buying US$1,000 cost about C$1,441, up from C$1,377 a year earlier. That’s an extra C$64 before exchange fees.</p>
+      <p class="caption reveal">Buying US$1,000 cost about C$1,447, up from C$1,375 a year earlier. That’s an extra C$72 before exchange fees.</p>
       <p class="credit"><a href="https://www.bankofcanada.ca/rates/exchange/daily-exchange-rates/" target="_blank" rel="noopener">Bank of Canada, daily exchange rates</a> &nbsp;·&nbsp; <a href="https://www.bankofcanada.ca/valet/observations/FXUSDCAD/json?start_date=2025-12-15&amp;end_date=2026-12-15" target="_blank" rel="noopener">CAD/USD calculated from the reciprocal of FXUSDCAD</a></p>
     </section>
 
     <section class="slide macro markets" data-slide id="dollar-index">
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
-      <span class="kicker">U.S. Dollar Index (DXY) · Index points · Dec 15, 2021 to Dec 15, 2026</span>
-      <h2>The U.S. Dollar Index gained 9.5% over five years</h2>
+      <span class="kicker">U.S. Dollar Index (DXY) · Dec 17, 2021 to Dec 17, 2026 · Intraday</span>
+      <h2>The U.S. Dollar Index gained 10.1% over five years</h2>
       <div class="trend currency">
-        <div class="plot"><canvas id="dxy-history" role="img" aria-label="The U.S. Dollar Index started at 96.51 in December 2021, peaked at a closing level of 114.11 in September 2022, and ended at 105.72 in December 2026."></canvas></div>
+        <div class="plot"><canvas id="dxy-history" role="img" aria-label="The U.S. Dollar Index started at 96.57 in December 2021, peaked at a closing level of 114.11 in September 2022, and traded at 106.34 on the morning of December 17, 2026."></canvas></div>
         <aside class="currency-key">
-          <div class="latest reveal"><span>Dec 15, 2026</span><strong>105.72</strong></div>
-          <div class="prior reveal"><span>Five years earlier</span><strong>96.51</strong></div>
+          <div class="latest reveal"><span>Dec 17 · 10:05 am ET</span><strong>106.34</strong></div>
+          <div class="prior reveal"><span>Five years earlier</span><strong>96.57</strong></div>
         </aside>
       </div>
       <p class="caption reveal">DXY measures the U.S. dollar against six currencies. The euro accounts for 57.6% of the index and the Canadian dollar for 9.1%.</p>
-      <p class="credit"><a href="https://www.ice.com/insights/indexation-and-etfs/managing-us-dollar-risk-in-uncertain_times" target="_blank" rel="noopener">ICE, currency weights</a> &nbsp;·&nbsp; <a href="https://aveceasar.github.io/dxy/" target="_blank" rel="noopener">DX-Y.NYB via ChartVault, weekly closes and extremes</a> &nbsp;·&nbsp; <a href="https://finance.yahoo.com/quote/DX-Y.NYB/history/" target="_blank" rel="noopener">Yahoo Finance, Dec 15 close</a></p>
+      <p class="credit"><a href="https://www.ice.com/insights/indexation-and-etfs/managing-us-dollar-risk-in-uncertain_times" target="_blank" rel="noopener">ICE, currency weights</a> &nbsp;·&nbsp; <a href="https://aveceasar.github.io/dxy/" target="_blank" rel="noopener">DX-Y.NYB via ChartVault, weekly closes and extremes</a> &nbsp;·&nbsp; <a href="https://finance.yahoo.com/quote/DX-Y.NYB/history/" target="_blank" rel="noopener">Yahoo Finance, Dec 17 intraday</a></p>
     </section>
 
     <section class="slide macro markets" data-slide id="macklem-ai">
@@ -337,50 +337,50 @@
 
     <section class="slide macro markets equity" data-slide id="ytd-indexes">
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
-      <span class="kicker">North American indexes · YTD price return · December 15, 2026</span>
+      <span class="kicker">North American indexes · YTD price return · Dec 17 · Intraday, 10:15 am ET</span>
       <h2>The TSX outpaced both U.S. indexes</h2>
       <div class="equity-body">
-        <div class="plot"><canvas id="returns-indexes" role="img" aria-label="Year-to-date price returns. S&P/TSX Composite up 7.9%, S&P 500 up 0.7% and Nasdaq Composite down 0.6%."></canvas></div>
+        <div class="plot"><canvas id="returns-indexes" role="img" aria-label="Year-to-date price returns as of the morning of December 17. S&P/TSX Composite up 8.9%, S&P 500 up 4.2%, Nasdaq Composite up 3.9%."></canvas></div>
         <div class="equity-key" role="group" aria-label="Toggle chart lines for North American indexes"></div>
       </div>
-      <p class="caption reveal">The TSX led the S&amp;P 500 by 7.2 percentage points. Each index is measured in its home currency.</p>
-      <p class="credit"><a target="_blank" rel="noopener" href="https://www.spglobal.com/spdji/en/indices/equity/sp-tsx-composite-index/">S&amp;P/TSX Composite</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://returnsview.com/stock/GSPTSE/">TSX weekly history</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://fred.stlouisfed.org/series/SP500">FRED, S&amp;P 500</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://fred.stlouisfed.org/series/NASDAQCOM">Nasdaq Composite</a> &nbsp;·&nbsp; Weekly closes through Dec 15, excluding dividends.</p>
+      <p class="caption reveal">The TSX led the S&amp;P 500 by 4.7 percentage points. Each index uses its home currency.</p>
+      <p class="credit"><a target="_blank" rel="noopener" href="https://www.spglobal.com/spdji/en/indices/equity/sp-tsx-composite-index/">S&amp;P/TSX Composite</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://finance.yahoo.com/world-indices/">Yahoo Finance, intraday</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://fred.stlouisfed.org/series/SP500">FRED, S&amp;P 500</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://fred.stlouisfed.org/series/NASDAQCOM">Nasdaq Composite</a> &nbsp;·&nbsp; Weekly closes and Dec 17 prices, excluding dividends.</p>
     </section>
 
     <section class="slide macro markets equity" data-slide id="ytd-cloud">
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
-      <span class="kicker">Hyperscalers · YTD price return in USD · December 15, 2026</span>
-      <h2>Only Amazon gained among the five hyperscalers</h2>
+      <span class="kicker">Hyperscalers · YTD price return in USD · Dec 17 · Intraday, 10:15 am ET</span>
+      <h2>Amazon and Meta are the only two hyperscalers up this year</h2>
       <div class="equity-body">
-        <div class="plot"><canvas id="returns-cloud" role="img" aria-label="Year-to-date price returns in U.S. dollars. Amazon up 8.7%, Meta down 0.4%, Microsoft down 12.7%, Alphabet down 16.1% and Oracle down 44.4%."></canvas></div>
+        <div class="plot"><canvas id="returns-cloud" role="img" aria-label="Year-to-date price returns as of the morning of December 17. Amazon up 11.5%, Meta up 7.3%, Microsoft down 9.8%, Alphabet down 12.0%, Oracle down 38.7%."></canvas></div>
         <div class="equity-key" role="group" aria-label="Toggle chart lines for Hyperscalers"></div>
       </div>
-      <p class="caption reveal">Amazon led Oracle by 53.1 percentage points. Meta finished close to where it started the year.</p>
-      <p class="credit"><a target="_blank" rel="noopener" href="https://fiscal.ai/">Fiscal.ai, split-adjusted prices</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/googl/history/">Alphabet Class A (GOOGL)</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/orcl/history/">Oracle (ORCL)</a> &nbsp;·&nbsp; Weekly closes through Dec 15, excluding dividends.</p>
+      <p class="caption reveal">Amazon gained 11.5% while Oracle fell 38.7%. That leaves a 50.3 percentage point gap.</p>
+      <p class="credit"><a target="_blank" rel="noopener" href="https://fiscal.ai/">Fiscal.ai, split-adjusted prices</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/googl/history/">Alphabet Class A (GOOGL)</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://stockanalysis.com/stocks/orcl/history/">Oracle (ORCL)</a> &nbsp;·&nbsp; Weekly closes and Dec 17 prices, excluding dividends.</p>
     </section>
 
     <section class="slide macro markets equity" data-slide id="ytd-chips">
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
-      <span class="kicker">Semiconductors · YTD price return · December 15, 2026</span>
-      <h2>Micron gained 160% while Nvidia fell 36%</h2>
+      <span class="kicker">Semiconductors · YTD price return · Dec 17 · Intraday, 10:15 am ET</span>
+      <h2>Micron gained 188.5% while Nvidia fell 28.5%</h2>
       <div class="equity-body">
-        <div class="plot"><canvas id="returns-chips" role="img" aria-label="Micron gained 160.4%, SK hynix 77.4%, ASML 18.9%, VanEck Semiconductor ETF 13.7% and Broadcom 1.1%. Nvidia lost 36.1%."></canvas></div>
+        <div class="plot"><canvas id="returns-chips" role="img" aria-label="Year-to-date price returns as of the morning of December 17. Micron up 188.5%, SK hynix up 88.0%, ASML up 30.1%, VanEck Semiconductor ETF up 26.6%, Broadcom up 10.5%, Nvidia down 28.5%."></canvas></div>
         <div class="equity-key" role="group" aria-label="Toggle chart lines for Semiconductors"></div>
       </div>
-      <p class="caption reveal">SK hynix’s return is in Korean won because its U.S. listing began in July. The other five returns are in U.S. dollars.</p>
-      <p class="credit"><a target="_blank" rel="noopener" href="https://fiscal.ai/">Fiscal.ai, split-adjusted prices</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://www.stockquote.io/stocks/000660.KS/history">SK hynix (000660.KS)</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://news.skhynix.com/en/skhynix-lists-adrs-on-nasdaq/">U.S. listing date</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/">VanEck Semiconductor ETF</a> &nbsp;·&nbsp; Weekly closes through Dec 15, excluding dividends.</p>
+      <p class="caption reveal">SK hynix uses the Seoul close in Korean won. The other five returns use U.S. dollar prices from this morning.</p>
+      <p class="credit"><a target="_blank" rel="noopener" href="https://fiscal.ai/">Fiscal.ai, split-adjusted prices</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://www.stockquote.io/stocks/000660.KS/history">SK hynix (000660.KS)</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://news.skhynix.com/en/skhynix-lists-adrs-on-nasdaq/">U.S. listing date</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/">VanEck Semiconductor ETF</a> &nbsp;·&nbsp; Weekly closes and Dec 17 prices, excluding dividends.</p>
     </section>
 
     <section class="slide macro markets equity" data-slide id="chip-drawdowns">
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
-      <span class="kicker">Semiconductor drawdowns · Dec 16, 2025 to Dec 15, 2026</span>
-      <h2>Micron is up 160% this year but 39% off its high</h2>
+      <span class="kicker">Semiconductor drawdowns · Dec 17, 2025 to Dec 17, 2026 · Intraday, 10:15 am ET</span>
+      <h2>Micron is up 188.5% this year and 32.1% below its peak</h2>
       <div class="equity-body">
-        <div class="plot"><canvas id="returns-drawdowns" role="img" aria-label="Daily declines from each security’s highest close so far in the past year. As of December 15, Micron was down 38.8%, SK hynix 60.4%, ASML 36.1%, SMH 38.8%, Broadcom 27.3% and Nvidia 50.2% from their peaks."></canvas></div>
+        <div class="plot"><canvas id="returns-drawdowns" role="img" aria-label="Declines from each stock’s highest close in the past year as of the morning of December 17. Micron down 32.1%, SK hynix down 58.1%, ASML down 30.0%, VanEck Semiconductor ETF down 31.8%, Broadcom down 20.6%, Nvidia down 44.3%."></canvas></div>
         <div class="equity-key" role="group" aria-label="Toggle semiconductor drawdown lines"></div>
       </div>
-      <p class="caption reveal">Each line starts at zero and returns there at every new closing high. The percentages show how far prices stood below their peaks on December 15.</p>
-      <p class="credit"><a target="_blank" rel="noopener" href="https://fiscal.ai/">Fiscal.ai, daily closes</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://www.stockquote.io/stocks/000660.KS/history">StockQuote, SK hynix</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/">VanEck Semiconductor ETF (SMH)</a> &nbsp;·&nbsp; Split-adjusted prices in local currency, excluding dividends.</p>
+      <p class="caption reveal">Each new closing high resets the line to zero. SK hynix was 58.1% below its June high, the biggest decline in the group.</p>
+      <p class="credit"><a target="_blank" rel="noopener" href="https://fiscal.ai/">Fiscal.ai, U.S. prices</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://www.stockquote.io/stocks/000660.KS/history">StockQuote, SK hynix history</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/">VanEck Semiconductor ETF (SMH)</a> &nbsp;·&nbsp; SK hynix uses the Seoul close. U.S. prices are intraday.</p>
     </section>
 
     <section class="slide macro markets" data-slide id="openai-outlook">
@@ -410,26 +410,26 @@
 
     <section class="slide macro markets equity" data-slide id="canadian-banks">
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
-      <span class="kicker">Canada’s Big Six · YTD drawdowns in CAD · December 15, 2026</span>
-      <h2>The Big Six are 16% below their highs on average</h2>
+      <span class="kicker">Canada’s Big Six · YTD drawdowns in CAD · Dec 17 · Intraday, 10:15 am ET</span>
+      <h2>The Big Six are 15.0% below their highs on average</h2>
       <div class="equity-body">
-        <div class="plot"><canvas id="returns-canadaBanks" role="img" aria-label="Daily drawdowns since January 2, 2026. Declines from each bank’s highest 2026 close through December 15: Bank of Montreal 18.9%, Scotiabank 16.8%, Royal Bank 16.3%, CIBC 15.8%, TD Bank 14.3%, National Bank 14.0%."></canvas></div>
+        <div class="plot"><canvas id="returns-canadaBanks" role="img" aria-label="Declines from each stock’s highest close in 2026 as of the morning of December 17. Bank of Montreal down 18.5%, Scotiabank down 15.6%, Royal Bank down 15.4%, CIBC down 13.8%, TD Bank down 13.3%, National Bank down 13.5%."></canvas></div>
         <div class="equity-key" role="group" aria-label="Toggle drawdown lines for Canada’s Big Six"></div>
       </div>
-      <p class="caption reveal">BMO fell 18.9% from its August 14 high, the largest drop among the Big Six. National Bank was closest to its high, down 14.0%.</p>
-      <p class="credit"><a target="_blank" rel="noopener" href="https://fiscal.ai/">Fiscal.ai, TSX prices</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/systemically-important-banks">OSFI, six major banks</a> &nbsp;·&nbsp; Daily closes since Jan 2, excluding dividends. Each new closing high resets the line to zero.</p>
+      <p class="caption reveal">BMO was 18.5% below its August 14 high, the largest drop among the Big Six. TD was closest to its high, down 13.3%.</p>
+      <p class="credit"><a target="_blank" rel="noopener" href="https://fiscal.ai/">Fiscal.ai, TSX prices</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/systemically-important-banks">OSFI, six major banks</a> &nbsp;·&nbsp; Daily closes since Jan 2 and Dec 17 morning prices. Each new closing high resets the line to zero.</p>
     </section>
 
     <section class="slide macro markets equity" data-slide id="us-banks">
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
-      <span class="kicker">Five largest U.S. banks by assets · YTD drawdowns in USD · December 15, 2026</span>
-      <h2>All five U.S. banks are at least 20% off their highs</h2>
+      <span class="kicker">Five largest U.S. banks by assets · YTD drawdowns in USD · Dec 17 · Intraday, 10:15 am ET</span>
+      <h2>Four of the five U.S. banks are over 20% below their highs</h2>
       <div class="equity-body">
-        <div class="plot"><canvas id="returns-usBanks" role="img" aria-label="Daily drawdowns since January 2, 2026. Declines from each bank’s highest 2026 close through December 15: Goldman Sachs 32.8%, Bank of America 31.8%, Citigroup 28.4%, Wells Fargo 24.0%, JPMorgan Chase 20.5%."></canvas></div>
+        <div class="plot"><canvas id="returns-usBanks" role="img" aria-label="Declines from each stock’s highest close in 2026 as of the morning of December 17. Goldman Sachs down 29.6%, Bank of America down 30.4%, Citigroup down 26.8%, Wells Fargo down 21.5%, JPMorgan Chase down 18.8%."></canvas></div>
         <div class="equity-key" role="group" aria-label="Toggle drawdown lines for the five largest U.S. banks"></div>
       </div>
-      <p class="caption reveal">The five banks averaged 27.5% below their highs, compared with 16.0% for Canada’s Big Six. Goldman Sachs had the largest drop at 32.8%.</p>
-      <p class="credit"><a target="_blank" rel="noopener" href="https://fiscal.ai/">Fiscal.ai, NYSE prices</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://www.bankregreports.com/holding-companies/">Q3 2026 assets, FR Y-9C via BankRegReports</a> &nbsp;·&nbsp; Daily closes since Jan 2, excluding dividends. Each new closing high resets the line to zero.</p>
+      <p class="caption reveal">The U.S. banks averaged 25.4% below their highs, compared with 15.0% for Canada’s Big Six. Bank of America fell the most at 30.4%.</p>
+      <p class="credit"><a target="_blank" rel="noopener" href="https://fiscal.ai/">Fiscal.ai, NYSE prices</a> &nbsp;·&nbsp; <a target="_blank" rel="noopener" href="https://www.bankregreports.com/holding-companies/">Q3 2026 assets, FR Y-9C via BankRegReports</a> &nbsp;·&nbsp; Daily closes since Jan 2 and Dec 17 morning prices. Each new closing high resets the line to zero.</p>
     </section>
 
     <div class="footerbar">
@@ -456,7 +456,7 @@
 
     Deck.chart("policy-rate", () => ({ type:"line", plugins:[Deck.lineReveal], data:{ labels:D.policyRate.labels, datasets:[{ label:"Overnight target", data:D.policyRate.values, borderColor:T.red, backgroundColor:"rgba(237,60,77,.12)", fill:true, borderWidth:4, pointRadius:4, pointBackgroundColor:T.red, stepped:"before" }] }, options:{ animation:false, responsive:true, maintainAspectRatio:false,  plugins:{ legend }, scales:{ x:{ grid:{display:false} }, y:{ min:2.0, max:3.0, ticks:{ callback:(v)=>v.toFixed(2)+"%" }, grid } } } }));
 
-    Deck.chart("canada-five-year", () => ({ type:"line", plugins:[Deck.lineReveal], data:{ labels:D.canadaFiveYear.labels, datasets:[{ label:"5-year GoC closing yield", data:D.canadaFiveYear.values, borderColor:T.teal, backgroundColor:"rgba(34,126,144,.12)", fill:true, borderWidth:4, pointRadius:(c)=>c.dataIndex===8||c.dataIndex===13?5:0, pointBackgroundColor:(c)=>c.dataIndex===13?T.red:T.teal, tension:.2 }] }, options:{ animation:false, responsive:true, maintainAspectRatio:false,  plugins:{ legend, annotation:false }, scales:{ x:{ grid:{display:false}, ticks:{ maxRotation:0, autoSkip:true, maxTicksLimit:7 } }, y:{ min:3.25, max:3.70, ticks:{ callback:(v)=>v.toFixed(2)+"%" }, grid } } } }));
+    Deck.chart("canada-five-year", () => ({ type:"line", plugins:[Deck.lineReveal], data:{ labels:D.canadaFiveYear.labels, datasets:[{ label:"5-year GoC closing yield", data:D.canadaFiveYear.values, borderColor:T.teal, backgroundColor:"rgba(34,126,144,.12)", fill:true, borderWidth:4, pointRadius:(c)=>[8,13,D.canadaFiveYear.values.length-1].includes(c.dataIndex)?5:0, pointBackgroundColor:(c)=>c.dataIndex===D.canadaFiveYear.values.length-1?T.red:T.teal, tension:.2 }] }, options:{ animation:false, responsive:true, maintainAspectRatio:false,  plugins:{ legend, annotation:false }, scales:{ x:{ grid:{display:false}, ticks:{ maxRotation:0, autoSkip:true, maxTicksLimit:7 } }, y:{ min:3.20, max:3.70, ticks:{ callback:(v)=>v.toFixed(2)+"%" }, grid } } } }));
 
     Deck.chart("rental-national", () => ({ type:"bar", data:{ labels:D.rentalNational.labels, datasets:[{ label:"2025", data:D.rentalNational.y2025, backgroundColor:"rgba(63,184,204,.72)", borderColor:T.teal, borderWidth:2 },{ label:"2026", data:D.rentalNational.y2026, backgroundColor:"rgba(237,60,77,.78)", borderColor:T.red, borderWidth:2 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend, tooltip:pctTooltip }, scales:{ x:{ grid:{display:false} }, y:{ beginAtZero:true, ticks:{callback:(v)=>v+"%"}, grid } } } }));
 
@@ -473,7 +473,7 @@
     Deck.chart("insolvencies", () => ({ type:"bar", data:{ labels:D.insolvencies.labels, datasets:[{ label:"Rolling 12-month change", data:D.insolvencies.rollingChange, backgroundColor:(c)=>c.dataIndex===10?T.red:"rgba(63,184,204,.78)", borderColor:(c)=>c.dataIndex===10?T.red:T.teal, borderWidth:2 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{ legend:{display:false}, tooltip:pctTooltip }, scales:{ x:{grid:{display:false}}, y:{beginAtZero:true,max:10,ticks:{callback:(v)=>v+"%"},grid} } } }));
 
     Deck.chart("fed-path", () => ({ type:"line", plugins:[Deck.lineReveal], data:{ labels:D.fed.labels, datasets:[{ label:"September median", data:D.fed.september, borderColor:T.teal, borderWidth:3, pointRadius:4, tension:.15 },{ label:"December median", data:D.fed.december, borderColor:T.red, borderWidth:3, pointRadius:4, tension:.15 }] }, options:{ animation:false, responsive:true, maintainAspectRatio:false, plugins:{legend}, scales:{ x:{grid:{display:false}}, y:{min:3,max:5,ticks:{callback:(v)=>v.toFixed(1)+"%"},grid} } } }));
-    Deck.chart("treasury-yields", () => ({ type:"line", plugins:[Deck.lineReveal], data:{ labels:D.fed.treasuryLabels, datasets:[{ label:"5-year", data:D.fed.treasury5y, borderColor:T.teal, borderWidth:3, pointRadius:4 },{ label:"10-year", data:D.fed.treasury10y, borderColor:T.red, borderWidth:3, pointRadius:4 },{ label:"30-year", data:D.fed.treasury30y, borderColor:T.text, borderWidth:3, pointRadius:4 }] }, options:{ animation:false, responsive:true, maintainAspectRatio:false, plugins:{legend}, scales:{ x:{grid:{display:false}}, y:{min:4.7,max:5.5,ticks:{callback:(v)=>v.toFixed(1)+"%"},grid} } } }));
+    Deck.chart("treasury-yields", () => ({ type:"line", plugins:[Deck.lineReveal], data:{ labels:D.fed.treasuryLabels, datasets:[{ label:"5-year", data:D.fed.treasury5y, borderColor:T.teal, borderWidth:3, pointRadius:4 },{ label:"10-year", data:D.fed.treasury10y, borderColor:T.red, borderWidth:3, pointRadius:4 },{ label:"30-year", data:D.fed.treasury30y, borderColor:T.text, borderWidth:3, pointRadius:4 }] }, options:{ animation:false, responsive:true, maintainAspectRatio:false, plugins:{legend}, scales:{ x:{grid:{display:false}}, y:{min:4.6,max:5.5,ticks:{callback:(v)=>v.toFixed(1)+"%"},grid} } } }));
 
     Deck.start();
   })();

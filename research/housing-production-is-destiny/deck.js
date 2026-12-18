@@ -45,9 +45,17 @@
           if (!dataset.displayValues && options.mode === 'months') label = fmt(value, value % 1 ? 1 : 0);
           if (!dataset.displayValues && options.mode === 'ratio') label = fmt(value, 2);
           if (!dataset.displayValues && options.mode === 'money') label = `$${fmt(value)}`;
+          const fitNegativeLabelInside = horizontal && value < 0 && compact() && options.mobileNegativeInside;
           ctx.textAlign = horizontal ? (value < 0 ? 'right' : 'left') : 'center';
           ctx.textBaseline = horizontal ? 'middle' : 'bottom';
-          const x = horizontal ? (value < 0 ? element.x - 7 : element.x + 7) : element.x;
+          let x = horizontal ? (value < 0 ? element.x - 7 : element.x + 7) : element.x;
+          if (fitNegativeLabelInside) {
+            const labelWidth = ctx.measureText(label).width;
+            const barWidth = Math.abs(element.base - element.x);
+            ctx.textAlign = 'left';
+            x = barWidth >= labelWidth + 14 ? element.x + 7 : element.base + 7;
+            x = Math.min(x, chart.chartArea.right - labelWidth);
+          }
           const y = horizontal ? element.y : element.y - 8;
           ctx.fillText(label, x, y);
         });
@@ -91,7 +99,11 @@
       plugins: {
         legend: {display: false},
         tooltip: {enabled: true},
-        valueLabels: {display: true, mode: options.mode || 'count'}
+        valueLabels: {
+          display: true,
+          mode: options.mode || 'count',
+          mobileNegativeInside: options.mobileNegativeInside
+        }
       },
       scales: {
         x: {
@@ -117,6 +129,7 @@
         min: -50,
         max: 110,
         mode: 'pct',
+        mobileNegativeInside: true,
         title: 'Change in population under age 5, 2005 to 2024 (%).',
         tick: value => `${value}%`
       }

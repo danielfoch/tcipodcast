@@ -43,7 +43,8 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
 .title-slide .topbar{position:absolute;top:clamp(24px,3.6vh,44px);left:clamp(28px,4.6vw,88px)}
 .title-slide h1{font-size:clamp(3rem,6.6vw,6.4rem);max-width:15ch;margin-top:14px}
 .title-slide h1::after{content:"";display:block;width:120px;height:4px;background:var(--red);margin-top:30px;border-radius:2px}
-.title-slide .lede,.slide .lede{margin-top:24px;font-size:clamp(1.05rem,1.8vw,1.4rem);max-width:40rem;color:var(--muted)}
+.title-slide .lede,.slide .lede{margin:24px 0 0;font-size:clamp(1.05rem,1.8vw,1.4rem);max-width:40rem;color:var(--muted)}
+.title-slide .empathy-promise{margin-top:12px;color:var(--text)}
 .chart-stage{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:24px}
 .chart-stage.has-aside{grid-template-columns:minmax(0,1.55fr) minmax(260px,.62fr)}
 .chart-frame{position:relative;background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:22px 24px;
@@ -96,8 +97,9 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
 .frame-card p{margin:0;font-size:1.02rem;line-height:1.5;color:var(--muted)}
 .claim-label{margin:10px 0 0;color:var(--muted);font:700 .78rem/1.4 Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .x-thesis-grid{grid-template-columns:minmax(0,1.4fr) minmax(280px,.6fr)}
-.thesis-list{font-size:clamp(.86rem,1.05vw,1rem);gap:10px}
+.thesis-list{font-size:clamp(1rem,1.05vw,1.08rem);gap:10px}
 .debate-card{justify-content:center;border-top:3px solid var(--teal)}
+.debate-card p{font-size:clamp(1rem,1.2vw,1.08rem)}
 .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1;align-content:center;min-height:0}
 .stat{background:var(--card);border:1px solid var(--card-line);border-radius:14px;padding:38px 34px;border-top:3px solid var(--teal)}
 .stat:nth-child(2){border-top-color:var(--red)}
@@ -127,6 +129,8 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
   .chart-stage.has-aside,.frame-grid,.stat-row,.x-thesis-grid{grid-template-columns:1fr}
   .slide{padding:20px 20px 96px;overflow-x:hidden;overscroll-behavior:contain}
   .slide.active{overflow-y:auto}
+  .title-slide{justify-content:flex-start;padding-top:104px}
+  .title-slide .topbar{top:20px;left:20px;right:20px}
   .topbar,h2{max-width:100%}
   .chart-stage.has-aside{flex:none;min-height:auto}
   .chart-stage.has-aside .chart-frame{min-height:280px}

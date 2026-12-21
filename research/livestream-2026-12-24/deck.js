@@ -105,6 +105,7 @@
     else if (e.key === "Home") { e.preventDefault(); go(0); }
     else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
     else if (e.key === "c" || e.key === "C") { deck && deck.classList.toggle("show-cam"); }
+    else if (e.key === "n" || e.key === "N") { deck && deck.classList.toggle("show-notes"); }
   });
   let startX = null;
   document.addEventListener("touchstart", (e) => { if (e.changedTouches[0]) startX = e.changedTouches[0].clientX; }, { passive: true });

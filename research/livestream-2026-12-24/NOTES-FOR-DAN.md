@@ -1,19 +1,21 @@
 # December 24, 2026 livestream
 
-The weekly notes file at `/Users/clyde/Projects/codex-jobs/inputs/livestream-2026-12-24.md` was not present, so this is a 10-slide starter deck built from primary-source releases and official market observations dated December 11–18, 2026. Use the arrow keys, swipe, or the on-screen buttons to move through the deck. Press `C` to toggle the host-camera guide.
+The weekly notes file at `/Users/clyde/Projects/codex-jobs/inputs/livestream-2026-12-24.md` was not present, so this is a 12-slide deck built from primary-source releases and official market observations dated December 11 to 18, 2026, plus the December 20 X segment from the run sheet. Use the arrow keys, swipe, or the on-screen buttons to move through the deck. Press `C` to toggle the host-camera guide. Press `N` to toggle speaker notes.
 
 ## Slide list
 
-1. Title — Demand is cooling. Leverage is not.
-2. CREA — Canadian home sales fell 4.4% as market balance softened
-3. CMHC — November housing starts rose 6%, but the building trend stayed flat
-4. Statistics Canada — Asking rents fell 4.1% while paid rents rose 5.6%
-5. Statistics Canada — Q3 population growth slowed to 61,529 people
-6. Statistics Canada — Household borrowing slowed while debt-to-income rose to 177.2%
-7. Statistics Canada — Headline inflation fell to 2.4%, largely through gasoline
-8. Bank of Canada — The five-year yield stayed near 3.25% while prime reset higher
-9. U.S. BLS — Headline producer prices fell while services re-accelerated
-10. Close — Demand is cooling faster than household leverage
+1. Title: Demand is cooling. Leverage is not.
+2. CREA: Canadian home sales fell 4.4% as market balance softened
+3. CMHC: November housing starts rose 6%, but the building trend stayed flat
+4. Statistics Canada: Asking rents fell 4.1% while paid rents rose 5.6%
+5. Statistics Canada: Q3 population growth slowed to 61,529 people
+6. Statistics Canada: Household borrowing slowed while debt-to-income rose to 177.2%
+7. Statistics Canada: Headline inflation fell to 2.4%, largely through gasoline
+8. Bank of Canada: The five-year yield stayed near 3.25% while prime reset higher
+9. U.S. BLS: Headline producer prices fell while services re-accelerated
+10. X engagement counts: Ackman asks for views back and Elon says the other feed counts are next
+11. Panke's claims: Four-part thesis and the Dan vs Simon creator debate
+12. Close: Demand is cooling faster than household leverage
 
 ## Sources used
 
@@ -26,6 +28,9 @@ The weekly notes file at `/Users/clyde/Projects/codex-jobs/inputs/livestream-202
 - [Bank of Canada Valet API, five-year Government of Canada yield](https://www.bankofcanada.ca/valet/observations/BD.CDN.5YR.DQ.YLD/json?start_date=2026-09-01&end_date=2026-12-18): series `BD.CDN.5YR.DQ.YLD`, mid-market closing yields through December 16.
 - [Bank of Canada, posted interest rates](https://www.bankofcanada.ca/rates/banking-and-financial-statistics/posted-interest-rates-offered-by-chartered-banks/): major-bank prime (`V80691311`) and conventional five-year mortgage (`V80691335`) observations for December 16.
 - [U.S. Bureau of Labor Statistics, Producer Price Index, November 2026, Dec 15, 2026](https://www.bls.gov/news.release/ppi.htm): final-demand groups `FD-4`, `FD-41`, `FD-42` and `FD-49116`.
+- [Bill Ackman on X, Dec 20, 2026](https://x.com/BillAckman/status/2134729944316211526): asked why view counts were no longer shown in the main feed and asked for them back.
+- [Elon Musk reply on X, Dec 20, 2026](https://x.com/elonmusk/status/2134748394442694681): said views remain visible after opening a post and that likes, reposts and replies would come out of the main feed next.
+- [Panke (@spcxGOD) on X, Dec 20, 2026](https://x.com/spcxGOD/status/2134762721283572179): four-part thesis on the Grok button, feed incentives and an agent economy. Its figures are unverified claims.
 
 All chart values are preserved in `deck-data.js`. The five-year Government of Canada figures are closing observations, not intraday readings.
 
@@ -33,9 +38,9 @@ All chart values are preserved in `deck-data.js`. The five-year Government of Ca
 
 - October consumer insolvencies were left out because the official page was dated December 8, outside the required seven-day window.
 - The December 8 CMHC Rental Market Report and December 9 Bank of Canada/Federal Reserve decisions were not treated as fresh stories for the same reason.
-- Fresh, verified alternates that did not fit the 10-slide cap: December 18 Canadian retail sales, December 11 building permits, December 15 job vacancies, December 17 U.S. Treasury and housing data, and December 17 U.S. import prices.
-- No fresh TRREB release fell inside the December 11–18 window.
-- No social-post claims or unverified figures are included.
+- Fresh, verified alternates that did not fit the original 10-slide cap: December 18 Canadian retail sales, December 11 building permits, December 15 job vacancies, December 17 U.S. Treasury and housing data, and December 17 U.S. import prices.
+- No fresh TRREB release fell inside the December 11 to 18 window.
+- Panke's figures, about 550M X and Grok monthly users, about 117M using Grok, 350M daily posts, and the 20 px slot claim, are unverified claims from his post. The claimed Elon toggle promise from a reply was not checked.
 
 ## Dan’s input still needed
 

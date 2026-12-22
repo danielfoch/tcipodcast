@@ -1,6 +1,6 @@
 # December 24, 2026 livestream
 
-The weekly notes file at `/Users/clyde/Projects/codex-jobs/inputs/livestream-2026-12-24.md` was not present, so this is a 12-slide deck built from primary-source releases and official market observations dated December 11 to 18, 2026, plus the December 20 X segment from the run sheet. Use the arrow keys, swipe, or the on-screen buttons to move through the deck. Press `C` to toggle the host-camera guide. Press `N` to toggle speaker notes.
+The weekly notes file at `/Users/clyde/Projects/codex-jobs/inputs/livestream-2026-12-24.md` was not present, so this is a 13-slide deck built from primary-source releases and official market observations dated December 11 to 21, 2026, plus the December 20 X segment from the run sheet. Use the arrow keys, swipe, or the on-screen buttons to move through the deck. Press `C` to toggle the host-camera guide. Press `N` to toggle speaker notes.
 
 ## Slide list
 
@@ -15,7 +15,8 @@ The weekly notes file at `/Users/clyde/Projects/codex-jobs/inputs/livestream-202
 9. U.S. BLS: Headline producer prices fell while services re-accelerated
 10. X engagement counts: Ackman asks for views back and Elon says the other feed counts are next
 11. Panke's claims: Four-part thesis and the Dan vs Simon creator debate
-12. Close: Demand is cooling faster than household leverage
+12. US Treasury: US 10-year yield closed at 5.02% on Dec 21, back above 5%
+13. Close: Demand is cooling faster than household leverage
 
 ## Sources used
 
@@ -31,6 +32,10 @@ The weekly notes file at `/Users/clyde/Projects/codex-jobs/inputs/livestream-202
 - [Bill Ackman on X, Dec 20, 2026](https://x.com/BillAckman/status/2134729944316211526): asked why view counts were no longer shown in the main feed and asked for them back.
 - [Elon Musk reply on X, Dec 20, 2026](https://x.com/elonmusk/status/2134748394442694681): said views remain visible after opening a post and that likes, reposts and replies would come out of the main feed next.
 - [Panke (@spcxGOD) on X, Dec 20, 2026](https://x.com/spcxGOD/status/2134762721283572179): four-part thesis on the Grok button, feed incentives and an agent economy. Its figures are unverified claims.
+- [US Treasury daily par yield curve, 2026](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2026): 10-year daily closing yields through December 21, 2026.
+- [Hedgeye on X, Dec 21, 2026](https://x.com/i/status/2135019998611673193): its 5.032% figure is an intraday chart quote from the 9:30 AM ET post, not a close.
+- [Bank of Canada Valet, GoC 5-year and 10-year yields](https://www.bankofcanada.ca/valet/observations/BD.CDN.5YR.DQ.YLD,BD.CDN.10YR.DQ.YLD/json?recent=10): December 18 closing yields for the two Government of Canada maturities.
+- [WOWA mortgage rates](https://wowa.ca/mortgage-rates): lowest 5-year fixed insured mortgage rate shown for December 21.
 
 All chart values are preserved in `deck-data.js`. The five-year Government of Canada figures are closing observations, not intraday readings.
 

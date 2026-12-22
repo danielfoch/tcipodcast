@@ -183,6 +183,23 @@
       <p class="speaker-notes">Suggested split. Dan: worse at first. Counts are social proof, sponsor decks and media kits use them, and creators lose the quick read on what landed. Simon: better. Small accounts compete on quality, outrage bait fades, and being cited by Grok matters more. Each puts one prediction on record.</p>
     </section>
 
+    <section class="slide yield-slide" data-slide>
+      <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
+      <span class="kicker">US Treasury, daily par yield curve, close Dec 21, 2026</span>
+      <h2>US 10-year yield closed at 5.02% on Dec 21, back above 5%</h2>
+      <div class="chart-stage has-aside">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="us10y" aria-label="US Treasury 10-year daily par yield closes from November 2 to December 21, 2026, ending at 5.02 percent, with a dashed reference line at 5.00 percent."></canvas></div></div>
+        <aside class="aside">
+          <div class="bignum">5.02%</div>
+          <ul class="talking-points"><li>Treasury close 5.02% on Dec 21, up from 4.98% on Dec 18.</li><li>Hedgeye's chart showed 5.032%, an intraday quote in its 9:30 AM ET post.</li><li>Last close at or above 5% before this: 5.01% on Dec 8. Low since then: 4.84% on Dec 15. 2026 high close: 5.31% on Oct 5.</li><li>Canada, Dec 18, latest: GoC 5-year 3.39%, 10-year 3.69%. WOWA lowest 5-year fixed insured 4.39% on Dec 21.</li></ul>
+          <div class="frame-card debate-card"><strong>Debate: Will the US 10-year close 2026 above 5%?</strong></div>
+        </aside>
+      </div>
+      <p class="credit data-credit">Source: US Treasury daily par yield curve, closes, to Dec 21, 2026</p>
+      <p class="credit">Sources: <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2026" target="_blank" rel="noopener">US Treasury daily par yield curve, 2026</a>; <a href="https://x.com/i/status/2135019998611673193" target="_blank" rel="noopener">Hedgeye on X, Dec 21, 2026</a>; <a href="https://www.bankofcanada.ca/valet/observations/BD.CDN.5YR.DQ.YLD,BD.CDN.10YR.DQ.YLD/json?recent=10" target="_blank" rel="noopener">Bank of Canada Valet, GoC 5-year and 10-year yields</a>; <a href="https://wowa.ca/mortgage-rates" target="_blank" rel="noopener">WOWA mortgage rates</a>.</p>
+      <p class="speaker-notes">5.02% close, first close at or above 5% since Dec 8. Hedgeye 5.032% was an intraday quote, not the close. Canada 5-year 3.39% feeds fixed mortgage pricing, WOWA 4.39%. Suggested: Dan yes, above 5%. Suggested: Simon no, back below 5%. Each gives one reason and a prediction on record.</p>
+    </section>
+
     <section class="slide title-slide" data-slide>
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">Close · the big idea</span></div>
       <span class="kicker">Eight releases and market observations · Dec 11 to 18</span>
@@ -193,7 +210,7 @@
 
     <div class="footerbar">
       <div class="progress" aria-hidden="true"><span></span></div>
-      <div class="counter">1 / 12</div>
+      <div class="counter">1 / 13</div>
       <div class="navbtns"><button type="button" data-prev aria-label="Previous slide">‹</button><button type="button" data-next aria-label="Next slide">›</button></div>
     </div>
   </div>
@@ -228,6 +245,8 @@
   Deck.chart("canada-five-year", () => ({ type: "line", data: { labels: D.canadaFiveYear.labels, datasets: [{ label: "5-year GoC yield", data: D.canadaFiveYear.values, borderColor: T.red, backgroundColor: T.red, borderWidth: 4, pointRadius: 3, pointHoverRadius: 6, tension: .22, fill: false }] }, options: { ...common, animation: Deck.drawIn(D.canadaFiveYear.labels.length, 1000), plugins: { ...common.plugins, legend: { display: false }, tooltip: { callbacks: { label: (c) => pct(c.raw.toFixed(2)) } } }, scales: { ...common.scales, y: { min: 3.2, max: 3.65, grid: { color: T.grid }, ticks: { callback: pct, color: T.muted } } } } }));
 
   Deck.chart("us-ppi", () => ({ type: "line", data: { labels: D.ppi.labels, datasets: [{ label: "Final demand", data: D.ppi.finalDemand, borderColor: T.text, backgroundColor: T.text, borderWidth: 3, pointRadius: 3, tension: .22 }, { label: "Goods", data: D.ppi.goods, borderColor: T.red, backgroundColor: T.red, borderWidth: 3, pointRadius: 3, tension: .22 }, { label: "Services", data: D.ppi.services, borderColor: T.teal, backgroundColor: T.teal, borderWidth: 3, pointRadius: 3, tension: .22 }, { label: "Ex food, energy & trade", data: D.ppi.core, borderColor: T.muted, backgroundColor: T.muted, borderDash: [7, 5], borderWidth: 3, pointRadius: 2, tension: .22 }] }, options: { ...common, animation: Deck.drawIn(D.ppi.labels.length, 1000), plugins: { ...common.plugins, tooltip: { callbacks: { label: (c) => c.dataset.label + ": " + pct(c.raw) } } }, scales: { ...common.scales, y: { suggestedMin: -1.6, suggestedMax: 2.7, grid: { color: T.grid }, ticks: { callback: pct, color: T.muted } } } } }));
+
+  Deck.chart("us10y", () => ({ type: "line", data: { labels: D.us10y.labels, datasets: [{ label: "10-year close", data: D.us10y.values, borderColor: T.red, backgroundColor: T.red, borderWidth: 4, pointRadius: 2, pointHoverRadius: 6, tension: .18, fill: false }, { label: "5.00%", data: D.us10y.labels.map(() => 5), borderColor: T.muted, backgroundColor: T.muted, borderDash: [9, 7], borderWidth: 2, pointRadius: 0, pointHoverRadius: 0, tension: 0, fill: false }] }, options: { ...common, animation: Deck.drawIn(D.us10y.labels.length, 1100), interaction: { mode: "index", intersect: false }, plugins: { ...common.plugins, legend: { ...common.plugins.legend, labels: { ...common.plugins.legend.labels, boxWidth: 26 } }, tooltip: { callbacks: { label: (c) => c.dataset.label + ": " + Number(c.raw).toFixed(2) + "%" } } }, scales: { x: { grid: { display: false }, ticks: { color: T.muted, autoSkip: true, maxTicksLimit: window.innerWidth <= 900 ? 5 : 8, maxRotation: 0, minRotation: 0 } }, y: { min: 4.75, max: 5.25, grid: { color: T.grid }, ticks: { color: T.muted, stepSize: .1, callback: (v) => Number(v).toFixed(2) + "%" } } } } }));
 
   Deck.start();
 })();

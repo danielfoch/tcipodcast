@@ -1,6 +1,6 @@
 # December 24, 2026 livestream
 
-The weekly notes file at `/Users/clyde/Projects/codex-jobs/inputs/livestream-2026-12-24.md` was not present, so this is a 13-slide deck built from primary-source releases and official market observations dated December 11 to 21, 2026, plus the December 20 X segment from the run sheet. Use the arrow keys, swipe, or the on-screen buttons to move through the deck. Press `C` to toggle the host-camera guide. Press `N` to toggle speaker notes.
+The weekly notes file at `/Users/clyde/Projects/codex-jobs/inputs/livestream-2026-12-24.md` was not present, so this is a 14-slide deck built from primary-source releases and official market observations dated December 11 to 23, 2026, plus the December 20 X segment from the run sheet. Use the arrow keys, swipe, or the on-screen buttons to move through the deck. Press `C` to toggle the host-camera guide. Press `N` to toggle speaker notes.
 
 ## Slide list
 
@@ -16,7 +16,8 @@ The weekly notes file at `/Users/clyde/Projects/codex-jobs/inputs/livestream-202
 10. X engagement counts: Ackman asks for views back and Elon says the other feed counts are next
 11. Panke's claims: Four-part thesis and the Dan vs Simon creator debate
 12. US Treasury: US 10-year yield closed at 5.02% on Dec 21, back above 5%
-13. Close: Demand is cooling faster than household leverage
+13. U.S. Bureau of Economic Analysis: Core PCE rose to 3.4%, its highest since November 2023
+14. Close: Demand is cooling faster than household leverage
 
 ## Sources used
 
@@ -52,3 +53,7 @@ All chart values are preserved in `deck-data.js`. The five-year Government of Ca
 - Confirm the editorial order and whether the U.S. PPI slide should remain, or be swapped for the December 18 Canadian retail-sales release.
 - Confirm the usual noon Eastern start time shown on the title slide and research card.
 - Add any stories or charts from Dan or Simon’s private notes if those arrive before the show; none were available when this starter deck was built.
+
+## Core PCE slide added Dec 24
+
+Slide 13 uses the U.S. Bureau of Economic Analysis release [Personal Income and Outlays, November 2026](https://www.bea.gov/news/2026/personal-income-and-outlays-november-2026), released Dec 23, 2026. It uses the official BEA chart image because the release does not publish the monthly year over year series as a table, and rounded index levels do not reproduce BEA's published rates.

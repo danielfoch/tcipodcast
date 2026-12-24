@@ -134,6 +134,7 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
   .topbar,h2{max-width:100%}
   .chart-stage.has-aside{flex:none;min-height:auto}
   .chart-stage.has-aside .chart-frame{min-height:280px}
+  .pce-slide .chart-frame.image-card{padding:40px 12px 12px}
   .yield-slide .chart-frame{min-height:320px}
   .frame-grid{flex:none;min-height:auto;align-content:stretch}
   .frame-card{padding:20px}

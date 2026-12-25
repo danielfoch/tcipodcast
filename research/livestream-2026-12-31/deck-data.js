@@ -1,0 +1,39 @@
+window.DECK_DATA = {
+  gdp: {
+    labels: ["Real GDP", "Goods", "Services", "Mining, oil & gas", "Manufacturing", "Wholesale", "Retail", "Construction", "Residential construction"],
+    values: [0.2, 1.2, -0.2, 3.2, 1.3, -1.9, -1.3, -0.4, -1.3]
+  },
+  fiveYearYield: {
+    labels: ["Dec 1", "Dec 2", "Dec 3", "Dec 4", "Dec 7", "Dec 8", "Dec 9", "Dec 10", "Dec 11", "Dec 14", "Dec 15", "Dec 16", "Dec 17", "Dec 18", "Dec 21", "Dec 22", "Dec 23"],
+    values: [3.56, 3.61, 3.61, 3.53, 3.51, 3.48, 3.36, 3.33, 3.29, 3.26, 3.25, 3.27, 3.36, 3.39, 3.44, 3.43, 3.43]
+  },
+  construction: {
+    labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct"],
+    total: [15.809, 15.677, 15.847, 16.390, 16.296, 16.131, 16.071, 15.988, 15.858, 15.514],
+    single: [6.943, 7.216, 7.449, 7.654, 7.464, 7.434, 7.633, 7.498, 7.227, 7.054],
+    multiple: [8.866, 8.461, 8.398, 8.737, 8.833, 8.696, 8.438, 8.490, 8.631, 8.460]
+  },
+  newHomePrices: {
+    labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov"],
+    national: [121.5, 121.9, 121.6, 121.1, 120.7, 120.6, 120.5, 120.4, 120.2, 119.9, 119.7],
+    provinces: ["NL", "PEI", "NS", "NB", "QC", "ON", "MB", "SK", "AB", "BC"],
+    provinceChanges: [0, 0, -0.2, 0, 0.1, -0.4, 0.3, -0.3, 0.2, -0.4]
+  },
+  forecasts: {
+    labels: ["Royal LePage\nnational price", "Re/Max\nnational price", "Re/Max\nnational sales", "Re/Max\nGTA price", "Re/Max\nSt. John's price"],
+    values: [2.0, 1.1, 1.0, -4.6, 5.4]
+  },
+  retail: {
+    labels: ["Total", "Core", "Motor vehicles & parts", "General merchandise", "Food & beverage", "Gasoline & fuel", "E-commerce"],
+    values: [-1.0, -0.7, -2.5, -0.8, -0.6, 1.1, -2.0]
+  },
+  householdCredit: {
+    labels: ["Oct 25", "Nov 25", "Dec 25", "Jan 26", "Feb 26", "Mar 26", "Apr 26", "May 26", "Jun 26", "Jul 26", "Aug 26", "Sep 26", "Oct 26"],
+    mortgagesMillions: [2392286, 2400979, 2406504, 2414713, 2422677, 2429866, 2437059, 2443394, 2451912, 2459381, 2466726, 2474026, 2483975]
+  },
+  usNewHomes: {
+    labels: ["Nov 2025", "Oct 2026", "Nov 2026"],
+    salesThousands: [757, 632, 562],
+    monthsSupply: [7.7, 8.9, 10.1]
+  }
+};

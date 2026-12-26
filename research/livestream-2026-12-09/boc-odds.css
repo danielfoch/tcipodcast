@@ -1,0 +1,19 @@
+/* Polymarket presentation convention: labeled X/Y axes and replayed animation. */
+.odds-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;min-height:0;margin-top:16px}
+.odds-card{padding:18px 20px;border:1px solid var(--card-line);border-top:3px solid var(--teal);border-radius:14px;background:var(--card);display:flex;flex-direction:column;min-height:0}
+.odds-card h3{font:clamp(28px,2.8vw,56px)/1.1 "DM Serif Display",serif;margin:0}
+.odds-label,.odds-volume{color:var(--muted);font-size:13px;margin:6px 0}
+.odds-xy{width:100%;flex:1;min-height:0;font-family:"DM Sans",sans-serif;overflow:visible}
+.odds-gridline{stroke:rgba(159,182,198,.2);stroke-width:1}.odds-axis{fill:none;stroke:var(--muted);stroke-width:1.5}
+.odds-tick{fill:var(--muted);font-size:14px}.odds-axis-title{fill:var(--muted);font-size:15px}.odds-value{fill:var(--cream,#fff8ee);font-size:18px;font-weight:700}
+.odds-bar{transform-origin:0 270px;transform:scaleY(0)}.active .odds-bar{animation:odds-grow 1s cubic-bezier(.22,.61,.36,1) var(--delay) both}
+@keyframes odds-grow{to{transform:scaleY(1)}}
+.odds-note{font-size:clamp(15px,1.4vw,24px);margin:16px 0 0}.odds-grid~.credit{margin-top:8px;padding-top:0;font-size:11px}
+@media(prefers-reduced-motion:reduce){.odds-bar,.active .odds-bar{transform:none;animation:none}}
+@media(max-width:1000px){.odds-grid{gap:16px}.odds-card{padding:12px}}
+
+/* Default Polymarket format: animated historical line chart, date X / probability Y. */
+.odds-line{stroke-dasharray:1;stroke-dashoffset:1}.active .odds-line{animation:odds-line-draw 2.4s linear .15s both}
+@keyframes odds-line-draw{to{stroke-dashoffset:0}}
+.odds-legend{display:flex;flex-wrap:wrap;gap:5px 14px;font-size:12px;margin:6px 0}.odds-legend span:before{content:"━ ";font-weight:bold}
+@media(prefers-reduced-motion:reduce){.odds-line,.active .odds-line{stroke-dashoffset:0;animation:none}}

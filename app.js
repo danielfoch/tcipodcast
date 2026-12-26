@@ -42,3 +42,39 @@ document.querySelector('#rss-copy').addEventListener('click',async()=>{const inp
 if(document.querySelector('#youtube-videos') && typeof location!=='undefined' && ['127.0.0.1','localhost'].includes(location.hostname)){
  fetch('/api/youtube').then(r=>{if(!r.ok)throw Error('Feed unavailable');return r.json()}).then(v=>{if(Array.isArray(v)&&v.length)document.querySelector('#youtube-videos').innerHTML=videoCards(v)}).catch(()=>{});
 }
+
+// Episode cards in the HTML are a snapshot. Replace them from the public RSS feeds
+// so a newly published episode shows up without another site deploy. If the feed
+// is unavailable, the snapshot stays in place.
+function episodeShowFilter(){
+  const path=location.pathname.replace(/\/index\.html$/,'/');
+  if(path.includes('/shows/canadian-real-estate-investor'))return 1;
+  if(path.includes('/shows/canadian-macro-investor'))return 2;
+  if(path.includes('/shows/canadian-investor'))return 0;
+  return null;
+}
+function safeHttps(url){try{const parsed=new URL(url);return parsed.protocol==='https:'?parsed.href:''}catch{return ''}}
+function episodeCard(episode,index){
+  const show=shows[episode.showIndex]||shows[0];
+  const href=safeHttps(episode.sourceUrl);
+  const title=esc(episode.title);
+  const link=href?`<a href="${esc(href)}" target="_blank" rel="noopener">${title}</a>`:`<span>${title}</span>`;
+  return `<article class="episode"><img class="episode-cover" src="assets/${show.img}" alt="${esc(show.name)} podcast cover" width="56" height="56" loading="lazy"><div><span class="eyebrow">${esc(episode.date)}</span><h3>${link}</h3></div><span class="duration">${esc(episode.duration)}</span><button class="play-circle" data-play="${index}" aria-label="Play ${title}">▶</button></article>`;
+}
+function applyEpisodeFeed(episodes){
+  const lists=[...document.querySelectorAll('.episodes-list')];
+  if(!lists.length||!Array.isArray(episodes)||!episodes.length||typeof DATA==='undefined')return;
+  const showFilter=episodeShowFilter();
+  const filtered=episodes.filter(episode=>showFilter===null||episode.showIndex===showFilter);
+  const snapshotAt=DATA.episodes&&DATA.episodes[0]&&DATA.episodes[0].publishedAt||'';
+  if(!filtered.length||(snapshotAt&&filtered[0].publishedAt<snapshotAt))return;
+  const limit=lists[0].querySelectorAll(':scope > .episode').length||filtered.length;
+  const visible=filtered.slice(0,limit).filter(episode=>safeHttps(episode.audio)&&episode.title);
+  if(!visible.length)return;
+  DATA.episodes=visible;
+  const html=visible.map(episodeCard).join('');
+  lists.forEach(list=>{list.innerHTML=html});
+}
+if(document.querySelector('.episodes-list')){
+  fetch('/api/episodes').then(response=>{if(!response.ok)throw new Error('feed');return response.json()}).then(data=>applyEpisodeFeed(data&&data.episodes)).catch(()=>{});
+}

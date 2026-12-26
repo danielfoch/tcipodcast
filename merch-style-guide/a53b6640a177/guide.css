@@ -394,6 +394,157 @@ button { font: inherit; }
 .sources li { margin: 0 0 7px; font-size: 13.5px; line-height: 1.45; }
 .sources a { overflow-wrap: anywhere; }
 
+/* Capital Gains Club — Golden-Era Venice. Pepper stage, club yellow marks. */
+.cgc-stage {
+  --cgc-yellow: #FDED02;
+  --cgc-pepper: #363638;
+  --cgc-ink: #111111;
+  background: #1c1c1e;
+  color: #f4f1ea;
+  padding: 72px 0;
+}
+.cgc-stage :focus-visible { outline-color: var(--cgc-yellow); }
+.cgc-stage .kicker { color: var(--cgc-yellow); }
+.cgc-stage .rule { background: var(--cgc-yellow); }
+.cgc-stage .lede { color: #c8c4bb; }
+.cgc-stage .tag-ours { background: var(--cgc-yellow); color: var(--cgc-ink); }
+.cgc-stage h2 { color: #fff8dc; }
+.cgc-palette {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0 0 22px;
+}
+.cgc-chip {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 12px;
+  align-items: center;
+  background: #2a2a2c;
+  border: 1px solid rgba(253, 237, 2, 0.18);
+  padding: 10px 12px;
+}
+.cgc-chip i {
+  grid-row: 1 / span 2;
+  display: block;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(253, 237, 2, 0.55);
+}
+.cgc-chip b { font-size: 14px; line-height: 1.2; }
+.cgc-chip span {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  color: #c8c4bb;
+}
+.cgc-marks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.cgc-mark {
+  margin: 0;
+  min-width: 0;
+  background: #2a2a2c;
+  border: 1px solid rgba(253, 237, 2, 0.16);
+}
+.cgc-swatch {
+  background: var(--cgc-pepper);
+  aspect-ratio: 4 / 5;
+  display: grid;
+  place-items: center;
+  padding: 22px 18px;
+}
+.cgc-swatch img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.cgc-mark figcaption { padding: 12px 14px 14px; }
+.cgc-mark figcaption strong {
+  display: block;
+  font-family: Manrope, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cgc-yellow);
+}
+.cgc-mark figcaption span {
+  display: block;
+  margin-top: 6px;
+  color: #c8c4bb;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.cgc-guard, .cgc-notes {
+  background: #2a2a2c;
+  border: 1px solid rgba(253, 237, 2, 0.16);
+  border-left: 4px solid var(--cgc-yellow);
+  padding: 18px 18px 16px;
+  margin-bottom: 22px;
+}
+.cgc-guard h3, .cgc-notes h3 { color: #fff8dc; margin-bottom: 10px; }
+.cgc-guard ul, .cgc-notes ul { margin: 0; padding: 0 0 0 1.15rem; color: #d5d0c6; }
+.cgc-guard li, .cgc-notes li { margin: 0 0 8px; font-size: 14.5px; }
+.cgc-guard strong { color: #fff8dc; }
+.cgc-concepts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.cgc-concept {
+  background: #2a2a2c;
+  border: 1px solid rgba(253, 237, 2, 0.16);
+  padding: 16px 16px 14px;
+  min-width: 0;
+}
+.cgc-concept header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 12px;
+  align-items: baseline;
+  margin-bottom: 12px;
+}
+.cgc-num {
+  grid-column: 1 / -1;
+  font-family: Manrope, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cgc-yellow);
+}
+.cgc-concept h3 { color: #fff8dc; font-size: 1.2rem; }
+.cgc-price {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 13px;
+  color: var(--cgc-yellow);
+  white-space: nowrap;
+}
+.cgc-specs { display: grid; gap: 8px; margin: 0; }
+.cgc-specs div { display: grid; grid-template-columns: 8.4rem minmax(0, 1fr); gap: 10px; font-size: 14.5px; }
+.cgc-specs dt {
+  font-family: Manrope, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d4c56a;
+  padding-top: 3px;
+}
+.cgc-specs dd { margin: 0; color: #e8e4db; }
+.cgc-hook {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--cgc-yellow);
+}
+
 .colophon { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--muted); font-size: 13px; }
 .colophon .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .colophon a { font-weight: 700; }
@@ -401,8 +552,10 @@ button { font: inherit; }
 @media (max-width: 980px) {
   .hero-grid, .briefs, .sku-board, .direction, .product { grid-template-columns: 1fr; }
   .shots, .shots.three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .brand-grid, .creator-grid, .palette-grid, .practice-grid, .sources, .rules { grid-template-columns: 1fr; }
-  .facts div, .spec-dl div { grid-template-columns: 1fr; gap: 2px; }
+  .brand-grid, .creator-grid, .palette-grid, .practice-grid, .sources, .rules, .cgc-concepts { grid-template-columns: 1fr; }
+  .cgc-marks { grid-template-columns: 1fr 1fr; }
+  .cgc-palette { grid-template-columns: 1fr; }
+  .facts div, .spec-dl div, .cgc-specs div { grid-template-columns: 1fr; gap: 2px; }
   .hero-aside { max-width: 36rem; }
   .flats { grid-template-columns: 1fr 1fr; }
 }
@@ -414,8 +567,9 @@ button { font: inherit; }
   .guide-nav { margin-left: 0; width: 100%; }
   .hero { padding: 36px 0 32px; }
   .hero::after { width: 140px; height: 120px; opacity: 0.85; }
-  .section, .type-stage { padding: 48px 0; }
+  .section, .type-stage, .cgc-stage { padding: 48px 0; }
   .shots, .shots.three, .mini-shots, .swatches { grid-template-columns: 1fr 1fr; }
+  .cgc-marks { grid-template-columns: 1fr; }
   .frame { aspect-ratio: 1; }
   .artboard { min-height: 220px; }
   .product { padding: 14px; }
@@ -432,6 +586,11 @@ button { font: inherit; }
   .hero { background: #fff; color: #162d34; }
   .hero h1 em, .hero-meta, .hero-aside { color: #162d34; }
   .type-stage { background: #fff; color: #162d34; }
-  .shot { break-inside: avoid; }
+  .cgc-stage { background: #fff; color: #162d34; }
+  .cgc-stage h2, .cgc-guard h3, .cgc-notes h3, .cgc-concept h3, .cgc-guard strong { color: #162d34; }
+  .cgc-stage .lede, .cgc-mark figcaption span, .cgc-guard ul, .cgc-notes ul, .cgc-specs dd, .cgc-chip span { color: #162d34; }
+  .cgc-chip, .cgc-mark, .cgc-guard, .cgc-notes, .cgc-concept { background: #fff; border-color: #d8d4cc; }
+  .cgc-swatch { background: #363638; }
+  .shot, .cgc-mark, .cgc-concept { break-inside: avoid; }
   a { text-decoration: underline; }
 }

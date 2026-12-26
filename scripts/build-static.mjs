@@ -19,6 +19,8 @@ const siteEntries = [
   'research',
   // Unlisted 2027 sponsor kit. Do not add it to the sitemap, nav, or research index.
   'sponsors',
+  // Unlisted merch style guide. Do not add it to the sitemap, nav, or robots.txt.
+  'merch-style-guide',
 ];
 
 const failures = [];

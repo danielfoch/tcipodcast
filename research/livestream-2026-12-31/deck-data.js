@@ -35,5 +35,19 @@ window.DECK_DATA = {
     labels: ["Nov 2025", "Oct 2026", "Nov 2026"],
     salesThousands: [757, 632, 562],
     monthsSupply: [7.7, 8.9, 10.1]
+  },
+  cfoPrices: {
+    labels: [["2026 plan,", "Q1 2026"], ["2026 plan,", "Nov 2026"], ["2027", "plan"]],
+    values: [3.6, 6.0, 4.4]
+  },
+  lennar: {
+    labels: ["New orders (homes)", "Deliveries (homes)"],
+    prior: [20018, 23034],
+    current: [15954, 19448]
+  },
+  equity: {
+    labels: ["Baby Boomers", "Gen X", "Millennials (incl. Gen Z)"],
+    q2019: [9.3, 4.4, 0.9],
+    q2026: [17.9, 9.4, 4.9]
   }
 };

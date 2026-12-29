@@ -113,3 +113,12 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
   .slide,.slide.active{transition:none}
   .slide .reveal,.slide.active .reveal{animation:none;opacity:1;transform:none}
 }
+
+/* Added Dec 29, 2026: on phones, let a slide scroll instead of clipping its chart, bullets and source lines. */
+@media(max-width:900px){
+  .slide{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+  .chart-stage{flex:none}
+  .chart-frame{min-height:300px}
+  .chart-wrap{min-height:260px}
+  .credit{margin-top:14px}
+}

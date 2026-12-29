@@ -47,3 +47,22 @@ No weekly input file was present at `/Users/clyde/Projects/codex-jobs/inputs/liv
 - Confirm whether the brokerage forecast slide should stay in the live run; it is the only slide based on a quality-outlet report rather than a downloadable official dataset.
 - Confirm whether to keep the U.S. housing context slide or use all-Canadian material.
 - If a late Dec. 28–30 release or a show-specific story should be covered, supply the link so it can replace one of the fallback slides.
+
+## Added Dec 29, 2026: three segments Dan asked for
+
+Slides 10 to 12 were added before the close, which is now slide 13.
+
+10. U.S. company pricing: CFOs plan 4.4% price increases in 2027, up from about 2% before the pandemic.
+11. Lennar fiscal Q4 2026: new orders fell 20% and deliveries fell 16% from a year earlier.
+12. U.S. home equity by generation: Boomers hold $17.9T, Millennials $4.9T.
+13. Close: Everyday prices keep rising while homebuyers stay out of the market.
+
+Sources for the added slides:
+
+- [The Wall Street Journal, "Corporate America Keeps Raising Prices, and Customers Are Paying," Dec. 25, 2026](https://www.wsj.com/business/corporate-america-keeps-raising-pricesand-customers-are-paying-e4816587). Paywalled (HTTP 401 to automated fetch). CFO figures 3.6%, 6% and 4.4%, the pre-pandemic "about 2%", Netgear and the cost drivers were checked against [this published excerpt](https://amgreatness.com/2026/12/26/companies-keep-raising-prices-and-customers-keep-paying/). The Whirlpool 7% Barkin quote and the "around 3% instead of 2%" line were checked against [this excerpt](https://talkmarkets.com/article/prices-keep-going-up-even-whirlpool-hiked-prices-three-times).
+- [Lennar, fourth quarter and fiscal 2026 results, Dec. 16, 2026](https://www.prnewswire.com/news-releases/lennar-reports-fourth-quarter-and-fiscal-2026-results-302969831.html). Q4 2025 new orders were 20,018 and deliveries 23,034.
+- [Lennar Q4 2026 earnings call transcript, Motley Fool, Dec. 17, 2026](https://www.fool.com/earnings/call-transcripts/2026/12/17/lennar-len-q4-2026-earnings-call-transcript/), for the Miller quote and the 44% vs 30% figure.
+- [Federal Reserve, Distributional Financial Accounts, generation levels, Q3 2026, released Dec. 18, 2026](https://www.federalreserve.gov/releases/z1/dataviz/download/zips/DFA.zip). Home equity = real estate minus home mortgages. Boomers $9.29T to $17.93T, Gen X $4.41T to $9.40T, Millennials $0.89T to $4.89T.
+- Payment math: [FRED MSPUS](https://fred.stlouisfed.org/series/MSPUS) median new-home price $313,000 (Q1 2019) and $393,300 (Q3 2026); [FRED MORTGAGE30US](https://fred.stlouisfed.org/series/MORTGAGE30US) quarterly average 4.37% and 6.68%. Principal and interest, 20% down, 30-year fixed: about $1,250 and $2,026, shown as about $2,030.
+
+Other changes: the title slide lede now opens with the empathy promise, the close slide carries the big idea, the forecast slide title lost its em dash, and on phones slides now scroll instead of clipping.

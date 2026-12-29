@@ -101,3 +101,21 @@ Sources and checks for the S&P 500 slide:
 - Total-return winning streaks: 2003 to 2007 (5), 2009 to 2017 (9), 2019 to 2021 (3), 2023 to 2026 (4). On total return the claim is wrong.
 - [Barchart post, Dec. 29, 2026, 4:06 AM ET](https://x.com/Barchart/status/2137837536080695652). Its chart is labelled "S&P 500 Index, yearly % change", source Bloomberg, and plots price returns.
 
+## Added Dec 29, 2026: U.S. strike on Cuba segment Dan asked for
+
+Slide 15 was added before the close, which is now slide 16. It goes with segment 14 of the Notion run sheet.
+
+15. U.S. strike on Cuba: two days after the strike, oil, gold and the S&P 500 were all lower.
+16. Close: Everyday prices keep rising while homebuyers stay out of the market.
+
+Sources and checks for the Cuba strike slide:
+
+- Confirmed: predawn Monday, Dec. 28, 2026, the U.S. struck a naval shipyard in Havana. Gen. Dan Caine said the operation began at 2:48 AM ET. Trump said 32 guided bombs hit four warehouses and called it a "precision strike" to eliminate Cuba's "offensive drone and missile program". [WIRED, Dec. 28, 2026](https://www.wired.com/story/everything-we-know-about-the-us-attack-on-cuba/); [AP](https://apnews.com/article/cuba-us-attack-31f06da8fbbb543007301cf1b18bf8d1).
+- Cuba severed diplomatic relations, told U.S. diplomats to leave, and reported one person injured. President Díaz-Canel called it "limited but completely unjustified" and denied Cuba has offensive weapons aimed at the U.S. [Axios, Dec. 28, 2026](https://www.axios.com/2026/12/28/cuba-us-airstrikes-havana-president-response); [Al Jazeera, Dec. 28, 2026](https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks).
+- Unconfirmed: Israel's Channel 14 reported an unnamed Israeli security source saying, "We assess that Trump's strike in Cuba was intended to thwart a precision capability to assassinate him that Iran had built on Cuban soil," and putting the site under 450 km from Mar-a-Lago. The U.S. has not said any plot was behind the strike. Administration officials told congressional leaders there was no evidence of an imminent Cuban attack, per ABC News. [The Yeshiva World, Dec. 29, 2026](https://www.theyeshivaworld.com/news/israel-news/2642873/bombshell-report-u-s-strikes-on-cuba-may-have-been-intended-to-foil-iranian-plot-to-assassinate-trump.html); [CBN Unfiltered](https://cbnunfiltered.com/trumps-cuba-strike-aimed-at-thwarting-iranian-assassination-plot/); [Unusual Whales post, Dec. 29, 2026, 4:56 PM ET](https://x.com/unusual_whales/status/2138031303832355108).
+- [Yahoo Finance, ^GSPC](https://finance.yahoo.com/quote/%5EGSPC/history/): Dec. 24 close 7,430.93, Dec. 28 close 7,418.97 (-0.16%), Dec. 29 close 7,393.40 (-0.51% from Dec. 24).
+- Brent front-month settlements: $90.80 on Dec. 24, $90.15 on Dec. 28 (-0.7%), $89.37 on Dec. 29 (-0.87% on the day, -1.57% from Dec. 24). WTI: $78.93 on Dec. 29 (-1.20% on the day). [Reuters via CNA, Dec. 29, 2026](https://www.channelnewsasia.com/business/oil-prices-dip-despite-gulf-tanker-attacks-6740511); [Clash Report summary of Reuters and Al Jazeera](https://clashreport.com/focus/articles/iran-venezuela-and-cuba-how-oil-gold-and-stocks-moved-after-u-s-strikes-adqtin1jx3v). [Yahoo Finance, CL=F](https://finance.yahoo.com/quote/CL%3DF/history/): Dec. 24 80.93, Dec. 28 79.89, Dec. 29 78.75. Yahoo's BZ=F is a different Brent contract and was not used.
+- [Yahoo Finance, GC=F](https://finance.yahoo.com/quote/GC%3DF/history/) gold February futures: Dec. 24 3,646.70, Dec. 28 3,603.10 (-1.2%), Dec. 29 3,556.20 (-2.48% from Dec. 24).
+- [Yahoo Finance, ^VIX](https://finance.yahoo.com/quote/%5EVIX/history/): 14.82, 15.43, 15.55 (+4.93% from Dec. 24). [Yahoo Finance, ^TNX](https://finance.yahoo.com/quote/%5ETNX/history/): 5.028% to 5.064%.
+- Cruise lines, Dec. 24 to Dec. 29: Norwegian 18.45 to 17.61 (-4.55%), Carnival 30.51 to 29.85 (-2.16%), Royal Caribbean 309.44 to 303.38 (-1.96%). Defense: Lockheed 624.79 to 627.32 (+0.40%), ITA 75.85 to 75.04 (-1.07%). [Yahoo Finance](https://finance.yahoo.com/quote/NCLH/history/).
+- [CNBC, Dec. 29, 2026](https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html): "Markets shrug off U.S. strike on Cuba." Oil jumped briefly after Trump's post, then fell back.

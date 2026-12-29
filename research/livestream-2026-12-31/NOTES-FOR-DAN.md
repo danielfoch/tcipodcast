@@ -66,3 +66,21 @@ Sources for the added slides:
 - Payment math: [FRED MSPUS](https://fred.stlouisfed.org/series/MSPUS) median new-home price $313,000 (Q1 2019) and $393,300 (Q3 2026); [FRED MORTGAGE30US](https://fred.stlouisfed.org/series/MORTGAGE30US) quarterly average 4.37% and 6.68%. Principal and interest, 20% down, 30-year fixed: about $1,250 and $2,026, shown as about $2,030.
 
 Other changes: the title slide lede now opens with the empathy promise, the close slide carries the big idea, the forecast slide title lost its em dash, and on phones slides now scroll instead of clipping.
+
+## Added Dec 29, 2026: U.S. natural gas segment Dan asked for
+
+Slide 13 was added before the close, which is now slide 14. It goes with segment 12 of the Notion run sheet.
+
+13. U.S. natural gas futures: the January 2027 contract fell 13.3% on Monday, Dec. 28, to $2.99.
+14. Close: Everyday prices keep rising while homebuyers stay out of the market.
+
+Sources and checks for the natural gas slide:
+
+- [Kobeissi Letter post, Dec. 28, 2026, 12:12 PM ET](https://x.com/KobeissiLetter/status/2137597665873690780). The attached chart reads 2.924, down 0.520 (15.10%). 3.444 minus 0.520 is 2.924, so the post measured the January 2027 contract against its Dec. 24 close, intraday.
+- [Yahoo Finance, NGF27.NYM](https://finance.yahoo.com/quote/NGF27.NYM/history/): Dec. 10 close 3.974, Dec. 24 close 3.444, Dec. 28 close 2.987 (down 13.27%), Dec. 28 low 2.904 (down 15.68% intraday), Dec. 29 at 3.012 at 1:33 PM ET. Largest one-day drop before Dec. 28 in this contract's history on Yahoo: Feb. 2, 2026, down 10.72%.
+- [Yahoo Finance, NGG27.NYM](https://finance.yahoo.com/quote/NGG27.NYM/history/): Dec. 24 close 3.125, Dec. 28 close 2.771 (down 11.33%), Dec. 29 at 2.778 at 1:33 PM ET.
+- Yahoo Finance continuous NG=F shows Dec. 29 down about 7% only because the front month rolled from January to February. That is a contract switch, not a price drop. Do not quote it.
+- [Energy Buyers Guide, Natural Gas Market Note, Dec. 28, 2026](https://www.energybuyersguide.com/p/natural-gas-market-note-12282026): January contract fell $0.46 to $2.99, largest single-day decline since February, with one day of trading left before expiration. Forecasts turned warmer over the holiday weekend.
+- U.S. EIA weekly storage, week ending Dec. 18, 2026, released Dec. 23 (eia.gov refuses automated fetches), checked against [NatGasChart's copy of the EIA report](https://natgaschart.com/storage-reports/2026-12-24-weekly-natural-gas-storage): 3,655 Bcf, 227 Bcf above the five-year average. The next report is due Dec. 31.
+- [Yahoo Finance, TOU.TO](https://finance.yahoo.com/quote/TOU.TO/): Dec. 24 close C$62.72, C$63.08 at 1:42 PM ET Dec. 29 (+0.6%).
+- AECO spot prices were not verified from a primary source, so they are left out.

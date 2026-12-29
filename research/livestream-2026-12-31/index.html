@@ -24,7 +24,7 @@
       </div>
       <span class="kicker">Thursday, December 31, 2026 · 12:00 PM ET</span>
       <h1>Growth held up. Rate-sensitive demand did not.</h1>
-      <p class="lede">By the end you'll know why everyday prices keep rising while homebuyers stay out of the market. Eleven stories for Dan Foch and Simon Bélanger: GDP, bond yields, housing, retail, household credit, U.S. new-home supply, company price increases, Lennar's quarter and home equity by generation. Arrow keys or swipe to move.</p>
+      <p class="lede">By the end you'll know why everyday prices keep rising while homebuyers stay out of the market. Twelve stories for Dan Foch and Simon Bélanger: GDP, bond yields, housing, retail, household credit, U.S. new-home supply, company price increases, Lennar's quarter, home equity by generation and the U.S. natural gas drop. Arrow keys or swipe to move.</p>
       <p class="hint">Press → to start</p>
     </section>
 
@@ -240,6 +240,27 @@
       <p class="credit data-credit">Home equity is real estate minus home mortgages, nominal dollars. The Fed counts everyone born in 1981 or later, including Gen Z, as Millennials. Payment uses the quarterly median new-home price, 20% down, 30-year fixed at the quarter's average rate, before taxes and insurance.</p>
     </section>
 
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Investor · Livestream notes</span>
+      </div>
+      <span class="kicker">United States · natural gas futures · added segment</span>
+      <h2>January U.S. natural gas futures fell 13.3% on Monday, to $2.99.</h2>
+      <div class="chart-stage has-aside">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="natgas-chart" aria-label="NYMEX natural gas futures daily closes, December 10 to December 29, 2026, in U.S. dollars per MMBtu. January 2027 contract from 3.974 to 3.012. February 2027 contract from 3.389 to 2.778."></canvas></div></div>
+        <div class="aside"><ul class="points">
+          <li>At 12:12 PM ET Monday, the January contract traded at <strong>$2.924</strong>, down <strong>15.1%</strong> from Thursday's <strong>$3.444</strong> close.</li>
+          <li>It settled Monday at <strong>$2.987</strong>, down <strong>13.3%</strong>, its biggest one-day drop since Feb. 2.</li>
+          <li>February, the front month from Tuesday, settled Monday at <strong>$2.771</strong>, down <strong>11.3%</strong>.</li>
+          <li>U.S. storage was <strong>3,655 Bcf</strong> on Dec. 18, <strong>227 Bcf</strong> above the five-year average.</li>
+          <li>Tourmaline closed at <strong>$62.72</strong> on Dec. 24 and traded at <strong>$63.08</strong> Tuesday afternoon.</li>
+        </ul></div>
+      </div>
+      <p class="credit">Sources: <a href="https://finance.yahoo.com/quote/NGF27.NYM/history/" target="_blank" rel="noopener">Yahoo Finance, NYMEX January 2027 natural gas (NGF27.NYM) daily closes</a>; <a href="https://finance.yahoo.com/quote/NGG27.NYM/history/" target="_blank" rel="noopener">February 2027 (NGG27.NYM)</a>; <a href="https://finance.yahoo.com/quote/TOU.TO/" target="_blank" rel="noopener">Tourmaline (TOU.TO)</a>; <a href="https://x.com/KobeissiLetter/status/2137597665873690780" target="_blank" rel="noopener">Kobeissi Letter post, Dec. 28, 2026</a>; <a href="https://natgaschart.com/storage-reports/2026-12-24-weekly-natural-gas-storage" target="_blank" rel="noopener">U.S. EIA weekly storage, week ending Dec. 18, 2026 (via NatGasChart)</a>.</p>
+      <p class="credit data-credit">U.S. dollars per MMBtu. Dec. 29 closes are intraday prices at 1:33 PM ET, since the January contract expired that day. Monday's drop came as January forecasts turned warmer. Tourmaline in Canadian dollars; the TSX was closed Monday.</p>
+    </section>
+
     <section class="slide title-slide" data-slide>
       <div class="topbar">
         <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
@@ -252,7 +273,7 @@
 
     <div class="footerbar">
       <div class="progress" aria-hidden="true"><span></span></div>
-      <div class="counter">1 / 13</div>
+      <div class="counter">1 / 14</div>
       <div class="navbtns">
         <button type="button" data-prev aria-label="Previous slide">‹</button>
         <button type="button" data-next aria-label="Next slide">›</button>
@@ -352,6 +373,15 @@
       { label: "Q3 2026", data: D.equity.q2026, backgroundColor: T.red, borderRadius: 5 }
     ] },
     options: { ...common, plugins: { ...common.plugins, tooltip: { callbacks: { label: (c) => c.dataset.label + ": $" + c.raw.toFixed(1) + "T" } } }, scales: { x: { grid: { display: false } }, y: { min: 0, max: 20, grid: { color: T.grid }, title: { display: true, text: "Home equity (US$ trillions)", color: T.muted }, ticks: { callback: (v) => "$" + v + "T" } } } }
+  }));
+
+  Deck.chart("natgas-chart", () => ({
+    type: "line",
+    data: { labels: D.natgas.labels, datasets: [
+      { label: "January 2027 contract", data: D.natgas.january, borderColor: T.red, backgroundColor: "rgba(237,60,77,.10)", fill: true, borderWidth: 4, pointRadius: (c) => c.dataIndex >= 10 ? 5 : 2, pointBackgroundColor: T.red, tension: .2 },
+      { label: "February 2027 contract", data: D.natgas.february, borderColor: T.teal, borderWidth: 3, pointRadius: (c) => c.dataIndex >= 10 ? 4 : 0, pointBackgroundColor: T.teal, tension: .2 }
+    ] },
+    options: { ...common, animation: Deck.drawIn(D.natgas.labels.length, 1200), plugins: { ...common.plugins, tooltip: { callbacks: { label: (c) => c.dataset.label + ": $" + c.raw.toFixed(2) } } }, scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 7 } }, y: { min: 2.5, max: 4.2, grid: { color: T.grid }, title: { display: true, text: "US$ per MMBtu", color: T.muted }, ticks: { callback: (v) => "$" + v.toFixed(2) } } } }
   }));
 
   Deck.start();

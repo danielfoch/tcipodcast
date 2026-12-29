@@ -24,7 +24,7 @@
       </div>
       <span class="kicker">Thursday, December 31, 2026 · 12:00 PM ET</span>
       <h1>Growth held up. Rate-sensitive demand did not.</h1>
-      <p class="lede">By the end you'll know why everyday prices keep rising while homebuyers stay out of the market. Twelve stories for Dan Foch and Simon Bélanger: GDP, bond yields, housing, retail, household credit, U.S. new-home supply, company price increases, Lennar's quarter, home equity by generation and the U.S. natural gas drop. Arrow keys or swipe to move.</p>
+      <p class="lede">By the end you'll know why everyday prices keep rising while homebuyers stay out of the market. Thirteen stories for Dan Foch and Simon Bélanger: GDP, bond yields, housing, retail, household credit, U.S. new-home supply, company price increases, Lennar's quarter, home equity by generation, the U.S. natural gas drop and the S&amp;P 500's four-year winning streak. Arrow keys or swipe to move.</p>
       <p class="hint">Press → to start</p>
     </section>
 
@@ -261,6 +261,27 @@
       <p class="credit data-credit">U.S. dollars per MMBtu. Dec. 29 closes are intraday prices at 1:33 PM ET, since the January contract expired that day. Monday's drop came as January forecasts turned warmer. Tourmaline in Canadian dollars; the TSX was closed Monday.</p>
     </section>
 
+    <section class="slide" data-slide>
+      <div class="topbar">
+        <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
+        <span class="kicker">The Canadian Investor · Livestream notes</span>
+      </div>
+      <span class="kicker">United States · S&amp;P 500 annual returns · added segment</span>
+      <h2>The S&amp;P 500 is up 8.0% in 2026, its fourth straight yearly gain.</h2>
+      <div class="chart-stage has-aside">
+        <div class="chart-frame"><div class="chart-wrap"><canvas id="sp500-chart" aria-label="S&amp;P 500 annual price returns, 2001 to 2026, in percent. 2023 up 24.2, 2024 up 23.3, 2025 up 16.4, 2026 up 8.0 through Dec. 29. 2008 down 38.5."></canvas></div></div>
+        <div class="aside"><ul class="points">
+          <li>Price return: <strong>+24.2%</strong> in 2023, <strong>+23.3%</strong> in 2024, <strong>+16.4%</strong> in 2025, <strong>+8.0%</strong> in 2026 through Dec. 29.</li>
+          <li>The last five-year run of gains was <strong>2003 to 2007</strong>. In 2008 the index fell <strong>38.5%</strong>.</li>
+          <li>2011 was flat on price, down <strong>0.003%</strong>, and 2015 fell <strong>0.7%</strong>.</li>
+          <li>With dividends, 2011 rose <strong>2.1%</strong> and 2015 rose <strong>1.4%</strong>, so <strong>2009 to 2017</strong> was nine straight green years.</li>
+          <li>Two trading days are left. The index would need to fall <strong>7.4%</strong> to finish 2026 lower.</li>
+        </ul></div>
+      </div>
+      <p class="credit">Sources: <a href="https://finance.yahoo.com/quote/%5EGSPC/history/" target="_blank" rel="noopener">Yahoo Finance, S&amp;P 500 (^GSPC) daily closes</a>; <a href="https://finance.yahoo.com/quote/%5ESP500TR/history/" target="_blank" rel="noopener">S&amp;P 500 Total Return index (^SP500TR)</a>; <a href="https://fred.stlouisfed.org/series/SP500" target="_blank" rel="noopener">FRED, S&amp;P 500 (SP500)</a>; <a href="https://x.com/Barchart/status/2137837536080695652" target="_blank" rel="noopener">Barchart post, Dec. 29, 2026</a>.</p>
+      <p class="credit data-credit">Annual price return, last close of each year against the last close of the year before. Dark bars mark 2023 to 2026, teal bars earlier up years, red bars down years. 2026 is year to date through the Dec. 29 close of 7,393.40. Total return counts reinvested dividends. "Longest winning streak since 2007" holds on price return only.</p>
+    </section>
+
     <section class="slide title-slide" data-slide>
       <div class="topbar">
         <a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a>
@@ -382,6 +403,14 @@
       { label: "February 2027 contract", data: D.natgas.february, borderColor: T.teal, borderWidth: 3, pointRadius: (c) => c.dataIndex >= 10 ? 4 : 0, pointBackgroundColor: T.teal, tension: .2 }
     ] },
     options: { ...common, animation: Deck.drawIn(D.natgas.labels.length, 1200), plugins: { ...common.plugins, tooltip: { callbacks: { label: (c) => c.dataset.label + ": $" + c.raw.toFixed(2) } } }, scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 7 } }, y: { min: 2.5, max: 4.2, grid: { color: T.grid }, title: { display: true, text: "US$ per MMBtu", color: T.muted }, ticks: { callback: (v) => "$" + v.toFixed(2) } } } }
+  }));
+
+  Deck.chart("sp500-chart", () => ({
+    type: "bar",
+    data: { labels: D.sp500.labels, datasets: [
+      { label: "Price return", data: D.sp500.price, backgroundColor: D.sp500.price.map((v, i) => v < 0 ? T.red : (i >= D.sp500.price.length - 4 ? "#162d34" : T.teal)), borderRadius: 4 }
+    ] },
+    options: { ...common, plugins: { ...common.plugins, legend: { display: false }, tooltip: { callbacks: { label: (c) => (c.raw > 0 ? "+" : "") + c.raw.toFixed(1) + "%" } } }, scales: { x: { grid: { display: false }, ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 13 } }, y: { min: -45, max: 35, grid: { color: T.grid }, title: { display: true, text: "Annual price return (%)", color: T.muted }, ticks: { callback: (v) => v + "%" } } } }
   }));
 
   Deck.start();

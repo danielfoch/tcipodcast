@@ -84,3 +84,20 @@ Sources and checks for the natural gas slide:
 - U.S. EIA weekly storage, week ending Dec. 18, 2026, released Dec. 23 (eia.gov refuses automated fetches), checked against [NatGasChart's copy of the EIA report](https://natgaschart.com/storage-reports/2026-12-24-weekly-natural-gas-storage): 3,655 Bcf, 227 Bcf above the five-year average. The next report is due Dec. 31.
 - [Yahoo Finance, TOU.TO](https://finance.yahoo.com/quote/TOU.TO/): Dec. 24 close C$62.72, C$63.08 at 1:42 PM ET Dec. 29 (+0.6%).
 - AECO spot prices were not verified from a primary source, so they are left out.
+
+## Added Dec 29, 2026: S&P 500 four-year winning streak segment Dan asked for
+
+Slide 14 was added before the close, which is now slide 15. It goes with segment 13 of the Notion run sheet.
+
+14. S&P 500 annual returns: the index is up 8.0% in 2026 through Dec. 29, its fourth straight yearly gain.
+15. Close: Everyday prices keep rising while homebuyers stay out of the market.
+
+Sources and checks for the S&P 500 slide:
+
+- [Yahoo Finance, ^GSPC](https://finance.yahoo.com/quote/%5EGSPC/history/): year-end closes 2022 3,839.50, 2023 4,769.83 (+24.23%), 2024 5,881.63 (+23.31%), 2025 6,845.50 (+16.39%), Dec. 29, 2026 close 7,393.40 (+8.00% year to date). 2008: -38.49%. 2011: 1,257.64 to 1,257.60 (-0.003%). 2015: -0.73%. 2018: -6.24%. 2022: -19.44%. 2026 closing high 7,818.93 on Oct. 6.
+- [FRED SP500](https://fred.stlouisfed.org/series/SP500) matches the Yahoo closes for 2017 to 2025. FRED's latest row is Dec. 28, 2026.
+- [Yahoo Finance, ^SP500TR](https://finance.yahoo.com/quote/%5ESP500TR/history/): total return 2011 +2.11%, 2015 +1.38%, 2008 -37.00%, 2026 year to date +9.25%.
+- Price-return winning streaks since 2001: 2003 to 2007 (5), 2009 to 2010 (2), 2012 to 2014 (3), 2016 to 2017 (2), 2019 to 2021 (3), 2023 to 2026 (4). So "longest since 2007" is right on price.
+- Total-return winning streaks: 2003 to 2007 (5), 2009 to 2017 (9), 2019 to 2021 (3), 2023 to 2026 (4). On total return the claim is wrong.
+- [Barchart post, Dec. 29, 2026, 4:06 AM ET](https://x.com/Barchart/status/2137837536080695652). Its chart is labelled "S&P 500 Index, yearly % change", source Bloomberg, and plots price returns.
+

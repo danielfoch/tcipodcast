@@ -107,7 +107,7 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
 @media(max-width:900px){
   :root{--cam-w:0px}
   .chart-stage.has-aside,.frame-grid,.stat-row{grid-template-columns:1fr}
-  .slide{padding:20px 20px 80px}
+  .slide{padding:20px 20px 96px}
 }
 @media(prefers-reduced-motion:reduce){
   .slide,.slide.active{transition:none}
@@ -121,4 +121,49 @@ h2{font-size:clamp(2rem,3.4vw,3.4rem);max-width:calc(100% - var(--cam-w) - 24px)
   .chart-frame{min-height:300px}
   .chart-wrap{min-height:260px}
   .credit{margin-top:14px}
+  .title-slide{justify-content:flex-start;padding-top:112px}
+  .title-slide .topbar{top:20px;left:20px;right:20px;max-width:100%}
+  .topbar,h2{max-width:100%}
+}
+@media(max-width:900px) and (max-height:700px){
+  .title-slide{padding-top:96px}
+  .title-slide h1{font-size:clamp(2.2rem,9vw,3rem)}
+  .title-slide .lede{margin-top:16px}
+}
+
+/* Slide 15 carries a long title, five bullets and two source notes.
+   Keep the chart, aside and credits in separate bands so they do not overlap
+   on a 1440x900 livestream canvas. */
+.cuba-slide .chart-stage.has-aside{
+  gap:16px;
+  min-height:0;
+}
+.cuba-slide .chart-frame,
+.cuba-slide .aside{min-height:0}
+.cuba-slide .chart-wrap{min-height:0}
+.cuba-slide .chart-frame{padding:16px 18px}
+.cuba-slide .aside{justify-content:center;gap:12px}
+.cuba-slide .points{gap:12px}
+.cuba-slide .points li{font-size:1.02rem;line-height:1.38}
+.cuba-slide .credit{padding-top:10px}
+@media(min-width:901px) and (max-height:940px){
+  .cuba-slide{padding-top:18px;padding-bottom:68px}
+  .cuba-slide .topbar{margin-bottom:10px}
+  .cuba-slide .brand-mark img{height:44px}
+  .cuba-slide h2{font-size:clamp(1.7rem,2.7vw,2.7rem);margin-top:4px}
+  .cuba-slide .chart-stage.has-aside{
+    grid-template-columns:minmax(0,1.38fr) minmax(300px,.78fr);
+  }
+  .cuba-slide .chart-frame{padding:14px 16px}
+  .cuba-slide .aside{justify-content:flex-start;gap:10px}
+  .cuba-slide .points{gap:10px}
+  .cuba-slide .points li{font-size:1rem;line-height:1.35}
+  .cuba-slide .credit{padding-top:10px;font-size:12px;line-height:1.4}
+  .cuba-slide .credit + .credit{margin-top:2px}
+}
+@media(max-width:900px){
+  .cuba-slide .chart-stage.has-aside{grid-template-columns:1fr;gap:16px}
+  .cuba-slide .aside{overflow:visible}
+  .cuba-slide .chart-wrap{min-height:260px}
+  .cuba-slide .chart-frame{min-height:300px;padding:16px}
 }

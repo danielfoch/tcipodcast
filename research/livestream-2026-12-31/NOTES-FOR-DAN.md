@@ -119,3 +119,12 @@ Sources and checks for the Cuba strike slide:
 - [Yahoo Finance, ^VIX](https://finance.yahoo.com/quote/%5EVIX/history/): 14.82, 15.43, 15.55 (+4.93% from Dec. 24). [Yahoo Finance, ^TNX](https://finance.yahoo.com/quote/%5ETNX/history/): 5.028% to 5.064%.
 - Cruise lines, Dec. 24 to Dec. 29: Norwegian 18.45 to 17.61 (-4.55%), Carnival 30.51 to 29.85 (-2.16%), Royal Caribbean 309.44 to 303.38 (-1.96%). Defense: Lockheed 624.79 to 627.32 (+0.40%), ITA 75.85 to 75.04 (-1.07%). [Yahoo Finance](https://finance.yahoo.com/quote/NCLH/history/).
 - [CNBC, Dec. 29, 2026](https://www.cnbc.com/2026/12/29/cuba-strike-markets-muted-trump.html): "Markets shrug off U.S. strike on Cuba." Oil jumped briefly after Trump's post, then fell back.
+
+## Added Dec. 31, 2026 (X mentions, 10:50 AM ET)
+
+16. Santa Claus rally: the S&P 500 is on track to miss the Santa Claus rally for a fourth straight year.
+17. NVIDIA: about $137 a share, the same as two years ago, with triple the revenue.
+18. U.S. 10-year yield: hit 5.18% as oil jumped on reports of new Iran strikes.
+19. Close (moved from slide 16).
+
+Slides 16 to 18 were inserted before the close. Market figures are intraday on Dec. 31, 2026, between 10:05 and 10:52 AM ET.

@@ -160,3 +160,7 @@ a{color:var(--teal-hero)}
 .chart .cbox{position:relative;width:100%;flex:1 1 auto;min-height:340px;height:100%}
 .compact .chart .cbox{flex:none;height:380px;min-height:0}
 .chart canvas{display:block;max-width:100%}
+
+/* GB-318 hook-first title slide */
+.hook{max-width:34em;margin:0 0 clamp(12px,2vh,22px);font-family:"DM Serif Display",Georgia,serif;font-size:clamp(24px,2.6vw,46px);line-height:1.18;color:var(--red,#ed3c4d)}
+@media(max-width:900px){.hook{font-size:22px}}

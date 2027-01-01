@@ -6,3 +6,6 @@
 @media(max-width:900px){:root{--cam-w:0px}.inner{padding:18px 18px 94px}.topbar{max-width:100%;gap:10px;flex-wrap:wrap}.brand-mark img{height:34px}.kicker{padding-left:10px;font-size:18px}.hd{margin-bottom:12px}h2{max-width:100%;font-size:clamp(1.65rem,8vw,2.5rem)}.promise{font-size:20px}.chart{padding:10px;min-height:var(--chart-h,360px)}.cbox{height:var(--chart-h,360px);min-height:var(--chart-h,360px)}.ticker-grid,.vs,.labels{grid-template-columns:1fr}.refs{columns:1}.src{font-size:18px}.footerbar{padding-left:16px;padding-right:16px}.progress{display:none}}
 @media(max-height:540px){.cbox{height:var(--chart-h,360px)}.chart{min-height:var(--chart-h,360px)}}
 @media(prefers-reduced-motion:reduce){.slide.on{animation:none}.progress span{transition:none}}@media print{.slide{position:static;display:block;page-break-after:always}.footerbar,.cam-zone{display:none}}
+/* GB-318 hook-first title slide */
+.hook{max-width:34em;margin:0 0 clamp(12px,2vh,22px);font-family:"DM Serif Display",Georgia,serif;font-size:clamp(24px,2.6vw,46px);line-height:1.18;color:var(--red,#ed3c4d)}
+@media(max-width:900px){.hook{font-size:22px}}

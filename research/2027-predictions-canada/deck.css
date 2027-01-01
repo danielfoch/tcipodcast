@@ -118,3 +118,7 @@ body.show-notes .notes-drawer{display:block}
 .score-table td{color:var(--text)}
 .score-table td.pick{color:var(--faint);font-style:italic}
 @media(max-width:760px){.call-grid{grid-template-columns:1fr}.score-table{font-size:14px}}
+
+/* GB-318 hook-first title slide */
+.hook{max-width:34em;margin:0 0 clamp(12px,2vh,22px);font-family:"DM Serif Display",Georgia,serif;font-size:clamp(24px,2.6vw,46px);line-height:1.18;color:var(--red,#ed3c4d)}
+@media(max-width:900px){.hook{font-size:22px}}

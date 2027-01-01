@@ -99,3 +99,7 @@ body.show-notes .notes-drawer{display:block}
   .cbox{height:var(--chart-h-mobile,380px)}
   .chart-card{padding:14px 12px 10px}
 }
+
+/* GB-318 hook-first title slide */
+.hook{max-width:34em;margin:0 0 clamp(12px,2vh,22px);font-family:"DM Serif Display",Georgia,serif;font-size:clamp(24px,2.6vw,46px);line-height:1.18;color:var(--red,#ed3c4d)}
+@media(max-width:900px){.hook{font-size:22px}}

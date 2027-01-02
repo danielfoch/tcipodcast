@@ -20,11 +20,12 @@
     <section class="slide title-slide active" data-slide>
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
       <span class="kicker">Thursday, January 7, 2027 · 12:00 PM ET · Dan Foch and Simon Bélanger</span>
-      <h1>23.4% of refugees on assistance a decade later.</h1>
-      <p class="lede">Ten years after becoming permanent residents, 23.4% of the 2013 refugee cohort received social assistance. Canada added just 61,529 people in Q3, and Ottawa still plans 380,000 permanent residents a year.</p>
-      <p class="lede empathy-promise">Stay to the end and you can decide for yourself whether those PR targets fit a country whose population growth has nearly stopped.</p>
+      <p class="hook">23.4% of refugees were still on social assistance ten years after becoming permanent residents.</p>
+      <h1>Refugee assistance and Ottawa's 2027 PR targets</h1>
+      <p class="lede">Population growth has nearly stopped, but the debate over who gets permanent residence is heating up. Canada added 61,529 people in Q3, and Ottawa still plans 380,000 permanent residents a year.</p>
+      <p class="lede empathy-promise">We'll put that 23.4% next to the 2027 PR targets and the population numbers, so you can judge the plan for yourself.</p>
       <p class="hint">Press → to start · N for host notes</p>
-      <p class="speaker-notes">Hook: the 23.4% figure, said as a number. Then the promise. Big idea, first time: population growth has nearly stopped, but the debate over who gets permanent residence is just heating up.</p>
+      <p class="speaker-notes">Hook first, a startling number: 23.4% of refugees were still on social assistance ten years after becoming permanent residents. Then the promise. Big idea, first time: population growth has nearly stopped, but the debate over who gets permanent residence is just heating up.</p>
     </section>
 
     <section class="slide pce-slide" data-slide>
@@ -173,6 +174,8 @@
       <span class="kicker">Backup section · use only if time allows</span>
       <h1>Backup: the rest of the holiday catch-up.</h1>
       <p class="lede">Starts, rents, household debt, CPI, GDP, construction, new-home prices, retail, credit, U.S. new homes, core PCE, NVIDIA and the S&amp;P 500.</p>
+      <p class="lede big-idea">Population growth has nearly stopped, but the debate over who gets permanent residence is heating up.</p>
+      <p class="speaker-notes">Big idea, second time, after the main show. Use backup slides only if time allows.</p>
     </section>
 
     <section class="slide backup-slide" data-slide>
@@ -328,11 +331,11 @@
       <p class="speaker-notes">Backup. Update the 2026 figure with the final close if quoted.</p>
     </section>
 
-    <section class="slide title-slide" data-slide>
+    <section class="slide title-slide close-slide" data-slide>
       <div class="topbar"><a class="brand-mark" href="https://www.tcipodcast.ca/research/"><img src="./logo-lockup.png" width="360" height="280" alt="TCI Podcast Network"></a><span class="kicker">The Canadian Investor · Livestream notes</span></div>
       <span class="kicker">The close</span>
-      <h1>Population growth nearly stopped. The fight over who gets in is heating up.</h1>
-      <p class="lede">Housing demand is soft, builders are cutting, and the immigration debate now turns on outcomes, not just totals.</p>
+      <h1>Population growth has nearly stopped, and the fight over who gets permanent residence is heating up.</h1>
+      <p class="lede">Housing demand is soft, builders are cutting, and the immigration debate is now about outcomes as well as totals.</p>
       <p class="speaker-notes">Big idea, third time. Each host gives one takeaway. End on the debate prediction, not "thanks for watching".</p>
     </section>
 
@@ -389,7 +392,7 @@
     options: { ...common, plugins: noLegend, scales: { x: { grid: { display: false } }, y: { min: 0, max: 7, grid: { color: T.grid }, title: { display: true, text: "Planned price increase (%)", color: T.muted }, ticks: { callback: pct } } } } }));
 
   Deck.chart("forecast-chart", () => ({ type: "bar", data: { labels: D.forecasts.labels, datasets: [{ label: "Forecast change", data: D.forecasts.values, backgroundColor: bars(D.forecasts.values), borderRadius: 5 }] },
-    options: { ...common, plugins: noLegend, scales: { x: { grid: { display: false }, ticks: { maxRotation: 0 } }, y: { min: -6, max: 7, grid: { color: T.grid }, title: { display: true, text: "2027 forecast change (%)", color: T.muted }, ticks: { callback: pct } } } } }));
+    options: { ...common, plugins: noLegend, scales: { x: { grid: { display: false }, ticks: { maxRotation: window.innerWidth <= 900 ? 55 : 0, minRotation: window.innerWidth <= 900 ? 55 : 0, autoSkip: false, font: { size: window.innerWidth <= 900 ? 10 : 13 }, callback: function(v){ const lab = this.getLabelForValue(v); return String(lab).split("\n"); } } }, y: { min: -6, max: 7, grid: { color: T.grid }, title: { display: true, text: "2027 forecast change (%)", color: T.muted }, ticks: { callback: pct } } } } }));
 
   Deck.chart("starts-chart", () => ({ type: "bar", data: { labels: D.starts.labels, datasets: [{ label: "Housing starts", data: D.starts.values, backgroundColor: [T.teal, T.red, T.teal], borderRadius: 5 }] },
     options: { ...common, plugins: noLegend, scales: { x: { grid: { display: false } }, y: { min: 200000, grid: { color: T.grid }, title: { display: true, text: "Starts, SAAR (units)", color: T.muted }, ticks: { callback: num } } } } }));
